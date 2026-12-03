@@ -1,0 +1,134 @@
+
+<div class="chat-floating-widget" id="chatFloatingWidget">
+
+    <!-- Floating Chat Button -->
+    <button type="button" id="chatFloatingButton"
+            class="chat-floating-button" aria-label="Open chats">
+        <i class="fa-solid fa-comments"></i>
+        <span class="chat-notification-badge"
+              id="chatNotificationBadge" hidden>0</span>
+    </button>
+
+    <!-- Chat Window -->
+    <div class="chat-window" id="chatWindow">
+
+        <!-- Chat List View -->
+        <div class="chat-list-view" id="chatListView">
+
+            <div class="chat-window-header">
+                <div>
+                    <h3>Messages</h3>
+                    <p>Your donor conversations</p>
+                </div>
+
+                <button type="button" id="chatCloseButton"
+                        class="chat-close-button"
+                        aria-label="Close chats">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="chat-search-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="chatSearchInput"
+                       placeholder="Search conversations...">
+            </div>
+
+            <div class="chat-conversation-list"
+                 id="chatConversationList">
+
+                <div class="chat-empty-state">
+                    <i class="fa-regular fa-comments"></i>
+                    <h4>No conversations yet</h4>
+                    <p>Contact a registered donor through Find Donor to start chatting.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Individual Chat View -->
+        <div class="individual-chat-view"
+             id="individualChatView" hidden>
+
+            <div class="individual-chat-header">
+
+                <button type="button" id="chatBackButton"
+                        class="chat-back-button"
+                        aria-label="Back to conversations">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+
+                <img src="../images/default-profile.png"
+                     alt="Donor profile"
+                     id="chatDonorImage">
+
+                <div class="chat-donor-header-info">
+                    <h4 id="chatDonorName">Donor</h4>
+                    <span id="chatDonorStatus">Registered Donor</span>
+                </div>
+
+                <button type="button" id="chatMoreButton"
+                        class="chat-more-button"
+                        aria-label="Chat options">
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                </button>
+
+            </div>
+
+            <!-- Chat Options -->
+            <div class="chat-options-menu"
+                 id="chatOptionsMenu" hidden>
+
+                <button type="button" id="chatBlockButton">
+                    <i class="fa-solid fa-ban"
+                       id="chatBlockIcon"></i>
+
+                    <span id="chatBlockButtonText">
+                        Block user
+                    </span>
+                </button>
+
+            </div>
+
+            <!-- Messages -->
+            <div class="chat-message-area"
+                 id="chatMessageArea">
+
+                <div class="chat-start-message">
+                    <i class="fa-regular fa-comments"></i>
+                    <p>Your conversation will appear here.</p>
+                </div>
+
+            </div>
+
+            <!-- Block Status Notice -->
+            <div class="chat-block-notice"
+                 id="chatBlockNotice" hidden>
+
+                <i class="fa-solid fa-ban"></i>
+                <p id="chatBlockNoticeText">
+                    Messaging is unavailable.
+                </p>
+
+            </div>
+
+            <!-- Message Input -->
+            <div class="chat-input-area" id="chatInputArea">
+
+                <textarea id="chatMessageInput"
+                          placeholder="Type a message..."
+                          rows="1"></textarea>
+
+                <button type="button" id="chatSendButton"
+                        aria-label="Send message">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

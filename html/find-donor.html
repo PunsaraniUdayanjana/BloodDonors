@@ -1,52 +1,71 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Find Donor</title>
+    <title>Find Donor | BloodDonors</title>
 
+    <!-- CSS Files -->
     <link rel="stylesheet" href="../css/find-donor.css">
     <link rel="stylesheet" href="../css/navbar.css">
     <link rel="stylesheet" href="../css/footer.css">
     <link rel="stylesheet" href="../css/music-player.css">
     <link rel="stylesheet" href="../css/emergency-request.css">
+    <link rel="stylesheet" href="../css/chat-box.css">
+    <link rel="icon" type="image/png" href="../images/cropped_circle.png">
 
-
+    <!-- Font Awesome -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
+
 <body>
 
     <!-- Common Navbar -->
     <div id="navbar"></div>
-    <div id="emergency-popup-container"></div>
-    <div id="music-player"></div>
 
+    <!-- Emergency Popup -->
+    <div id="emergency-popup-container"></div>
+
+    <!-- Music Player -->
+    <div id="music-player"></div>
+    <div id="chat-box"></div>
+
+
+    <!-- Find Donor Section -->
     <section class="container1">
 
         <div class="headline">
-             <h1>
+
+            <h1>
                 FIND SUITABLE BLOOD DONORS BY
                 BLOOD GROUP AND LOCATION.
                 CONNECT WITH DONORS
                 WHEN HELP IS NEEDED.
             </h1>
+
         </div>
 
 
+        <!-- Search Container -->
         <div class="search-container">
 
-            <h2> Find a Donor</h2>
+            <h2>Find a Donor</h2>
 
             <div class="search-form">
 
+
+                <!-- Blood Group -->
                 <div class="input-group">
 
                     <i class="fa-solid fa-droplet"></i>
 
-                    <select id="bloodgroup">
+                    <select id="bloodgroup" required>
+
                         <option value="" disabled selected>Blood Group</option>
+
                         <option value="A+">A+</option>
                         <option value="A-">A-</option>
                         <option value="B+">B+</option>
@@ -55,15 +74,21 @@
                         <option value="AB-">AB-</option>
                         <option value="O+">O+</option>
                         <option value="O-">O-</option>
+
                     </select>
+
                 </div>
 
+
+                <!-- District -->
                 <div class="input-group">
 
                     <i class="fa-solid fa-location-dot"></i>
 
-                    <select id="location">
-                        <option value="" disabled selected>Location</option>
+                    <select id="location" required>
+
+                        <option value="" disabled selected>District</option>
+
                         <option value="Colombo">Colombo</option>
                         <option value="Gampaha">Gampaha</option>
                         <option value="Kalutara">Kalutara</option>
@@ -89,33 +114,130 @@
                         <option value="Mannar">Mannar</option>
                         <option value="Mullaitivu">Mullaitivu</option>
                         <option value="Vavuniya">Vavuniya</option>
+
                     </select>
+
                 </div>
 
 
+                <!-- Town -->
+                <div class="input-group">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <input
+                        type="text"
+                        id="town"
+                        name="town"
+                        placeholder="Town (e.g. Akuressa)"
+                        autocomplete="off">
+
+                </div>
+
+
+                <!-- Buttons -->
                 <div class="btn-group">
-                    <button type="button" class="search-btn">search</button>
-                    <button type="button" class="request-btn">request</button>
+
+                    <button type="button" class="search-btn" id="searchDonorBtn">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Search
+                    </button>
+
+
                 </div>
 
-                
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Search Results Section -->
+    <section class="donor-results-section" id="donorResultsSection">
+
+        <!-- Matching Search Results -->
+        <div class="donor-results-container">
+
+            <div class="results-heading">
+
+                <h2>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search Results
+                </h2>
+
+                <p>
+                    Donors matching your selected blood group and location.
+                </p>
+
+            </div>
+
+            <!-- Search Loading Message -->
+            <p id="searchLoadingMessage" class="results-status">
+                <!-- Loading message will be displayed here -->
+            </p>
+
+            <!-- Search Error Message -->
+            <p id="searchErrorMessage" class="results-error"></p>
+
+            <!-- Matching Donor Cards -->
+            <div class="find-donor-cards" id="matchingDonors">
+
+                <!-- Matching donors will be displayed here -->
+
             </div>
 
         </div>
 
 
+        <!-- Other Donors in Selected District -->
+        <div class="other-donors-container">
+
+            <div class="results-heading">
+
+                <h2>
+                    <i class="fa-solid fa-users"></i>
+                    Other Donors in Selected District
+                </h2>
+
+                <p>
+                    Other registered donors available in the selected district.
+                </p>
+
+            </div>
+
+            <!-- Other Donor Cards -->
+            <div class="find-donor-cards" id="otherDistrictDonors">
+
+                <!-- Other district donors will be displayed here -->
+
+            </div>
+
+        </div>
+
     </section>
 
 
+    <!-- Donor Details Modal -->
+    <div id="donorDetailsModal" class="donor-details-modal">
+
+        <!-- Donor registered card details will be displayed here -->
+
+    </div>
 
 
-    <!-- Home page content goes here -->
+    <!-- Footer -->
     <div id="footer"></div>
 
+
+    <!-- JavaScript Files -->
     <script src="../js/navbar.js"></script>
-    <script src="../js/script.js"></script>
     <script src="../js/footer.js"></script>
     <script src="../js/music-player.js"></script>
     <script src="../js/emergency-request.js"></script>
+    <script src="../js/find-donor.js"></script>
+    <script src="../js/chat-box.js"></script>
+
 </body>
 </html>

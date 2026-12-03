@@ -50,7 +50,7 @@ body{
 
 /* Add space above the footer links */
 .footer-links {
-    margin-top: 30px;
+    margin-top: 10x;
 }
 
 
@@ -88,7 +88,7 @@ form {
 /* Position  input field and  icon */
 .input-box {
     position: relative;
-    margin: 20px 0;
+    margin: 15px 0;
 }
 
 
@@ -344,5 +344,36 @@ form {
     }                                                       /* Reduce heading size to fit narrow screens */
 }
 
+.error-message {
+    display: none;
+    width: 100%;
+    color: #A6191B;
+    background-color: #FDECEC;
+    border: 1px solid #F5B5B5;
+    border-radius: 6px;
+    padding: 10px;
+    margin: 10px 0;
+    font-size: 13px;
+    text-align: center;
+}
 
+html.register-error .form-box,
+html.register-error .toggle-box::before,
+html.register-error .toggle-panel {
+    transition: none;
+}
+
+.password-hint {
+    font-size: 12px;
+    color: #888;
+    text-align: left;
+    margin: -12px 0 12px;
+    padding-left: 5px;
+}
+
+.password-hint i {
+    color: #0c912b;
+    font-size: 13px;
+    margin-right: 4px;
+}
 

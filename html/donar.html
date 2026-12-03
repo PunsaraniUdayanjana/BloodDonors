@@ -1,83 +1,305 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    
-    <title>Welcome , donar </title>
 
+    <title>Welcome, Donor</title>
 
-    <link rel="stylesheet" type="text/css" href="../css/donar.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../css/donar.css">
     <link rel="stylesheet" href="../css/navbar.css">
     <link rel="stylesheet" href="../css/footer.css">
     <link rel="stylesheet" href="../css/emergency-request.css">
-
-   
-   
+    <link rel="icon" type="image/png" href="../images/cropped_circle.png">
 </head>
-<body>
 
+<body>
 
     <div id="navbar"></div>
     <div id="emergency-popup-container"></div>
-    
 
     <div class="container1">
-        <div class="headline">
-             <h1>CONNECT WITH WILLING DONORS AND HELP SAVE LIVES WHEN BLOOD IS NEEDED</h1>
-        </div>
-        
-        <div class="forum">
-            <h1 class="welcome">Welcome , Donor</h1>
-            <form name="Donor Registration Form" class="info "id="donorForm">
-                <li><input type="text" placeholder="Name" class="name"></li>
-                <li><input type="number" placeholder="Age" class="age"></li>
-                <li>
-                <select name="Blood Group" id="group" class="group">
-                    <option value="" disabled selected>Select Blood Group</option>
-                    <option value="A+">A+</option>
-                    <option value="A-">A-</option>
-                    <option value="B+">B+</option>
-                    <option value="B-">B-</option>
-                    <option value="AB+">AB+</option>
-                    <option value="AB-">AB-</option>
-                    <option value="O+">O+</option>
-                    <option value="O-">O-</option>
-                </select>
-                </li>
-                <li><input type="number" placeholder="Weight " class="weight"></li>
-                <li><input type="text" placeholder="National Identity Card Number" class="nic"></li>
-                <li>
-                    <input type="text"
-                    placeholder="Last Donated Date"
-                    onfocus="(this.type='date')"
-                    onblur="if(!this.value) this.type='text'"
-                    class="date">
-                </li>
-                <li><input type="text" placeholder="Town , District" class="town"></li>
-                <li><textarea placeholder="Chronic illnesses / Medications" class="illnesses" rows="3"></textarea></li>
-            
-                <div class="but-submit">
-                <input type="submit" class="submit1">
-            </div>
-                
-            
-            
-            </form>
 
-            
+        <!-- Headline -->
+        <div class="headline">
+            <h1>
+                CONNECT WITH WILLING DONORS AND HELP SAVE LIVES WHEN BLOOD IS NEEDED
+            </h1>
+        </div>
+
+        <!-- Donor Registration Form -->
+        <div class="forum">
+
+            <h1 class="welcome">Welcome, Donor</h1>
+            <p class="word-line">Donor Registration Form</p>
+
+            <form
+                name="Donor Registration Form"
+                class="info"
+                id="donorForm"
+                action="../php/donors/register_donor.php"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <!-- Profile Image -->
+                <li class="profile-image-item">
+
+                    <div class="profile-image-upload">
+
+                        <div class="image-preview" id="imagePreview">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <label for="profile_image" class="profile-image-label">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>Upload Profile Image</span>
+                        </label>
+
+                        <input
+                            type="file"
+                            name="profile_image"
+                            id="profile_image"
+                            class="profile-image"
+                            accept="image/jpeg, image/png, image/webp"
+                        >
+
+                        <p class="image-hint">JPG, PNG or WEBP</p>
+
+                    </div>
+
+                </li>
+
+
+                <!-- Name -->
+                <li>
+                    <div class="input-group">
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                            type="text"
+                            name="full_name"
+                            placeholder="Full Name"
+                            class="name"
+                        >
+                    </div>
+                </li>
+
+
+                <!-- Age -->
+                <li>
+                    <div class="input-group">
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                        <input
+                            type="number"
+                            name="age"
+                            placeholder="Age"
+                            class="age"
+                            min="1"
+                            max="120"
+                        >
+                    </div>
+                </li>
+
+
+                <!-- Contact Number -->
+                <li>
+                    <div class="input-group">
+                        <i class="fa-solid fa-contact-book"></i>
+
+                        <input
+                            type="tel"
+                            name="contact_number"
+                            placeholder="Contact Number"
+                            class="contact-number"
+                        >
+                    </div>
+                </li>
+
+
+                <!-- Blood Group -->
+                <li>
+                    <div class="input-group">
+                        <i class="fa-solid fa-droplet"></i>
+
+                        <select name="blood_group" id="group" class="group">
+
+                            <option value="" disabled selected>
+                                Select Blood Group
+                            </option>
+
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+
+                        </select>
+                    </div>
+                </li>
+
+
+                <!-- Weight -->
+                <li>
+                    <div class="input-group">
+                        <i class="fa-solid fa-weight-scale"></i>
+
+                        <input
+                            type="number"
+                            name="weight"
+                            placeholder="Weight (kg)"
+                            class="weight"
+                            min="1"
+                            max="500"
+                        >
+                    </div>
+                </li>
+
+
+                <!-- NIC -->
+                <li>
+                    <div class="input-group">
+                        <i class="fa-solid fa-id-card"></i>
+
+                        <input
+                            type="text"
+                            name="nic"
+                            placeholder="National Identity Card Number"
+                            class="nic"
+                        >
+                    </div>
+                </li>
+
+
+                <!-- Previous Donation -->
+                <li>
+                    <div class="input-group">
+                        <i class="fa-solid fa-circle-question"></i>
+
+                        <select name="donated_before" id="donated_before">
+
+                            <option value="" disabled selected>
+                                Have you donated blood before?
+                            </option>
+
+                            <option value="yes">Yes</option>
+
+                            <option value="no">
+                                No, this is my first time
+                            </option>
+
+                        </select>
+                    </div>
+                </li>
+
+
+                <!-- Last Donated Date -->
+                <li id="last-donated-date-container" style="display: none;">
+
+                    <div class="input-group">
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                        <input
+                            type="date"
+                            name="last_donated_date"
+                            id="last_donated_date"
+                            class="date"
+                        >
+                    </div>
+
+                </li>
+
+
+                <!-- Town -->
+                <li>
+                    <div class="input-group">
+                        <i class="fa-solid fa-map-location-dot"></i>
+
+                        <input
+                            type="text"
+                            name="town_district"
+                            placeholder="Town, District"
+                            class="town"
+                        >
+                    </div>
+                </li>
+
+
+                <!-- Illnesses -->
+                <li>
+                    <div class="input-group textarea-group">
+                        <i class="fa-solid fa-heart-pulse"></i>
+
+                        <textarea
+                            name="illnesses"
+                            placeholder="Chronic illnesses / Medications"
+                            class="illnesses"
+                            rows="3"
+                        ></textarea>
+                    </div>
+                </li>
+
+
+                <!-- Donor Eligibility Agreement -->
+                <li class="eligibility-agreement">
+
+                    <p class="eligibility-note">
+                        These are some of the basic eligibility requirements
+                        for blood donation. You will undergo a further medical
+                        assessment at the hospital before donating blood.
+                    </p>
+
+                    <label class="agreement-label">
+
+                        <input
+                            type="checkbox"
+                            name="eligibility_agreement"
+                            id="eligibility_agreement"
+                            value="agreed"
+                        >
+
+                        <span>I agree and understand</span>
+
+                    </label>
+
+                </li>
+
+
+                <!-- Submit Button -->
+                <div class="but-submit">
+
+                    <input
+                        type="submit"
+                        class="submit1"
+                        value="Submit"
+                    >
+
+                </div>
+
+            </form>
         </div>
     </div>
 
+
     <div id="footer"></div>
 
+
+    <!-- JavaScript Files -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
-    
+
     <script src="../js/footer.js"></script>
     <script src="../js/navbar.js"></script>
     <script src="../js/donar.js"></script>
     <script src="../js/emergency-request.js"></script>
-    
+
 </body>
 </html>

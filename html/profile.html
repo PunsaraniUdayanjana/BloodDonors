@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | BloodDonors</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="icon" type="image/png" href="../images/cropped_circle.png">
+
+    <!-- Profile CSS -->
+    <link rel="stylesheet" href="../css/profile.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div id="navbar"></div>
+
+
+    <!-- =====================================
+         PROFILE PAGE
+    ====================================== -->
+
+    <main class="profile-page">
+
+        <div class="profile-container">
+
+            <!-- Page Heading -->
+            <div class="profile-heading">
+                <h1>My Profile</h1>
+                <p>Manage your personal information and account settings.</p>
+            </div>
+
+
+            <!-- Profile Card -->
+            <section class="profile-card">
+
+                <!-- Profile Header -->
+                <div class="profile-header">
+
+                    <div class="profile-image-container">
+
+                        <img
+                            src="../images/default-profile.png"
+                            alt="Profile Photo"
+                            id="profileImage"
+                        >
+
+                    </div>
+
+                    <div class="profile-header-info">
+
+                        <h2 id="profileName">Loading...</h2>
+
+                        <p id="profileEmail">
+                            Loading...
+                        </p>
+
+                        <span id="donorStatus" class="donor-status">
+                            <i class="fa-solid fa-heart"></i>
+                            Registered Donor
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Personal Information -->
+                <div class="profile-section">
+
+                    <div class="section-heading">
+                        <i class="fa-solid fa-user"></i>
+                        <h3>Personal Information</h3>
+                    </div>
+
+                    <div class="profile-details">
+
+                        <div class="detail-item">
+                            <label>Full Name</label>
+                            <p id="fullName">Loading...</p>
+                        </div>
+
+                        <div class="detail-item">
+                            <label>Email Address</label>
+                            <p id="emailAddress">Loading...</p>
+                        </div>
+
+                    </div>
+
+                    <button type="button" id="editProfileBtn"
+                            class="profile-btn">
+                        <i class="fa-solid fa-pen"></i>
+                        Edit Profile
+                    </button>
+
+                </div>
+
+
+                <!-- Account Information -->
+                <div class="profile-section">
+
+                    <div class="section-heading">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <h3>Account Information</h3>
+                    </div>
+
+                    <div class="detail-item">
+                        <label>Account Created Date</label>
+                        <p id="accountCreated">Loading...</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Security Settings -->
+                <div class="profile-section">
+
+                    <div class="section-heading">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <h3>Security Settings</h3>
+                    </div>
+
+                    <button type="button" id="changePasswordBtn"
+                            class="profile-btn secondary-btn">
+                        <i class="fa-solid fa-lock"></i>
+                        Change Password
+                    </button>
+
+                </div>
+
+
+                <!-- Delete Account -->
+                <div class="profile-section delete-section">
+
+                    <div class="section-heading">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <h3>Delete Account</h3>
+                    </div>
+
+                    <p>
+                        Permanently delete your account and associated
+                        account information.
+                    </p>
+
+                    <button type="button" id="deleteAccountBtn"
+                            class="profile-btn delete-btn">
+                        <i class="fa-solid fa-trash"></i>
+                        Delete Account
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+<!-- =========================================
+     EDIT PROFILE MODAL
+========================================= -->
+
+<div class="profile-modal-overlay" id="editProfileModal">
+
+    <div class="profile-modal">
+
+        <div class="profile-modal-header">
+            <h2>Edit Profile</h2>
+
+            <button type="button" id="closeEditProfile"
+                    class="modal-close-btn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="editProfileForm" enctype="multipart/form-data">
+
+            <!-- Profile Photo -->
+            <div class="edit-profile-image">
+
+                <img src="../images/home_image.png"
+                     id="editProfilePreview"
+                     alt="Profile Preview">
+
+                <label for="editProfilePhoto" class="upload-photo-btn">
+                    <i class="fa-solid fa-camera"></i>
+                    Change Photo
+                </label>
+
+                <input type="file"
+                       id="editProfilePhoto"
+                       name="profile_image"
+                       accept="image/jpeg,image/png,image/webp"
+                       hidden>
+
+            </div>
+
+            <!-- Full Name -->
+            <div class="form-group">
+                <label for="editFullName">Full Name</label>
+
+                <input type="text"
+                       id="editFullName"
+                       name="username"
+                       placeholder="Enter your full name"
+                       required
+                       maxlength="100">
+            </div>
+
+            <!-- Email (Read Only) -->
+            <div class="form-group">
+                <label for="editEmail">Email Address</label>
+
+                <input type="email"
+                       id="editEmail"
+                       readonly>
+            </div>
+
+            <div class="profile-modal-actions">
+
+                <button type="button" id="cancelEditProfile"
+                        class="cancel-btn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="save-profile-btn">
+                    <i class="fa-solid fa-check"></i>
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     CHANGE PASSWORD MODAL
+========================================= -->
+
+<div class="profile-modal-overlay" id="changePasswordModal">
+
+    <div class="profile-modal">
+
+        <div class="profile-modal-header">
+
+            <h2>Change Password</h2>
+
+            <button type="button"
+                    id="closeChangePassword"
+                    class="modal-close-btn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <form id="changePasswordForm">
+
+            <!-- Current Password -->
+            <div class="form-group">
+
+                <label for="currentPassword">
+                    Current Password
+                </label>
+
+                <input
+                    type="password"
+                    id="currentPassword"
+                    name="current_password"
+                    placeholder="Enter current password"
+                    required
+                >
+
+            </div>
+
+
+            <!-- New Password -->
+            <div class="form-group">
+
+                <label for="newPassword">
+                    New Password
+                </label>
+
+                <input
+                    type="password"
+                    id="newPassword"
+                    name="new_password"
+                    placeholder="Enter new password"
+                    minlength="8"
+                    required
+                >
+
+                <small>Password must contain at least 8 characters.</small>
+
+            </div>
+
+
+            <!-- Confirm New Password -->
+            <div class="form-group">
+
+                <label for="confirmPassword">
+                    Confirm New Password
+                </label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirm_password"
+                    placeholder="Confirm new password"
+                    minlength="8"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Modal Buttons -->
+            <div class="profile-modal-actions">
+
+                <button type="button"
+                        id="cancelChangePassword"
+                        class="cancel-btn">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="save-profile-btn">
+                    <i class="fa-solid fa-lock"></i>
+                    Update Password
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- DELETE ACCOUNT MODAL -->
+<div class="profile-modal-overlay" id="deleteAccountModal">
+
+    <div class="profile-modal">
+
+        <div class="profile-modal-header">
+
+            <h2>Delete Account</h2>
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeDeleteAccount"
+            >
+                &times;
+            </button>
+
+        </div>
+
+        <div class="delete-warning">
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+            <h3>Are you sure?</h3>
+
+            <p>
+                Deleting your account is a permanent action.
+                Your account information will be deleted.
+                This action cannot be undone.
+            </p>
+
+        </div>
+
+        <form id="deleteAccountForm">
+
+            <div class="form-group">
+
+                <label for="deleteAccountPassword">
+                    Enter Your Current Password
+                </label>
+
+                <input
+                    type="password"
+                    id="deleteAccountPassword"
+                    name="current_password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+            </div>
+
+            <div class="profile-modal-actions">
+
+                <button
+                    type="button"
+                    class="profile-btn secondary-btn"
+                    id="cancelDeleteAccount"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="profile-btn danger-btn"
+                >
+                    Delete Account
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+
+    <!-- Music Player -->
+    <div id="music-player"></div>
+
+
+    <!-- JavaScript -->
+    <script src="../js/navbar.js"></script>
+    <script src="../js/profile.js"></script>
+
+</body>
+</html>

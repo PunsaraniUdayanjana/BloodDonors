@@ -5,7 +5,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: url("../images/Background1.png");
+    background: url("../images/Background2.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -78,7 +78,7 @@
 }
 
 .input-group i {
-    color: #999;
+    color: #a6191b;
     font-size: 17px;
     margin-right: 12px;
 }
@@ -96,8 +96,7 @@
 .btn-group {
     width: 95%;
     display: flex;
-    justify-content: space-between;
-    gap: 15px;
+    justify-content: center;
     margin-top: 10px;
 }
 
@@ -156,5 +155,301 @@
     }
 }
 
+/* Donor Search Results Section */
+.donor-results-section {
+    width: 100%;
+    padding: 60px 5%;
+    box-sizing: border-box;
+    background: linear-gradient(to bottom, #f5f5f5, #e3e8f8);
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
 
+.donor-results-container,
+.other-donors-container {
+    width: 100%;
+}
 
+.results-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.results-heading h2 {
+    color: #a00000;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.results-heading h2 i {
+    margin-right: 10px;
+}
+
+.results-heading p {
+    color: #555;
+    font-size: 15px;
+}
+
+.results-status {
+    text-align: center;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.results-error {
+    text-align: center;
+    color: #a00000;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Donor Cards Container */
+.find-donor-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    width: 100%;
+}
+
+/* Individual Donor Card */
+.find-donor-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: 0.3s;
+}
+
+.find-donor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.find-donor-card h3 {
+    color: #a00000;
+    font-size: 20px;
+    margin: 0;
+}
+
+.find-donor-card p {
+    color: #555;
+    font-size: 14px;
+    margin: 0;
+}
+
+.find-donor-card p i {
+    color: #a00000;
+    margin-right: 8px;
+}
+
+.find-donor-card .blood-group-badge {
+    background: #a00000;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    width: fit-content;
+}
+
+/* Donor Card Buttons */
+.find-donor-card-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.find-donor-card-actions button {
+    flex: 1;
+    height: 40px;
+    border-radius: 25px;
+    border: none;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-donor-btn {
+    background-color: #024927;
+}
+
+.donor-details-btn {
+    background-color: #920002;
+}
+
+.find-donor-card-actions button:hover {
+    transform: translateY(-3px);
+    opacity: 0.85;
+}
+
+/* Donor Details Modal */
+.donor-details-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.donor-details-modal.active {
+    display: flex;
+}
+
+.donor-details-content {
+    background: white;
+    width: 100%;
+    max-width: 550px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 20px;
+    padding: 30px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.donor-details-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 25px;
+    color: #a00000;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+}
+
+.donor-details-content h2 {
+    color: #a00000;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.donor-details-content .donor-detail-item {
+    margin-bottom: 15px;
+    color: #444;
+    font-size: 15px;
+}
+
+.donor-details-content .donor-detail-item i {
+    color: #a00000;
+    width: 25px;
+}
+
+.donor-details-content .donor-detail-image {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 20px;
+    border: 3px solid #a00000;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .find-donor-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .donor-results-section {
+        padding: 40px 15px;
+    }
+
+    .find-donor-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .results-heading h2 {
+        font-size: 23px;
+    }
+
+    .find-donor-card {
+        padding: 20px;
+    }
+
+    .find-donor-card-actions {
+        flex-direction: column;
+    }
+
+    .find-donor-card-actions button {
+        width: 100%;
+    }
+
+    .donor-details-content {
+        padding: 25px 20px;
+    }
+}
+
+/* Other District Donor Cards - Different Color */
+
+.other-donors-container .find-donor-card {
+    background: #e8f1ff;
+    border: 1px solid #b8d2f5;
+    box-shadow: 0 5px 15px rgba(40, 90, 150, 0.08);
+}
+
+.other-donors-container .find-donor-card h3 {
+    color: #174a82;
+}
+
+.other-donors-container .find-donor-card p {
+    color: #425b78;
+}
+
+.other-donors-container .find-donor-card p i {
+    color: #2864a6;
+}
+
+.other-donors-container .find-donor-card .blood-group-badge {
+    background: #036234;
+}
+
+.other-donors-container .contact-donor-btn {
+    background: #024927;
+}
+
+.other-donors-container .donor-details-btn {
+    background: #174a82;
+}
+
+.other-donors-container .find-donor-card:hover {
+    box-shadow: 0 8px 20px rgba(40, 90, 150, 0.15);
+}
+
+/* Registered Donor Badge in Popup */
+
+.registered-donor-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 0 auto 25px;
+    padding: 10px 18px;
+    background: #e2f7e9;
+    color: #08783e;
+    border: 1px solid #a8dfbd;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.registered-donor-badge i {
+    font-size: 16px;
+    color: #0b9b51;
+}

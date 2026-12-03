@@ -10,10 +10,15 @@ document.addEventListener("DOMContentLoaded", async function () {
         return;
     }
 
-    // Load popup HTML
+    // =========================================
+    // 1. LOAD EMERGENCY POPUP HTML
+    // =========================================
+
     try {
 
-        const response = await fetch("../components/emergency-request.html");
+        const response = await fetch(
+            "../components/emergency-request.html"
+        );
 
         if (!response.ok) {
             throw new Error("Failed to load popup HTML");
@@ -32,14 +37,28 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     }
 
+    // =========================================
+    // 2. GET POPUP ELEMENTS
+    // =========================================
+
     const overlay = document.getElementById("emergencyOverlay");
     const closeButton = document.getElementById("closeEmergency");
     const emergencyForm = document.getElementById("emergencyForm");
 
-    // Open popup
+    if (!overlay || !closeButton || !emergencyForm) {
+        console.error("Emergency popup elements not found!");
+        return;
+    }
+
+    // =========================================
+    // 3. OPEN POPUP
+    // =========================================
+
     document.addEventListener("click", function (event) {
 
-        const openButton = event.target.closest("[data-open-emergency]");
+        const openButton = event.target.closest(
+            "[data-open-emergency]"
+        );
 
         if (openButton) {
 
@@ -54,7 +73,10 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     });
 
-    // Close popup
+    // =========================================
+    // 4. CLOSE POPUP
+    // =========================================
+
     function closePopup() {
 
         overlay.classList.remove("active");
@@ -64,7 +86,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     closeButton.addEventListener("click", closePopup);
 
-    // Click outside to close
+    // Click outside popup
     overlay.addEventListener("click", function (event) {
 
         if (event.target === overlay) {
@@ -73,33 +95,111 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     });
 
-    // Escape key to close
+    // Escape key
     document.addEventListener("keydown", function (event) {
 
-        if (event.key === "Escape" && overlay.classList.contains("active")) {
+        if (
+            event.key === "Escape" &&
+            overlay.classList.contains("active")
+        ) {
             closePopup();
         }
 
     });
 
-    // Form submission
-    emergencyForm.addEventListener("submit", function (event) {
+    // =========================================
+    // 5. EMERGENCY FORM SUBMISSION
+    // =========================================
+
+    emergencyForm.addEventListener("submit", async function (event) {
 
         event.preventDefault();
 
+        // Validate age
         const age = Number(
             document.getElementById("requesterAge").value
         );
 
-        if (age < 1 || age > 120) {
+        if (!Number.isInteger(age) || age < 1 || age > 120) {
+
             alert("Please enter a valid age.");
+            return;
+
+        }
+
+        const submitButton = emergencyForm.querySelector(
+            ".submit-request"
+        );
+
+        if (!submitButton) {
+            console.error("Submit button not found!");
             return;
         }
 
-        alert("Emergency Request submitted successfully!");
+        // Prevent duplicate submissions
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
 
-        emergencyForm.reset();
-        closePopup();
+        try {
+
+            // Collect form data
+            const formData = new FormData(emergencyForm);
+
+            // Send request to PHP backend
+            const response = await fetch(
+                "../php/emergency/submit_request.php",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message || "Request submission failed."
+                );
+            }
+
+            if (result.success) {
+
+                alert(result.message);
+
+                console.log(
+                    "Emergency Request ID:",
+                    result.request_id
+                );
+
+                emergencyForm.reset();
+                closePopup();
+
+            } else {
+
+                alert(
+                    result.message || "Failed to submit emergency request."
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Emergency request submission error:",
+                error
+            );
+
+            alert(
+                error.message ||
+                "Something went wrong. Please try again."
+            );
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Emergency Request";
+
+        }
 
     });
 

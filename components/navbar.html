@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +8,6 @@
 </head>
 <body>
 
-    
 <nav class="navbar">
 
     <!-- Logo -->
@@ -36,8 +36,8 @@
 
             <ul class="dropdown-menu">
                 <li><a href="donar.html">Donor Registration</a></li>
-                <li><a href="#">Registered Donors</a></li>
-                <li><a href="#">Available Donors</a></li>
+                <li><a href="registered-donors.html">Registered Donors</a></li>
+                <li><a href="available-donors.html">Available Donors</a></li>
             </ul>
         </li>
 
@@ -60,35 +60,31 @@
         <!-- Notification Dropdown -->
         <div class="notification-container">
 
-            <button type="button" class="icon-btn"
+            <button type="button" class="icon-btn notification-toggle"
                     id="notificationButton"
                     aria-label="Notifications"
                     aria-expanded="false">
+
                 <i class="fa-solid fa-bell"></i>
-                <span class="notification-count">2</span>
+
+                <span class="notification-count" id="notificationCount">0</span>
+
             </button>
 
             <div class="notification-box" id="notificationBox">
 
                 <h3>Notifications</h3>
 
-                <a href="chat.html" class="notification-item">
-                    <i class="fa-solid fa-comment"></i>
-                    <div>
-                        <strong>New Message</strong>
-                        <p>You received a new message.</p>
-                    </div>
-                </a>
+                <div class="notification-list" id="notificationList">
 
-                <a href="chat.html" class="notification-item">
-                    <i class="fa-solid fa-comment"></i>
-                    <div>
-                        <strong>New Message</strong>
-                        <p>You have an unread message.</p>
-                    </div>
-                </a>
+                    <p class="no-notifications">
+                        No notifications yet.
+                    </p>
+
+                </div>
 
             </div>
+
         </div>
 
         <!-- Profile Dropdown -->
@@ -98,31 +94,105 @@
                     id="profileToggle"
                     aria-label="Profile menu"
                     aria-expanded="false">
+
                 <i class="fa-solid fa-circle-user"></i>
+
             </button>
 
             <ul class="profile-menu" id="profileMenu">
 
                 <li>
-                    <a href="#" id="myProfileLink">
+                    <a href="../html/profile.html" id="myProfileLink">
                         <i class="fa-solid fa-user"></i>
                         My Profile
                     </a>
                 </li>
 
                 <li>
-                    <a href="#" id="logoutLink">
+                    <a href="../php/auth/logout.php" id="logoutLink">
                         <i class="fa-solid fa-right-from-bracket"></i>
                         Logout
                     </a>
                 </li>
 
             </ul>
+
         </div>
 
     </div>
 
 </nav>
+
+
+<!-- =========================================
+     EMERGENCY REQUEST DETAILS MODAL
+========================================= -->
+
+<div class="emergency-details-overlay" id="emergencyDetailsOverlay">
+
+    <div class="emergency-details-modal">
+
+        <!-- Modal Header -->
+
+        <div class="emergency-details-header">
+
+            <div class="emergency-details-title">
+
+                <div class="emergency-details-icon">
+                    <i class="fa-solid fa-droplet"></i>
+                </div>
+
+                <div>
+                    <h2>Emergency Request</h2>
+                    <p>Blood donation request details</p>
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="emergency-details-close"
+                    id="closeEmergencyDetails"
+                    aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <!-- Modal Content -->
+
+        <div class="emergency-details-content" id="emergencyDetailsContent">
+
+            <div class="emergency-details-loading">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <p>Loading request details...</p>
+            </div>
+
+        </div>
+
+
+        <!-- Modal Footer -->
+
+        <div class="emergency-details-footer">
+
+            <button type="button"
+                    class="emergency-details-close-btn"
+                    id="closeEmergencyDetailsFooter">
+                Close
+            </button>
+
+            <button type="button"
+                    class="emergency-respond-btn"
+                    id="emergencyRespondButton">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+                Respond to Request
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 
 
 </body>

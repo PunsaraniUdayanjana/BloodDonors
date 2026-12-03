@@ -1,1 +1,21 @@
+
 .vscode/
+
+# User uploaded files
+/uploads/
+
+# Local database configuration
+/php/config/db.php
+
+# Personal screenshots
+/images/Screenshot*.png
+/images/Screenshot*.jpg
+/images/Screenshot*.jpeg
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary testing files
+/php/config/test.php
+/php/config/test_db.php

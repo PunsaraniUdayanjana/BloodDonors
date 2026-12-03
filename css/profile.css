@@ -1,0 +1,587 @@
+
+/* =========================================
+   PROFILE PAGE
+========================================= */
+
+.profile-page {
+    min-height: 80vh;
+    padding: 50px 20px;
+    background: #f5f7fb;
+    font-family: Arial, sans-serif;
+}
+
+.profile-container {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.profile-heading {
+    margin-bottom: 25px;
+}
+
+.profile-heading h1 {
+    font-size: 30px;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.profile-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   PROFILE CARD
+========================================= */
+
+.profile-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+
+/* =========================================
+   PROFILE HEADER
+========================================= */
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #eee;
+}
+
+.profile-image-container {
+    width: 115px;
+    height: 115px;
+    flex-shrink: 0;
+}
+
+.profile-image-container img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #f2dada;
+}
+
+.profile-header-info h2 {
+    color: #222;
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.profile-header-info p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   DONOR STATUS
+========================================= */
+
+.donor-status {
+    display: none;
+    width: fit-content;
+    align-items: center;
+    gap: 7px;
+    background: #e8f8ee;
+    color: #168348;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   PROFILE SECTIONS
+========================================= */
+
+.profile-section {
+    padding: 28px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.profile-section:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.section-heading i {
+    color: #d62828;
+    font-size: 18px;
+}
+
+.section-heading h3 {
+    font-size: 18px;
+    color: #333;
+    margin: 0;
+}
+
+
+/* =========================================
+   DETAILS
+========================================= */
+
+.profile-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 22px;
+}
+
+.detail-item label {
+    display: block;
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.detail-item p {
+    color: #333;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.profile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 19px;
+    background: #991b1b;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.profile-btn:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: #333;
+}
+
+.secondary-btn:hover {
+    background: #111;
+}
+
+
+/* =========================================
+   DELETE ACCOUNT
+========================================= */
+
+.delete-section {
+    background: #fffafa;
+    padding: 25px;
+    border: 1px solid #f5dada;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+
+.delete-section .section-heading i {
+    color: #dc2626;
+}
+
+.delete-section p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.delete-btn {
+    background: #991b1b;
+}
+
+.delete-btn:hover {
+    background: #dc2626;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .profile-page {
+        padding: 30px 12px;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .profile-header-info {
+        text-align: center;
+    }
+
+    .donor-status {
+        margin: 0 auto;
+    }
+
+    .profile-details {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .profile-heading h1 {
+        font-size: 25px;
+    }
+
+    .delete-section {
+        padding: 18px;
+    }
+}
+
+
+/* =========================================
+   EDIT PROFILE MODAL
+========================================= */
+
+.profile-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.profile-modal-overlay.active {
+    display: flex;
+}
+
+.profile-modal {
+    width: 100%;
+    max-width: 480px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    animation: profileModalOpen 0.25s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+@keyframes profileModalOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Modal Header */
+
+.profile-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.profile-modal-header h2 {
+    color: #222;
+    font-size: 21px;
+    margin: 0;
+}
+
+.modal-close-btn {
+    width: 35px;
+    height: 35px;
+    border: none;
+    background: #f2f2f2;
+    color: #555;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.modal-close-btn:hover {
+    background: #ffe5e5;
+    color: #d62828;
+}
+
+
+/* Profile Image Preview */
+
+.edit-profile-image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.edit-profile-image img {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #f2dada;
+    margin-bottom: 12px;
+}
+
+.upload-photo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    background: #fff0f0;
+    color: #d62828;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.upload-photo-btn:hover {
+    background: #ffe0e0;
+}
+
+
+/* Form Fields */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    color: #444;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    border-color: #d62828;
+    box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.08);
+}
+
+.form-group input[readonly] {
+    background: #f5f5f5;
+    color: #888;
+    cursor: not-allowed;
+}
+
+
+/* Modal Buttons */
+
+.profile-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.profile-modal-actions button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cancel-btn {
+    background: #eee;
+    color: #444;
+}
+
+.cancel-btn:hover {
+    background: #ddd;
+}
+
+.save-profile-btn {
+    background: #d62828;
+    color: #fff;
+}
+
+.save-profile-btn:hover {
+    background: #b91f1f;
+}
+
+@media (max-width: 480px) {
+    .profile-modal {
+        padding: 20px;
+    }
+
+    .profile-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .profile-modal-actions button {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   CHANGE PASSWORD MODAL
+========================================= */
+
+#changePasswordModal .profile-modal {
+    max-width: 480px;
+    width: 90%;
+}
+
+#changePasswordModal .form-group {
+    margin-bottom: 20px;
+}
+
+#changePasswordModal .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+#changePasswordModal .form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+#changePasswordModal .form-group input:focus {
+    border-color: #d62828;
+    box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.1);
+}
+
+#changePasswordModal .form-group small {
+    display: block;
+    margin-top: 7px;
+    font-size: 12px;
+    color: #777;
+}
+
+#changePasswordModal .profile-modal-actions {
+    margin-top: 25px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+
+    #changePasswordModal .profile-modal {
+        width: 95%;
+        padding: 20px;
+    }
+
+}
+
+
+/* =========================================
+   DELETE ACCOUNT MODAL
+========================================= */
+
+.delete-warning {
+    text-align: center;
+    padding: 20px 10px;
+}
+
+.delete-warning > i {
+    font-size: 45px;
+    color: #dc3545;
+    margin-bottom: 15px;
+}
+
+.delete-warning h3 {
+    color: #333;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.delete-warning p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Delete Button */
+
+.danger-btn {
+    background: #dc3545;
+    color: #fff;
+    border: none;
+}
+
+.danger-btn:hover {
+    background: #b02a37;
+}
+
+.danger-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Delete Modal Actions */
+
+#deleteAccountModal .profile-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}

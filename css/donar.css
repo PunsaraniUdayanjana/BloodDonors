@@ -1,225 +1,208 @@
 
-body{
-background-color: rgb(209, 208, 208);
-background-image: url("../images/Background1.png");
-background-size: cover;
-background-position: center;
-background-repeat: no-repeat;
-background-attachment: fixed;
-min-height: 100vh;
-margin: 0;
-font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+/* General Styles */
+
+body {
+    background-color: rgb(209, 208, 208);
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-html{
+html {
     scroll-behavior: smooth;
 }
 
 
-.container1{
+/* Main Container */
+
+.container1 {
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+    margin-bottom: 0;
     display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    width: 100%;
-    gap: 40px;
-    padding: 20px;
+    background-image: url("../images/Background2.png");
+    background-size: cover;
+    /* background-position: center 200%; */
+    background-repeat: no-repeat;
+    position: relative;
+    padding: 20px 5%;
     box-sizing: border-box;
-    margin-bottom: 50px; 
-}
-
-
-
-/*headline*/
-
-
-.headline{
-    color: white;
-   padding-left: 35px;
-    flex: 0 0 38%;
-    min-width: 0;
-    
-
-    /*width: 4%;*/
-    
+    gap: 40px;
 }
 
 .headline {
-    margin-top: -200px;
+    width: 48%;
+    min-height: 600px;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 180px;
+    padding: 130px 70px 0 15px;
+    box-sizing: border-box;
 }
 
 .headline h1 {
+    color: white;
     font-size: 33px;
-    font-weight: bold;
-    line-height: 1.4;
+    font-weight: 700;
+    line-height: 1.5;
+    max-width: 390px;
+    text-transform: uppercase;
     
 }
 
+/* Donor Form */
 
-/*forum*/
-.forum{
-    flex: 0 0 40%;
+.forum {
+    flex: 0 0 45%;
     min-width: 0;
-    width: 35%;
+    width: 45%;
     border: 2px solid rgb(130, 15, 15);
     border-radius: 25px;
     padding: 20px;
     background-color: rgba(255, 255, 255, 0.85);
-    margin-right: 60px;
     margin-top: 40px;
-    box-sizing: border-box; 
-    margin-right: 100px; 
-    
+    margin-right: 50px;
+    box-sizing: border-box;
 }
 
-.welcome{
+.welcome {
     color: #b60615;
     font-weight: bold;
     text-align: center;
-     font-size: 30px;
+    font-size: 30px;
     margin-bottom: 30px;
     margin-top: 30px;
-    
 }
 
+.word-line {
+    color: #c34853;
+    font-size: 17px;
+    margin: 12px;
+    font-weight: bold;
+}
+/* Form Fields */
 
-/*form fields*/
-
-.info{
-    font-size: 30px;
+.info {
+    font-size: 16px;
     padding-left: 5px;
-    
-    
 }
 
-.info li{
+.info li {
     list-style: none;
     margin-bottom: 15px;
-    
-     
 }
 
 
-.info input:not(.submit1){
+/* Input Group */
+
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+.input-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a6191b;
+    font-size: 17px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+
+/* Input Fields */
+
+.input-group input,
+.input-group select,
+.input-group textarea {
     width: 100%;
     box-sizing: border-box;
-    border-color: rgb(229, 133, 133);
+    border: 2px solid rgb(130, 15, 15);
     border-radius: 25px;
-    padding: 10px;
+    padding: 12px 15px 12px 45px;
     background-color: white;
     font-size: 16px;
     color: rgb(72, 71, 71);
+    font-family: inherit;
+    outline: none;
 }
 
 
-.info input::placeholder,
-.info textarea::placeholder {
+/* Placeholder */
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
     color: rgb(72, 71, 71);
     font-size: 16px;
-
 }
-.info input:not(.submit1):focus,
-.info textarea:focus,
-.info select:focus {
+
+
+/* Focus Effects */
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
     outline: none;
     border: 2px solid rgb(130, 15, 15);
+    box-shadow: 0 0 5px rgba(130, 15, 15, 0.2);
 }
 
-/*blood group*/
 
-.group{
-    
+/* Blood Group */
 
-    background-image: url("../images/blood.png");
-    background-repeat: no-repeat;
-    background-size: 24px 24px;
-    background-position: 10px center;
-    padding-left: 40px;
-
-
-    width: 100%;
-    box-sizing: border-box;
-    border: 2px solid rgb(130, 15, 15);
-    border-radius: 25px;
-    padding: 10px 10px 10px 42px;
-    font-size: 16px;
-    color: rgb(72, 71, 71);
+.input-group select {
+    appearance: none;
     cursor: pointer;
-    background-color: white;
+}
+
+.input-group select:invalid {
+    color: rgb(72, 71, 71);
 }
 
 
+/* Textarea */
 
-.group.selected {
-    background-image: none;
+.textarea-group {
+    display: flex;
 }
 
-/*Test Area*/
-
-.illnesses{
-margin-top: 8px;
-  width: 100%;
-  border: 2px solid rgb(130, 15, 15);
-  border-radius: 20px;
-  height: 60px;
-  box-sizing: border-box;
-  resize: vertical;
-
-
+.input-group .illnesses {
+    min-height: 85px;
+    resize: vertical;
+    border-radius: 20px;
+    padding-top: 14px;
 }
 
-.illnesses {
-    background-image: url("../images/med.png");
-    background-repeat: no-repeat;
-    background-size: 24px 24px;
-    background-position: 10px center;
-    padding-left: 40px;
-    font-size: 16px;
-    font-family: inherit;
-   
-}
-
-.illnesses:not(:placeholder-shown) {
-    background-image: none;
+.textarea-group i {
+    top: 20px;
+    transform: none;
 }
 
 
-/*input icon spacing*/
+/* Submit Button */
 
-.info input:not(.submit1),
-.info textarea {
-    padding-left: 42px;
-    
-}
-
-/* test after typing*/
-
-.forum input:not(.submit1):not(:placeholder-shown),
-.forum textarea:not(:placeholder-shown) {
-    font-size: 17px;
-}
-
-
-/*submit button*/
-.submit1{
+.submit1 {
     color: white;
     background-color: #024927;
-    border-color:  rgb(17, 143, 17);
+    border: 1px solid rgb(17, 143, 17);
     border-radius: 18px;
     width: 190px;
     height: 50px;
-    box-shadow: 10px solid white;
     font-size: 18px;
     font-weight: bold;
     margin-top: 30px;
     cursor: pointer;
-    
+    transition: 0.3s;
 }
 
 .but-submit {
     text-align: center;
     margin-bottom: 22px;
-    
 }
 
 .submit1:hover {
@@ -227,132 +210,35 @@ margin-top: 8px;
 }
 
 
-/*forum images*/
+/* Responsive Design */
 
-.name {
-    background-image: url("../images/name.png");
-    background-repeat: no-repeat;
-    background-size: 24px 24px;
-    background-position: 10px center;
-    padding-left: 40px;
-}
-
-.name:not(:placeholder-shown) {
-    background-image: none;
-}
-
-
-.age {
-    background-image: url("../images/age.png");
-    background-repeat: no-repeat;
-    background-size: 24px 24px;
-    background-position: 10px center;
-    padding-left: 40px;
-}
-
-.age:not(:placeholder-shown) {
-    background-image: none;
-}
-
-
-
-
-.weight {
-    background-image: url("../images/weight.png");
-    background-repeat: no-repeat;
-    background-size: 24px 24px;
-    background-position: 10px center;
-    padding-left: 40px;
-}
-
-.weight:not(:placeholder-shown) {
-    background-image: none;
-}
-
-.nic {
-    background-image: url("../images/nic.png");
-    background-repeat: no-repeat;
-    background-size: 24px 24px;
-    background-position: 10px center;
-    padding-left: 40px;
-}
-
-.nic:not(:placeholder-shown) {
-    background-image: none;
-}
-
-
-.date{
-    background-image: url("../images/date.png");
-    background-repeat: no-repeat;
-    background-size: 24px 24px;
-    background-position: 10px center;
-    padding-left: 40px;
-}
-
-.date:not(:placeholder-shown) {
-    background-image: none;
-}
-
-
-.town { background-image: url("../images/location.png");
-    background-repeat: no-repeat;
-    background-size: 24px 24px;
-    background-position: 10px center;
-    padding-left: 40px;
-}
-
-.town:not(:placeholder-shown) {
-    background-image: none;
-}
-
-
-
-/* Restore borders of donor input fields */
-
-.forum .info input.name,
-.forum .info input.age,
-.forum .info input.weight,
-.forum .info input.nic,
-.forum .info input.date,
-.forum .info input.town {
-    
-    border: 2px solid rgb(130, 15, 15) !important;
-    background-color: white;
-    border-radius: 25px;
-    outline: none;
-}
-
-
-
-
-/* Responsive design */
-
-@media (max-width: 900px) {
+@media (max-width: 768px) {
 
     .container1 {
         flex-direction: column;
-        align-items: center;
-        gap: 30px;
+        justify-content: center;
+        gap: 35px;
+        padding: 30px 15px;
     }
 
     .headline {
-        flex: none;
-        width: 90%;
-        padding: 20px;
-        text-align: center;
+        width: 100%;
+        min-height: 250px;
+        padding: 25px;
     }
 
     .headline h1 {
-        font-size: 23px;
+        font-size: 33px;
+        color: #010101;
     }
 
     .forum {
-        flex: none;
-        width: 90%;
-        margin: 0 auto;
+        width: 100%;
+        max-width: 400px;
+        margin: 0;
     }
 }
+
 
 @media (max-width: 500px) {
 
@@ -375,5 +261,109 @@ margin-top: 8px;
     }
 }
 
+/* Profile Image Upload */
+
+.profile-image-item {
+    list-style: none;
+    width: 100%;
+}
+
+.profile-image-upload {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-image-label {
+    width: 100%;
+    min-height: 55px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 2px dashed #a6191b;
+    border-radius: 12px;
+    background: #fff5f5;
+    color: #a6191b;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.profile-image-label:hover {
+    background: #ffe5e5;
+}
+
+.profile-image-label i {
+    font-size: 20px;
+}
+
+.profile-image {
+    display: none;
+}
+
+.image-hint {
+    font-size: 12px;
+    color: #777;
+    margin: 0;
+}
+
+/* Profile Image Preview */
+
+.image-preview {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid #a6191b;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #aaa;
+    font-size: 55px;
+}
+
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 
 
+/* Donor Eligibility Agreement */
+
+.eligibility-agreement {
+    list-style: none;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.eligibility-note {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.7;
+    text-align: justify;
+    margin-bottom: 15px;
+}
+
+.agreement-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+}
+
+.agreement-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #a6191b;
+    cursor: pointer;
+    flex-shrink: 0;
+}

@@ -1,5 +1,8 @@
 
-/* General Reset */
+/* =========================================
+   GENERAL RESET
+========================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -13,23 +16,39 @@ body {
     padding-top: 15px;
 }
 
-/* Navbar */
+
+/* =========================================
+   NAVBAR
+========================================= */
+
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     background-color: #ffffff;
+
     padding: 8px 30px;
+
     border-radius: 30px;
+
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+
     border: 1px solid #e0e0e0;
+
     max-width: 1500px;
     height: 70px;
+
     margin: 0 auto;
+
     gap: 25px;
 }
 
-/* Logo */
+
+/* =========================================
+   LOGO
+========================================= */
+
 .logo-container {
     display: flex;
     align-items: center;
@@ -50,13 +69,19 @@ body {
     font-family: 'Georgia', serif;
 }
 
-/* Navigation Links */
+
+/* =========================================
+   NAVIGATION LINKS
+========================================= */
+
 .nav-links {
     display: flex;
     align-items: center;
     justify-content: flex-end;
     flex: 1;
+
     list-style: none;
+
     gap: clamp(15px, 2.5vw, 35px);
 }
 
@@ -67,9 +92,12 @@ body {
 .nav-links li a {
     text-decoration: none;
     color: #333333;
+
     font-weight: 650;
     font-size: 16px;
+
     white-space: nowrap;
+
     transition: color 0.3s ease;
 }
 
@@ -77,7 +105,11 @@ body {
     color: #ce1d23;
 }
 
-/* Navbar Icons */
+
+/* =========================================
+   NAVBAR ICONS
+========================================= */
+
 .nav-icons {
     display: flex;
     align-items: center;
@@ -86,9 +118,18 @@ body {
 }
 
 .icon-btn {
+    position: relative;
+
     color: #333333;
     font-size: 22px;
+
+    background: none;
+    border: none;
+
+    cursor: pointer;
+
     text-decoration: none;
+
     transition: color 0.3s ease;
 }
 
@@ -96,62 +137,154 @@ body {
     color: #ce1d23;
 }
 
-/* Mobile Menu Button */
+
+/* =========================================
+   NOTIFICATION DROPDOWN
+========================================= */
+
+.notification-container {
+    position: relative;
+}
+
+.notification-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Notification Count */
+
+.notification-count {
+    position: absolute;
+
+    top: -7px;
+    right: -9px;
+
+    min-width: 17px;
+    height: 17px;
+
+    padding: 0 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #ce1d23;
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    border-radius: 50px;
+
+    border: 2px solid #ffffff;
+}
+
+/* Notification Box */
+
+.notification-box {
+    display: none;
+
+    position: absolute;
+
+    top: calc(100% + 18px);
+    right: -15px;
+
+    width: 320px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+
+    z-index: 9999;
+
+    overflow: hidden;
+}
+
+.notification-box.show {
+    display: block;
+}
+
+.notification-box h3 {
+    padding: 16px;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    color: #8b181b;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+/* Notification List */
+
+.notification-list {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.no-notifications {
+    padding: 25px 15px;
+
+    text-align: center;
+
+    color: #888888;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   MOBILE MENU BUTTON
+========================================= */
+
 .menu-toggle {
     display: none;
+
     background: none;
     border: none;
+
     color: #8b181b;
+
     font-size: 25px;
+
     cursor: pointer;
 }
 
-/* Mobile Navigation */
-@media (max-width: 758px) {
-    .navbar {
-        flex-wrap: wrap;
-        gap: 15px;
-        border-radius: 15px;
-        padding: 15px;
-        height: auto;
-    }
 
-    .menu-toggle {
-        display: block;
-        margin-left: auto;
-    }
+/* =========================================
+   DONOR DROPDOWN
+========================================= */
 
-    .nav-links {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        gap: 15px;
-        order: 3;
-    }
-
-    .nav-links.show {
-        display: flex;
-    }
-}
-
-/* Donor Dropdown */
 .dropdown {
     position: relative;
 }
 
 .dropdown-menu {
     display: none;
+
     position: absolute;
+
     top: calc(100% + 12px);
     left: 0;
+
     min-width: 190px;
+
     background-color: #ffffff;
+
     list-style: none;
+
     padding: 8px 0;
     margin: 0;
+
     border-radius: 10px;
+
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+
     border: 1px solid #eeeeee;
+
     z-index: 9999;
 }
 
@@ -172,10 +305,14 @@ body {
 .dropdown-menu li a {
     display: block;
     width: 100%;
+
     padding: 12px 18px;
+
     color: #333333;
+
     font-size: 14px;
     font-weight: 500;
+
     text-decoration: none;
     white-space: nowrap;
 }
@@ -185,7 +322,11 @@ body {
     color: #025f2c;
 }
 
-/* Profile Dropdown */
+
+/* =========================================
+   PROFILE DROPDOWN
+========================================= */
+
 .profile-dropdown {
     position: relative;
 }
@@ -193,24 +334,36 @@ body {
 .profile-toggle {
     background: none;
     border: none;
+
     cursor: pointer;
+
     display: flex;
     align-items: center;
 }
 
 .profile-menu {
     display: none;
+
     position: absolute;
+
     top: calc(100% + 12px);
     right: 0;
+
     min-width: 170px;
+
     background-color: #ffffff;
+
     list-style: none;
+
     padding: 8px 0;
     margin: 0;
+
     border-radius: 10px;
+
     border: 1px solid #eeeeee;
+
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+
     z-index: 9999;
 }
 
@@ -226,10 +379,14 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
+
     padding: 12px 16px;
+
     color: #333333;
+
     font-size: 14px;
     font-weight: 500;
+
     text-decoration: none;
     white-space: nowrap;
 }
@@ -243,90 +400,817 @@ body {
     width: 16px;
 }
 
-/* Notification Container */
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 758px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+
+        border-radius: 15px;
+
+        padding: 15px;
+
+        height: auto;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .nav-links {
+        display: none;
+
+        flex-direction: column;
+
+        width: 100%;
+
+        gap: 15px;
+
+        order: 3;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-icons {
+        gap: 15px;
+    }
+
+    .notification-box {
+        right: -55px;
+        width: min(320px, calc(100vw - 40px));
+    }
+
+}
+
+
+/* =========================================
+   EMERGENCY NOTIFICATION DROPDOWN
+========================================= */
+
 .notification-container {
     position: relative;
 }
 
-/* Notification Button */
-#notificationButton {
+.notification-toggle {
     position: relative;
-    border: none;
-    background: transparent;
-    cursor: pointer;
 }
 
-/* Notification Count */
 .notification-count {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
     position: absolute;
     top: -5px;
     right: -5px;
-    background-color: red;
-    color: white;
+
+    min-width: 19px;
+    height: 19px;
+    padding: 2px 5px;
+
+    background: #e53945;
+    color: #ffffff;
+
+    border: 2px solid #ffffff;
+    border-radius: 50px;
+
     font-size: 10px;
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    font-weight: 700;
 }
 
-/* Notification Dropdown */
+
+/* Notification dropdown box */
+
 .notification-box {
-    display: none;
     position: absolute;
-    top: 40px;
+    top: calc(100% + 14px);
     right: 0;
-    width: 300px;
-    background-color: white;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    z-index: 9999;
+
+    width: 360px;
+    max-width: calc(100vw - 24px);
+    max-height: 450px;
+
+    background: #ffffff;
+    border: 1px solid #f0e4e4;
+    border-radius: 16px;
+
+    box-shadow: 0 12px 35px rgba(30, 20, 20, 0.16);
+
     overflow: hidden;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+
+    transition: all 0.25s ease;
+
+    z-index: 9999;
 }
+
+
+/* Open dropdown */
 
 .notification-box.show {
-    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
 }
+
+
+/* Dropdown heading */
 
 .notification-box h3 {
     margin: 0;
-    padding: 15px;
-    border-bottom: 1px solid #dddddd;
+    padding: 18px 20px;
+
+    font-size: 18px;
+    font-weight: 700;
+
     color: #333333;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #f1e8e8;
 }
 
-.notification-item {
+
+/* Notification list */
+
+.notification-list {
+    max-height: 380px;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+
+/* Scrollbar */
+
+.notification-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.notification-list::-webkit-scrollbar-thumb {
+    background: #d8d8d8;
+    border-radius: 10px;
+}
+
+.notification-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+/* Notification item */
+
+.emergency-notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 15px 12px;
+    margin-bottom: 6px;
+
+    border-radius: 12px;
+
+    transition: background 0.2s ease;
+}
+
+
+/* Unread */
+
+.emergency-notification-item.unread {
+    background: #fff1f2;
+    border: 1px solid #ffe0e3;
+}
+
+
+/* Read */
+
+.emergency-notification-item.read {
+    background: #ffffff;
+    border: 1px solid transparent;
+}
+
+
+/* Hover */
+
+.emergency-notification-item:hover {
+    background: #fff5f5;
+}
+
+
+/* Blood drop icon */
+
+.notification-item-icon {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 15px;
-    text-decoration: none;
+    justify-content: center;
+
+    min-width: 40px;
+    width: 40px;
+    height: 40px;
+
+    background: #ffe2e5;
+    color: #e53945;
+
+    border-radius: 50%;
+
+    font-size: 16px;
+}
+
+
+/* Notification content */
+
+.notification-item-content {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* Request message */
+
+.notification-message {
+    margin: 0 0 9px;
+
+    font-size: 14px;
+    line-height: 1.6;
+
     color: #333333;
-    border-bottom: 1px solid #eeeeee;
 }
 
-.notification-item:hover {
-    background-color: #f5f5f5;
+.notification-message strong {
+    color: #222222;
+    font-weight: 700;
 }
 
-.notification-item > i {
-    color: #b71920;
-    font-size: 20px;
-}
 
-.notification-item p {
-    margin: 5px 0 0;
+/* Location and hospital */
+
+.notification-location,
+.notification-hospital {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+
+    margin: 5px 0;
+
     font-size: 12px;
+    line-height: 1.5;
+
+    color: #666666;
+
+    overflow-wrap: anywhere;
 }
 
-/* Mobile Notification */
-@media screen and (max-width: 600px) {
+.notification-location i,
+.notification-hospital i {
+    color: #e53945;
+    margin-top: 2px;
+}
+
+
+/* New badge */
+
+.notification-unread-label {
+    display: inline-block;
+
+    margin-top: 8px;
+    padding: 4px 9px;
+
+    background: #e53945;
+    color: #ffffff;
+
+    border-radius: 50px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+
+/* Empty state */
+
+.no-notifications {
+    text-align: center;
+
+    padding: 35px 20px;
+
+    margin: 0;
+
+    color: #888888;
+    font-size: 14px;
+}
+
+
+/* Mobile responsive */
+
+@media (max-width: 480px) {
+
     .notification-box {
         position: fixed;
-        top: 70px;
-        right: 10px;
-        width: min(300px, calc(100vw - 20px));
+
+        top: 75px;
+        right: 12px;
+        left: 12px;
+
+        width: auto;
+        max-width: none;
+
+        max-height: 70vh;
     }
+
+    .notification-list {
+        max-height: calc(70vh - 65px);
+    }
+
+    .notification-box h3 {
+        padding: 16px;
+        font-size: 17px;
+    }
+
+    .emergency-notification-item {
+        padding: 13px 10px;
+    }
+
+}
+
+
+/* =========================================
+   EMERGENCY REQUEST DETAILS MODAL
+========================================= */
+
+.emergency-details-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(15, 15, 25, 0.65);
+    backdrop-filter: blur(4px);
+
+    z-index: 10000;
+}
+
+.emergency-details-overlay.show {
+    display: flex;
+}
+
+
+/* Modal */
+
+.emergency-details-modal {
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #ffffff;
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+
+    animation: emergencyModalOpen 0.25s ease;
+}
+
+
+@keyframes emergencyModalOpen {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* Header */
+
+.emergency-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 22px 24px;
+
+    background: linear-gradient(135deg, #e53945, #c62838);
+    color: #ffffff;
+}
+
+
+.emergency-details-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+
+.emergency-details-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+
+    font-size: 22px;
+}
+
+
+.emergency-details-title h2 {
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 700;
+}
+
+
+.emergency-details-title p {
+    margin: 5px 0 0;
+
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+
+.emergency-details-close {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+
+    font-size: 18px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+
+.emergency-details-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+
+/* Content */
+
+.emergency-details-content {
+    padding: 24px;
+
+    overflow-y: auto;
+
+    background: #ffffff;
+}
+
+
+.emergency-details-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+
+.emergency-details-content::-webkit-scrollbar-thumb {
+    background: #dddddd;
+    border-radius: 10px;
+}
+
+
+/* Loading */
+
+.emergency-details-loading {
+    text-align: center;
+    padding: 35px 15px;
+
+    color: #888888;
+}
+
+
+.emergency-details-loading i {
+    font-size: 28px;
+    color: #e53945;
+}
+
+
+.emergency-details-loading p {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+
+/* Footer */
+
+.emergency-details-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+
+    padding: 18px 24px;
+
+    background: #fafafa;
+    border-top: 1px solid #eeeeee;
+}
+
+
+/* Footer Buttons */
+
+.emergency-details-close-btn,
+.emergency-respond-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 18px;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+
+.emergency-details-close-btn {
+    border: 1px solid #dddddd;
+    background: #ffffff;
+    color: #444444;
+}
+
+
+.emergency-details-close-btn:hover {
+    background: #f0f0f0;
+}
+
+
+.emergency-respond-btn {
+    border: none;
+    background: #e53945;
+    color: #ffffff;
+}
+
+
+.emergency-respond-btn:hover {
+    background: #c62838;
+    transform: translateY(-1px);
+}
+
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .emergency-details-overlay {
+        padding: 12px;
+    }
+
+    .emergency-details-modal {
+        max-height: 92vh;
+        border-radius: 16px;
+    }
+
+    .emergency-details-header {
+        padding: 18px;
+    }
+
+    .emergency-details-title h2 {
+        font-size: 18px;
+    }
+
+    .emergency-details-content {
+        padding: 18px;
+    }
+
+    .emergency-details-footer {
+        padding: 15px;
+        flex-direction: column-reverse;
+    }
+
+    .emergency-details-close-btn,
+    .emergency-respond-btn {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================
+   EMERGENCY REQUEST DETAILS CONTENT
+========================================= */
+
+.emergency-request-info {
+    width: 100%;
+}
+
+/* Blood Group Highlight */
+
+.emergency-request-blood {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+    background: linear-gradient(135deg, #fff0f1, #ffe3e6);
+    border: 1px solid #ffd0d5;
+    border-radius: 14px;
+}
+
+.emergency-blood-label {
+    color: #8d2632;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.emergency-request-blood strong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    background: #e53945;
+    color: #fff;
+    font-size: 23px;
+    box-shadow: 0 5px 15px rgba(229, 57, 69, 0.2);
+}
+
+
+/* Request Details */
+
+.emergency-request-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.emergency-detail-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 16px;
+    background: #f8f9fc;
+    border: 1px solid #edf0f4;
+    border-radius: 12px;
+    transition: 0.2s ease;
+}
+
+.emergency-detail-row:hover {
+    background: #fff4f5;
+    border-color: #ffd0d5;
+}
+
+.emergency-detail-row > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: #ffe5e8;
+    color: #d83240;
+    font-size: 16px;
+}
+
+.emergency-detail-row div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.emergency-detail-row span {
+    color: #888;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.emergency-detail-row strong {
+    color: #292d36;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* Additional Details */
+
+.emergency-additional-details {
+    margin-top: 20px;
+    padding: 18px 20px;
+    background: #fffaf0;
+    border: 1px solid #f4e5c5;
+    border-radius: 12px;
+}
+
+.emergency-additional-details h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 12px;
+    color: #8b6420;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.emergency-additional-details h3 i {
+    color: #d69b27;
+}
+
+.emergency-additional-details p {
+    margin: 0;
+    color: #5e5546;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* Loading and Error Content */
+
+.emergency-details-loading {
+    text-align: center;
+    padding: 35px 15px;
+    color: #888;
+}
+
+.emergency-details-loading i {
+    font-size: 28px;
+    color: #e53945;
+}
+
+.emergency-details-loading p {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    .emergency-request-details {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .emergency-request-blood {
+        padding: 16px;
+    }
+
+    .emergency-request-blood strong {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .emergency-detail-row {
+        padding: 13px;
+    }
+
+    .emergency-additional-details {
+        padding: 15px;
+    }
+
+}
+
+.notification-date {
+    font-size: 12px;
+    color: #888;
+    margin-top: 8px;
+}
+
+.notification-date i {
+    margin-right: 5px;
+    color: #198754;
 }

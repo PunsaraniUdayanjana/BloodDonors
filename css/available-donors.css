@@ -1,0 +1,587 @@
+
+/* =========================================
+   AVAILABLE DONORS PAGE
+========================================= */
+
+.available-donors-page {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 25px;
+    min-height: 70vh;
+}
+
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.page-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.header-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff0f0;
+    color: #b71c1c;
+
+    border-radius: 50%;
+    font-size: 30px;
+}
+
+.page-header h1 {
+    color: #8b181b;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    color: #777;
+    font-size: 15px;
+}
+
+
+/* =========================================
+   DONOR SECTION
+========================================= */
+
+.donor-section {
+    margin-bottom: 50px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    color: #333;
+    font-size: 23px;
+    margin-bottom: 6px;
+}
+
+.section-heading p {
+    color: #888;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   DONOR COUNT
+========================================= */
+
+.donor-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 16px;
+
+    background: #fff0f0;
+    color: #a51b20;
+
+    border-radius: 25px;
+
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   DONOR CARDS CONTAINER
+========================================= */
+
+.donor-cards-container {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(280px, 340px)
+    );
+
+    justify-content: center;
+    gap: 25px;
+}
+
+
+/* =========================================
+   DONOR CARD
+========================================= */
+
+.donor-card {
+    width: 100%;
+    max-width: 340px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #eeeeee;
+    border-radius: 20px;
+
+    overflow: hidden;
+    padding: 15px;
+
+    color: #333333;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.donor-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================
+   DONOR PROFILE IMAGE
+========================================= */
+
+.donor-image-container {
+    width: 130px;
+    height: 130px;
+
+    margin: 0 auto 17px;
+}
+
+.donor-image {
+    width: 130px;
+    height: 130px;
+
+    display: block;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 50%;
+
+    border: 2px solid #e8a5b0;
+
+    background: #fff0f0;
+}
+
+
+/* =========================================
+   DONOR CARD CONTENT
+========================================= */
+
+.donor-card-content {
+    text-align: center;
+    padding: 0;
+}
+
+.donor-card-content h3 {
+    color: #333333;
+
+    font-size: 20px;
+    font-weight: 600;
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   RESPONDED BADGE
+========================================= */
+
+.responded-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 5px 12px;
+
+    background: #e8f8ee;
+    color: #168542;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   BLOOD GROUP
+========================================= */
+
+.donor-blood-group {
+    color: #e93649;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    margin: 2px 0 12px;
+}
+
+
+/* =========================================
+   DONOR INFORMATION
+========================================= */
+
+.donor-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.donor-info p {
+    color: #666666;
+
+    font-size: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    margin: 0;
+}
+
+.donor-info p i {
+    color: #888888;
+    width: auto;
+}
+
+
+/* =========================================
+   CARD DIVIDER
+========================================= */
+
+.donor-card-divider {
+    width: 100%;
+    height: 1px;
+
+    background: #eeeeee;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   DONOR CARD BUTTONS
+========================================= */
+
+.donor-card-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.donor-card-buttons button {
+    flex: 1;
+
+    min-height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 10px 8px;
+
+    border: none;
+    border-radius: 13px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+
+/* =========================================
+   CONTACT BUTTON
+========================================= */
+
+.contact-donor-btn {
+    background: #e93649;
+    color: #ffffff;
+}
+
+.contact-donor-btn:hover {
+    background: #c92337;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   VIEW DETAILS BUTTON
+========================================= */
+
+.donor-details-btn {
+    background: #f2f3f4;
+    color: #333333;
+
+    border: none !important;
+}
+
+.donor-details-btn:hover {
+    background: #dddddd;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.empty-state {
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    background: #ffffff;
+
+    padding: 55px 25px;
+
+    border-radius: 15px;
+
+    border: 1px dashed #d8d8d8;
+}
+
+.empty-icon {
+    width: 75px;
+    height: 75px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff0f0;
+    color: #c62828;
+
+    border-radius: 50%;
+
+    font-size: 30px;
+}
+
+.empty-state h3 {
+    color: #444;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    max-width: 480px;
+    margin: auto;
+
+    color: #888;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .available-donors-page {
+        margin-top: 30px;
+        padding: 0 15px;
+    }
+
+    .page-header h1 {
+        font-size: 26px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .donor-cards-container {
+        grid-template-columns: minmax(0, 340px);
+        justify-content: center;
+    }
+
+    .donor-card {
+        max-width: 340px;
+        width: 100%;
+    }
+
+    .donor-card-buttons {
+        gap: 8px;
+    }
+
+    .donor-card-buttons button {
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSE DATE & TIME
+========================================= */
+
+.response-date-time {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.response-date-time i {
+    color: #198754;
+    margin-right: 5px;
+}
+
+
+/* =========================================
+   CANCEL RESPONSE BUTTON
+========================================= */
+
+
+/* =========================================
+   CANCEL RESPONSE ICON
+========================================= */
+
+.cancel-response-btn {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 12px 0 0 auto;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #fff0f0;
+    color: #dc3545;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.cancel-response-btn:hover {
+    background: #dc3545;
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+.cancel-response-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   DONOR CARD POSITION
+========================================= */
+
+.donor-card {
+    position: relative;
+}
+
+
+/* =========================================
+   CANCEL RESPONSE ICON - TOP RIGHT
+========================================= */
+
+.cancel-response-btn {
+
+    position: absolute;
+
+    top: 12px;
+    right: 12px;
+
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #f36666;
+    color: #ffffff;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    z-index: 5;
+
+    transition: all 0.3s ease;
+
+}
+
+.cancel-response-btn:hover {
+
+    background: #dc3545;
+    color: #ffffff;
+
+    transform: scale(1.1);
+
+}
+
+.cancel-response-btn:disabled {
+
+    opacity: 0.6;
+    cursor: not-allowed;
+
+}
+
+
+/* =========================================
+   RESPONSE DATE & TIME
+========================================= */
+
+.response-date-time {
+
+    font-size: 13px;
+    color: #666;
+
+    line-height: 1.6;
+
+    margin-top: 8px;
+
+}
+
+.response-date-time i {
+
+    color: #198754;
+
+    margin-right: 5px;
+
+}
+
+.response-date-time strong {
+
+    color: #444;
+
+}

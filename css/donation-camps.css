@@ -394,3 +394,18 @@ body {
 
     min-height: 100vh;
 }
+
+
+/* =====================================
+   CAMP POST NOTIFICATION HIGHLIGHT
+===================================== */
+
+.camp-post {
+    scroll-margin-top: 100px;
+}
+
+.camp-post.highlight-camp-post {
+    outline: 3px solid #e63946;
+    box-shadow: 0 0 20px rgba(230, 57, 70, 0.35);
+    transition: outline 0.3s ease, box-shadow 0.3s ease;
+}

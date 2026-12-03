@@ -8,26 +8,34 @@
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/login.css">
+    <link rel="icon" type="image/png" href="../images/cropped_circle.png">
+
+    <script>
+        if (new URLSearchParams(window.location.search).get("form") === "register") {
+            document.documentElement.classList.add("register-error");
+        }
+    </script>
 </head>
 
 <body>
     <div class="container">
       <div class="form-box login">
-        <form action="">
+        <form action="../php/auth/login.php" method="post">
             <img src="../images/cropped_circle.png" alt="Blood Donors Logo" class="logo">
             <p style="font-weight: bold; color: #A6191B;">A Moment Can Change a Life</p>
+            <div id="loginError" class="error-message"></div>
             <div class="input-box">
-                <input type="text" placeholder="Username" required>
+                <input type="text" name="username" placeholder="Username" >
                 <i class='bx bxs-user'></i>
             </div>
             <div class="input-box">
-                <input type="password" placeholder="Password" required>
+                <input type="password" name="password" placeholder="Password" >
                 <i class='bx bxs-lock-open-alt'></i>
             </div>
             <div class="forgot-link">
                 <a href="#" style="display: inline-block; margin-top: 10px; text-decoration: underline;">forgot password?</a>
             </div>
-            <button type="button" class="btn" onclick="window.location.href='home-page.html'">Login</button>
+            <button type="submit" class="btn">Login</button>
             <p> or login with </p>
             <div class="social-icons">
                 <a href="#"><i class='bx bxl-google' style='color:#DB4437'  ></i></a>
@@ -42,21 +50,25 @@
       </div>
 
       <div class="form-box register">
-        <form action="">
+        <form action="../php/auth/register.php" method="post">
             <img src="../images/cropped_circle.png" alt="Blood Donors Logo" class="logo">
             <p style="font-weight: bold; color: #A6191B;">A Moment Can Change a Life</p>
+            <div id="registerError" class="error-message"></div>
             <div class="input-box">
-                <input type="text" placeholder="Username" required>
+                <input type="text" name="username" placeholder="Username" required>
                 <i class='bx bxs-user'></i>
             </div>
             <div class="input-box">
-                <input type="email" placeholder="Email" required>
+                <input type="email" name="email" placeholder="Email" required>
                 <i class='bx bxs-envelope'></i>
             </div>
             <div class="input-box">
-                <input type="password" placeholder="Password" required>
+                <input type="password" name="password" placeholder="Password">
                 <i class='bx bxs-lock-open-alt'></i>
             </div>
+
+            <p class="password-hint"><i class="fa-solid fa-circle-info"></i>Password must contain at least 8 characters.</p>
+
             <button type="submit" class="btn">Register</button>
             <p> or register with </p>
             <div class="social-icons">
