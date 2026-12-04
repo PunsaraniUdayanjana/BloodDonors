@@ -2,30 +2,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Basic Page Information -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Registered Donors | BloodDonors</title>
 
-    <!-- Font Awesome -->
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- CSS Files -->
+    <!-- Shared CSS Files -->
     <link rel="stylesheet" href="../css/navbar.css">
     <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/music-player.css">
+    <link rel="stylesheet" href="../css/chat-box.css">
+    <link rel="stylesheet" href="../css/emergency-request.css">
+
+    <!-- Registered Donors Page Stylesheet -->
     <link rel="stylesheet" href="../css/registered-donors.css">
+
+    <!-- Website Favicon -->
     <link rel="icon" type="image/png" href="../images/cropped_circle.png">
 </head>
 
 <body>
 
-    <!-- Navbar -->
+    <!-- Navigation Bar -->
     <div id="navbar"></div>
 
-    <!-- Registered Donors Section -->
+    <!-- Emergency Request Popup -->
+    <div id="emergency-popup-container"></div>
+
+    <!-- Background Music Player -->
+    <div id="music-player"></div>
+
+    <!-- Chat Box -->
+    <div id="chat-box"></div>
+
+    <!-- =====================================
+         REGISTERED DONORS SECTION
+    ====================================== -->
     <section class="registered-donors-section">
 
+        <!-- Page Header -->
         <div class="page-header">
             <h1>REGISTERED DONORS</h1>
             <p>
@@ -40,51 +59,59 @@
             Donor registration completed successfully!
         </div>
 
-        <!-- Blood Group Donor Counts -->
+        <!-- Blood Group Donor Count Cards -->
         <div class="blood-group-counts" id="bloodGroupCounts">
 
+            <!-- A+ Donor Count -->
             <div class="blood-count-card">
                 <h3>A+</h3>
                 <p class="blood-count" id="count-A+">0</p>
                 <span>Donors</span>
             </div>
 
+            <!-- A- Donor Count -->
             <div class="blood-count-card">
                 <h3>A-</h3>
                 <p class="blood-count" id="count-A-">0</p>
                 <span>Donors</span>
             </div>
 
+            <!-- B+ Donor Count -->
             <div class="blood-count-card">
                 <h3>B+</h3>
                 <p class="blood-count" id="count-B+">0</p>
                 <span>Donors</span>
             </div>
 
+            <!-- B- Donor Count -->
             <div class="blood-count-card">
                 <h3>B-</h3>
                 <p class="blood-count" id="count-B-">0</p>
                 <span>Donors</span>
             </div>
 
+            <!-- AB+ Donor Count -->
             <div class="blood-count-card">
                 <h3>AB+</h3>
                 <p class="blood-count" id="count-AB+">0</p>
                 <span>Donors</span>
             </div>
 
+            <!-- AB- Donor Count -->
             <div class="blood-count-card">
                 <h3>AB-</h3>
                 <p class="blood-count" id="count-AB-">0</p>
                 <span>Donors</span>
             </div>
 
+            <!-- O+ Donor Count -->
             <div class="blood-count-card">
                 <h3>O+</h3>
                 <p class="blood-count" id="count-O+">0</p>
                 <span>Donors</span>
             </div>
 
+            <!-- O- Donor Count -->
             <div class="blood-count-card">
                 <h3>O-</h3>
                 <p class="blood-count" id="count-O-">0</p>
@@ -93,18 +120,21 @@
 
         </div>
 
-        <!-- Loading Message -->
+        <!-- Donor Data Loading Message -->
         <p id="loadingMessage" class="status-message">Loading registered donors...</p>
 
-        <!-- Error Message -->
+        <!-- Donor Data Error Message -->
         <p id="errorMessage" class="error-message"></p>
 
-        <!-- Donor Cards -->
+        <!-- Registered Donor Cards Container -->
         <div class="donor-cards" id="donorCards"></div>
 
     </section>
 
-    <!-- Edit Donor Modal -->
+
+    <!-- =====================================
+         EDIT DONOR MODAL
+    ====================================== -->
     <div id="editDonorModal" class="edit-donor-modal">
 
         <div class="edit-donor-modal-content">
@@ -117,6 +147,7 @@
                     Edit Donor Details
                 </h2>
 
+                <!-- Close Modal Button -->
                 <button type="button"
                     class="close-edit-modal"
                     id="closeEditModal">
@@ -130,8 +161,10 @@
             <!-- Edit Donor Form -->
             <form id="editDonorForm">
 
+                <!-- Hidden Donor ID -->
                 <input type="hidden" id="editDonorId">
 
+                <!-- Donor Full Name -->
                 <div class="edit-form-group">
 
                     <label for="editFullName">Full Name</label>
@@ -142,8 +175,10 @@
 
                 </div>
 
+                <!-- Donor Age and Blood Group -->
                 <div class="edit-form-row">
 
+                    <!-- Donor Age -->
                     <div class="edit-form-group">
 
                         <label for="editAge">Age</label>
@@ -156,6 +191,7 @@
 
                     </div>
 
+                    <!-- Donor Blood Group -->
                     <div class="edit-form-group">
 
                         <label for="editBloodGroup">Blood Group</label>
@@ -178,8 +214,10 @@
 
                 </div>
 
+                <!-- Donor Weight and Contact Number -->
                 <div class="edit-form-row">
 
+                    <!-- Donor Weight -->
                     <div class="edit-form-group">
 
                         <label for="editWeight">Weight (kg)</label>
@@ -192,6 +230,7 @@
 
                     </div>
 
+                    <!-- Donor Contact Number -->
                     <div class="edit-form-group">
 
                         <label for="editContact">Contact Number</label>
@@ -204,6 +243,7 @@
 
                 </div>
 
+                <!-- Donor NIC Number -->
                 <div class="edit-form-group">
 
                     <label for="editNIC">NIC Number</label>
@@ -214,6 +254,7 @@
 
                 </div>
 
+                <!-- Last Blood Donation Date -->
                 <div class="edit-form-group">
 
                     <label for="editLastDonated">Last Donated Date</label>
@@ -224,6 +265,7 @@
 
                 </div>
 
+                <!-- Donor Location -->
                 <div class="edit-form-group">
 
                     <label for="editLocation">Town / District</label>
@@ -234,6 +276,7 @@
 
                 </div>
 
+                <!-- Chronic Illnesses and Medications -->
                 <div class="edit-form-group">
 
                     <label for="editIllnesses">
@@ -245,9 +288,10 @@
 
                 </div>
 
-                <!-- Modal Buttons -->
+                <!-- Edit Modal Action Buttons -->
                 <div class="edit-modal-actions">
 
+                    <!-- Cancel Edit Button -->
                     <button type="button"
                         id="cancelEditBtn"
                         class="cancel-edit-btn">
@@ -256,6 +300,7 @@
 
                     </button>
 
+                    <!-- Update Donor Button -->
                     <button type="submit"
                         class="save-edit-btn">
 
@@ -272,12 +317,17 @@
 
     </div>
 
-    <!-- Footer -->
+
+    <!-- Footer Section -->
     <div id="footer"></div>
 
+
     <!-- JavaScript Files -->
-    <script src="../js/navbar.js"></script>
     <script src="../js/footer.js"></script>
+    <script src="../js/navbar.js"></script>
+    <script src="../js/music-player.js"></script>
+    <script src="../js/emergency-request.js"></script>
+    <script src="../js/chat-box.js"></script>
     <script src="../js/registered-donors.js"></script>
 
 </body>

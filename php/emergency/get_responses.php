@@ -1,9 +1,23 @@
 
 <?php
 
+// ========================================
+// START SESSION
+// ========================================
+
 session_start();
 
+
+// ========================================
+// SET JSON RESPONSE HEADER
+// ========================================
+
 header("Content-Type: application/json");
+
+
+// ========================================
+// CONNECT TO DATABASE
+// ========================================
 
 require_once __DIR__ . "/../config/db.php";
 
@@ -26,9 +40,11 @@ $user_id = (int) $_SESSION["user_id"];
 
 
 // =========================================
-// 2. GET RESPONDED DONORS
+// 2. PREPARE QUERY TO GET RESPONDED DONORS
 // =========================================
 
+// Retrieve donors who accepted the logged-in user's
+// active emergency requests
 $sql = "
     SELECT
         er.request_id,
@@ -71,6 +87,7 @@ $sql = "
 $stmt = $conn->prepare($sql);
 
 
+// Check whether the query was prepared successfully
 if (!$stmt) {
 
     echo json_encode([
@@ -83,7 +100,7 @@ if (!$stmt) {
 
 
 // =========================================
-// 3. EXECUTE QUERY
+// 3. EXECUTE DATABASE QUERY
 // =========================================
 
 $stmt->bind_param("i", $user_id);
@@ -103,7 +120,7 @@ if (!$stmt->execute()) {
 
 
 // =========================================
-// 4. GET RESULTS
+// 4. FETCH RESPONDED DONOR DETAILS
 // =========================================
 
 $result = $stmt->get_result();
@@ -118,7 +135,7 @@ while ($row = $result->fetch_assoc()) {
 
 
 // =========================================
-// 5. SEND JSON RESPONSE
+// 5. RETURN DONOR DATA AS JSON
 // =========================================
 
 echo json_encode([
@@ -131,6 +148,10 @@ echo json_encode([
 
 ], JSON_UNESCAPED_UNICODE);
 
+
+// =========================================
+// 6. CLOSE DATABASE CONNECTIONS
+// =========================================
 
 $stmt->close();
 $conn->close();

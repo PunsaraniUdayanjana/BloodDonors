@@ -1,15 +1,26 @@
+
+/* Google Fonts Import */
 @import url('https://fonts.googleapis.com/css2? family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
 
-*{
-margin: 0;
-padding: 0;
-box-sizing: border-box;
-font-family: 'Poppins', sans-serif;
+
+/* =====================================
+   GENERAL RESET
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
 }
 
 
-/* Style the page background and center the login container */
-body{
+/* =====================================
+   PAGE BACKGROUND
+===================================== */
+
+/* Center the Login and Registration Container */
+body {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -18,7 +29,11 @@ body{
 }
 
 
-/* Main container for the login and registration forms */
+/* =====================================
+   MAIN LOGIN AND REGISTER CONTAINER
+===================================== */
+
+/* Main Container */
 .container {
     position: relative;
     width: 850px;
@@ -31,7 +46,11 @@ body{
 }
 
 
-/* styles for the login and registration form sections */
+/* =====================================
+   LOGIN AND REGISTER FORM SECTIONS
+===================================== */
+
+/* Form Box Styling */
 .form-box {
     position: absolute;
     right: 0;
@@ -47,52 +66,49 @@ body{
     transition: .6s ease-in-out 1.2s, visibility 0s 1s;
 }
 
-
-/* Add space above the footer links */
+/* Footer Links Spacing */
 .footer-links {
     margin-top: 10x;
 }
 
-
-/* Move the form to the left when the container becomes active */
+/* Move Form When Container Is Active */
 .container.active .form-box {
     right: 50%;
 }
 
-
-/* Hide the registration form by default */
+/* Hide Registration Form by Default */
 .form-box.register {
     visibility: hidden;
 }
 
-
-/* Show the registration form when the container is active */
+/* Show Registration Form When Active */
 .container.active .form-box.register {
     visibility: visible;
 }
 
-
-/* Make the form take up the full width  */
+/* Form Width */
 form {
     width: 100%;
 }
 
-
-/* Style headings inside the main container */
+/* Form Headings */
 .container h1 {
     font-size: 36px;
     margin: -10px 0;
 }
 
 
-/* Position  input field and  icon */
+/* =====================================
+   INPUT FIELDS
+===================================== */
+
+/* Input Field Container */
 .input-box {
     position: relative;
     margin: 15px 0;
 }
 
-
-/* Style text, email, and password input fields */
+/* Text, Email and Password Inputs */
 .input-box input {
     width: 100%;
     padding: 13px 50px 13px 20px;
@@ -105,16 +121,13 @@ form {
     font-weight: 500;
 }
 
-
-/* Style the placeholder text  */
+/* Input Placeholder Text */
 .input-box input::placeholder {
     color: #888;
     font-weight: 400;
 }
 
-
-
-/* Position the icons  */
+/* Input Field Icons */
 .input-box i {
     position: absolute;
     right: 20px;
@@ -125,21 +138,28 @@ form {
 }
 
 
-/* Add spacing around the forgot-password link */
+/* =====================================
+   FORGOT PASSWORD SECTION
+===================================== */
+
+/* Forgot Password Link Spacing */
 .forgot-link {
     margin: -15px 0 15px;
 }
 
-
-/* Style the forgot-password link */
+/* Forgot Password Link Styling */
 .forgot-link a {
     font-size: 14.5px;
     color: #333;
     text-decoration: none;
 }
 
-/* styles for Login and Register buttons */
 
+/* =====================================
+   LOGIN AND REGISTER BUTTONS
+===================================== */
+
+/* Main Form Button */
 .btn {
     width: 50%;
     height: 48px;
@@ -154,21 +174,23 @@ form {
 }
 
 
-/* Style paragraphs  */
+/* =====================================
+   FORM TEXT AND SOCIAL MEDIA
+===================================== */
+
+/* Form Paragraphs */
 .container p {
     font-size: 14.5px;
     margin: 15px 0;
 }
 
-
-/* Arrange social media icons in a horizontal row */
+/* Social Media Icons Container */
 .social-icons {
     display: flex;
     justify-content: center;
 }
 
-
-/* Style the  social media icons */
+/* Individual Social Media Icons */
 .social-icons a {
     display: inline-flex;
     padding: 10px;
@@ -181,15 +203,18 @@ form {
 }
 
 
-/* Container for the  sliding panels */
+/* =====================================
+   SLIDING TOGGLE PANELS
+===================================== */
+
+/* Toggle Panel Container */
 .toggle-box {
     position: absolute;
     width: 100%;
     height: 100%;
 }
 
-
-/* Create the red background shape for the sliding panels */
+/* Red Background Shape */
 .toggle-box::before {
     content: '';
     position: absolute;
@@ -202,14 +227,12 @@ form {
     transition: 1.8s ease-in-out;
 }
 
-
-/* Move the red background when switching between forms */
+/* Move Background When Switching Forms */
 .container.active .toggle-box::before {
     left: 50%;
 }
 
-
-/* styles for the left and right sliding panels */
+/* Toggle Panel Base Styling */
 .toggle-panel {
     position: absolute;
     width: 50%;
@@ -223,42 +246,36 @@ form {
     transition: .6s ease-in-out;
 }
 
-
-/* Set the initial position and transition for the left panel */
+/* Left Toggle Panel Initial Position */
 .toggle-panel.toggle-left {
     left: 0;
     transition-delay: 1.2s;
 }
 
-
-/* Move the left panel out of view when the container is active */
+/* Move Left Panel When Active */
 .container.active .toggle-panel.toggle-left {
     left: -50%;
     transition-delay: .6s;
 }
 
-
-/* Position the right panel outside the container */
+/* Right Toggle Panel Initial Position */
 .toggle-panel.toggle-right {
     right: -50%;
     transition-delay: .6s;
 }
 
-
-/* Bring the right panel into view when the container is active */
+/* Show Right Panel When Active */
 .container.active .toggle-panel.toggle-right {
     right: 0;
     transition-delay: 1.2s;
 }
 
-
-/* Add space below the panel description */
+/* Toggle Panel Description */
 .toggle-panel p {
     margin-bottom: 20px;
 }
 
-
-/* Make the panel buttons transparent with white borders */
+/* Toggle Panel Buttons */
 .toggle-panel .btn {
     width: 160px;
     height: 46px;
@@ -268,7 +285,11 @@ form {
 }
 
 
-/* Set the size and appearance of the Blood Donors logo */
+/* =====================================
+   WEBSITE LOGO
+===================================== */
+
+/* Blood Donors Logo */
 .logo {
     width: 60px;
     height: 60px;
@@ -277,73 +298,99 @@ form {
     margin-top: 20px;
 }
 
-/* Responsive styles for screens smaller than 650px */
+
+/* =====================================
+   RESPONSIVE DESIGN - TABLET AND MOBILE
+===================================== */
+
 @media screen and (max-width: 650px) {
-    .container {                                        /* Adjust the container height for smaller screens */
+
+    /* Responsive Main Container */
+    .container {
         height: calc(100vh - 40px);
     }
 
+    /* Responsive Form Box */
     .form-box {
         bottom: 0;
-        width: 100%;                                      /* Make the form occupy the bottom 70% of the container */
+        width: 100%;
         height: 70%;
     }
 
+    /* Move Form When Container Is Active */
     .container.active .form-box {
-        right: 0;                                         /* Move the form when switching between login and registration */
+        right: 0;
         bottom: 30%;
     }
 
+    /* Responsive Toggle Background */
     .toggle-box::before {
         left: 0;
         top: -270%;
-        width: 100%;                                    /* Adjust the red background shape for the mobile layout */
+        width: 100%;
         height: 300%;
         border-radius: 20vw;
     }
 
+    /* Move Toggle Background When Active */
     .container.active .toggle-box::before {
-        left: 0;                                        /* Move the red background down when the container is active */
+        left: 0;
         top: 70%;
     }
 
+    /* Responsive Toggle Panels */
     .toggle-panel {
-        width: 100%;                                    /* Make the sliding panels span the full container width */
+        width: 100%;
         height: 30%;
     }
 
+    /* Responsive Left Panel */
     .toggle-panel.toggle-left {
-        top: 0;                                         /* Position the left panel at the top */
+        top: 0;
     }
 
+    /* Move Left Panel When Active */
     .container.active .toggle-panel.toggle-left {
         left: 0;
-        top: -30%;                                          /* Move the left panel upward when the container is active */
+        top: -30%;
     }
 
+    /* Responsive Right Panel */
     .toggle-panel.toggle-right {
         right: 0;
-        bottom: -30%;                                       /* Position the right panel below the visible area */
+        bottom: -30%;
     }
 
+    /* Show Right Panel When Active */
     .container.active .toggle-panel.toggle-right {
         bottom: 0;
-    }                                                       /* Bring the right panel into view at the bottom */
+    }
 }
 
 
+/* =====================================
+   RESPONSIVE DESIGN - SMALL MOBILE
+===================================== */
 
-/* Extra responsive adjustments for screens smaller than 400px */
 @media screen and (max-width: 400px) {
+
+    /* Reduce Form Padding */
     .form-box {
-        padding: 20px;                                      /* Reduce the padding around forms on very small screens */
+        padding: 20px;
     }
 
+    /* Adjust Toggle Panel Heading */
     .toggle-panel h1 {
         font-size: 30px;
-    }                                                       /* Reduce heading size to fit narrow screens */
+    }
 }
 
+
+/* =====================================
+   ERROR MESSAGE STYLING
+===================================== */
+
+/* Form Error Message */
 .error-message {
     display: none;
     width: 100%;
@@ -357,12 +404,19 @@ form {
     text-align: center;
 }
 
+/* Disable Transitions During Registration Error */
 html.register-error .form-box,
 html.register-error .toggle-box::before,
 html.register-error .toggle-panel {
     transition: none;
 }
 
+
+/* =====================================
+   PASSWORD HINT
+===================================== */
+
+/* Password Requirement Hint */
 .password-hint {
     font-size: 12px;
     color: #888;
@@ -371,9 +425,9 @@ html.register-error .toggle-panel {
     padding-left: 5px;
 }
 
+/* Password Hint Icon */
 .password-hint i {
     color: #0c912b;
     font-size: 13px;
     margin-right: 4px;
 }
-

@@ -1,0 +1,538 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* Admin Layout */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: #960000;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 18px;
+    flex-shrink: 0;
+}
+
+/* Sidebar Brand */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px 22px;
+}
+
+/* Brand Logo */
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.brand-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Brand Name */
+.sidebar-brand h2 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.sidebar-brand span {
+    font-size: 12px;
+    color: #f2cbd0;
+}
+
+/* Sidebar Divider */
+.sidebar-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.18);
+    margin-bottom: 28px;
+}
+
+/* Sidebar Menu Label */
+.menu-label {
+    color: #e6b8be;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 0 12px;
+    margin-bottom: 13px;
+}
+
+/* Sidebar Navigation */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Navigation Links */
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #f6e9eb;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+/* Navigation Icons */
+.nav-icon {
+    width: 22px;
+    font-size: 20px;
+    text-align: center;
+}
+
+/* Navigation Hover and Active Effects */
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(255,255,255,0.16);
+    color: white;
+}
+
+/* Sidebar Bottom Section */
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+/* Admin Profile Section */
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px 8px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Profile Avatars */
+.profile-avatar,
+.topbar-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    color: #960000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+/* Profile Information */
+.profile-info {
+    min-width: 0;
+}
+
+.profile-info strong,
+.profile-info span {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.profile-info strong {
+    font-size: 13px;
+}
+
+.profile-info span {
+    font-size: 11px;
+    color: #edcbd0;
+    margin-top: 5px;
+}
+
+/* Logout Button */
+.logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: white;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Logout Icon */
+.logout-btn span {
+    font-size: 20px;
+}
+
+/* Logout Hover Effect */
+.logout-btn:hover {
+    background: white;
+    color: #960000;
+}
+
+/* Main Content Area */
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Topbar Section */
+.topbar {
+    background: white;
+    min-height: 90px;
+    padding: 18px 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+/* Topbar Label */
+.topbar-label {
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    font-weight: bold;
+}
+
+/* Topbar Heading */
+.topbar h2 {
+    color: #292929;
+    font-size: 22px;
+    margin-top: 6px;
+}
+
+/* Topbar Admin Profile */
+.topbar-admin {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topbar-admin strong,
+.topbar-admin span {
+    display: block;
+}
+
+.topbar-admin strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.topbar-admin span {
+    color: #888;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* Topbar Avatar */
+.topbar-avatar {
+    background: #f8e7ea;
+}
+
+/* Dashboard Content Section */
+.dashboard-content {
+    padding: 35px 38px;
+}
+
+/* Welcome Section */
+.welcome-section {
+    background: linear-gradient(120deg, #960000, #a31313);
+    color: white;
+    padding: 30px 35px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 5px 16px rgba(141,23,40,0.15);
+}
+
+/* Welcome Heading */
+.welcome-section h1 {
+    font-size: 25px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* Welcome Description */
+.welcome-section p {
+    color: #f6dfe2;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Welcome Logo */
+.welcome-icon {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Dashboard Section Heading */
+.section-heading {
+    margin: 35px 0 20px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    color: #292929;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: #888;
+    font-size: 13px;
+}
+
+/* Dashboard Cards */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Individual Dashboard Card */
+.dashboard-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    border-left: 4px solid #b51224;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: 0.3s ease;
+}
+
+/* Dashboard Card Hover Effect */
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.09);
+    border-left-color: #761522;
+}
+
+/* Dashboard Card Top Section */
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+/* Dashboard Card Icons */
+.card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* User Accounts Icon */
+.users-icon {
+    background: #fce8eb;
+    color: #b51224;
+}
+
+/* Donor Records Icon */
+.donors-icon {
+    background: #e8f5ed;
+    color: #21834a;
+}
+
+/* Emergency Requests Icon */
+.emergency-icon {
+    background: #fff2df;
+    color: #d17b13;
+}
+
+/* System Records Icon */
+.records-icon {
+    background: #e9edfa;
+    color: #4b5fa5;
+}
+
+/* Dashboard Card Arrow */
+.card-arrow {
+    color: #aaa;
+    font-size: 22px;
+    transition: 0.3s;
+}
+
+.dashboard-card:hover .card-arrow {
+    color: #b51224;
+    transform: translate(3px, -3px);
+}
+
+/* Dashboard Card Heading */
+.dashboard-card h3 {
+    color: #292929;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+/* Dashboard Card Description */
+.dashboard-card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 44px;
+}
+
+/* Dashboard Card Link */
+.card-link {
+    display: inline-block;
+    color: #a31528;
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+/* Dashboard Footer */
+.dashboard-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid #e5e5e5;
+    margin-top: 45px;
+    padding-top: 20px;
+    color: #999;
+    font-size: 12px;
+}
+
+/* Responsive Design for Tablets */
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .dashboard-content {
+        padding: 25px;
+    }
+
+    .topbar {
+        padding: 18px 25px;
+    }
+}
+
+/* Responsive Design for Mobile Devices */
+@media (max-width: 650px) {
+
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .sidebar-divider,
+    .menu-label {
+        display: none;
+    }
+
+    .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 15px;
+    }
+
+    .nav-link {
+        font-size: 12px;
+        padding: 11px 8px;
+        gap: 7px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+        padding-top: 10px;
+    }
+
+    .admin-profile {
+        padding: 10px 5px;
+    }
+
+    .topbar {
+        padding: 18px;
+    }
+
+    .topbar-label {
+        font-size: 9px;
+    }
+
+    .topbar h2 {
+        font-size: 19px;
+    }
+
+    .topbar-admin {
+        display: none;
+    }
+
+    .dashboard-content {
+        padding: 20px 15px;
+    }
+
+    .welcome-section {
+        padding: 23px 20px;
+    }
+
+    .welcome-section h1 {
+        font-size: 20px;
+    }
+
+    .welcome-icon {
+        font-size: 38px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .dashboard-footer {
+        flex-direction: column;
+    }
+}

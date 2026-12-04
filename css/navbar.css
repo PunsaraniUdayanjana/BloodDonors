@@ -10,6 +10,7 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+/* Page Background and Spacing */
 body {
     background-color: #f4f4f4;
     padding: 0;
@@ -21,6 +22,7 @@ body {
    NAVBAR
 ========================================= */
 
+/* Main Navbar Layout */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -49,6 +51,7 @@ body {
    LOGO
 ========================================= */
 
+/* Logo Container */
 .logo-container {
     display: flex;
     align-items: center;
@@ -56,12 +59,14 @@ body {
     flex-shrink: 0;
 }
 
+/* Logo Image */
 .logo-img {
     width: 35px;
     height: 35px;
     object-fit: contain;
 }
 
+/* Brand Name */
 .brand-name {
     color: #8b181b;
     font-weight: 700;
@@ -74,6 +79,7 @@ body {
    NAVIGATION LINKS
 ========================================= */
 
+/* Navigation Links Container */
 .nav-links {
     display: flex;
     align-items: center;
@@ -85,10 +91,12 @@ body {
     gap: clamp(15px, 2.5vw, 35px);
 }
 
+/* Navigation List Items */
 .nav-links li {
     flex-shrink: 0;
 }
 
+/* Navigation Link Styling */
 .nav-links li a {
     text-decoration: none;
     color: #333333;
@@ -101,6 +109,7 @@ body {
     transition: color 0.3s ease;
 }
 
+/* Navigation Link Hover Effect */
 .nav-links li a:hover {
     color: #ce1d23;
 }
@@ -110,6 +119,7 @@ body {
    NAVBAR ICONS
 ========================================= */
 
+/* Navbar Icons Container */
 .nav-icons {
     display: flex;
     align-items: center;
@@ -117,6 +127,7 @@ body {
     flex-shrink: 0;
 }
 
+/* Individual Navbar Icon Buttons */
 .icon-btn {
     position: relative;
 
@@ -133,6 +144,7 @@ body {
     transition: color 0.3s ease;
 }
 
+/* Navbar Icon Hover Effect */
 .icon-btn:hover {
     color: #ce1d23;
 }
@@ -142,18 +154,19 @@ body {
    NOTIFICATION DROPDOWN
 ========================================= */
 
+/* Notification Container */
 .notification-container {
     position: relative;
 }
 
+/* Notification Toggle Button */
 .notification-toggle {
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-/* Notification Count */
-
+/* Notification Count Badge */
 .notification-count {
     position: absolute;
 
@@ -180,8 +193,7 @@ body {
     border: 2px solid #ffffff;
 }
 
-/* Notification Box */
-
+/* Notification Dropdown Box */
 .notification-box {
     display: none;
 
@@ -204,10 +216,12 @@ body {
     overflow: hidden;
 }
 
+/* Show Notification Dropdown */
 .notification-box.show {
     display: block;
 }
 
+/* Notification Dropdown Heading */
 .notification-box h3 {
     padding: 16px;
 
@@ -220,12 +234,12 @@ body {
 }
 
 /* Notification List */
-
 .notification-list {
     max-height: 350px;
     overflow-y: auto;
 }
 
+/* Empty Notification Message */
 .no-notifications {
     padding: 25px 15px;
 
@@ -240,6 +254,7 @@ body {
    MOBILE MENU BUTTON
 ========================================= */
 
+/* Mobile Navigation Toggle Button */
 .menu-toggle {
     display: none;
 
@@ -258,10 +273,12 @@ body {
    DONOR DROPDOWN
 ========================================= */
 
+/* Donor Dropdown Container */
 .dropdown {
     position: relative;
 }
 
+/* Donor Dropdown Menu */
 .dropdown-menu {
     display: none;
 
@@ -288,20 +305,24 @@ body {
     z-index: 9999;
 }
 
+/* Donor Dropdown Toggle */
 .dropdown-toggle {
     display: inline-flex;
     align-items: center;
     gap: 8px;
 }
 
+/* Show Donor Dropdown When Open */
 .dropdown.open .dropdown-menu {
     display: block;
 }
 
+/* Dropdown List Items */
 .dropdown-menu li {
     width: 100%;
 }
 
+/* Dropdown Links */
 .dropdown-menu li a {
     display: block;
     width: 100%;
@@ -317,6 +338,7 @@ body {
     white-space: nowrap;
 }
 
+/* Dropdown Link Hover Effect */
 .dropdown-menu li a:hover {
     background-color: #e1ffe6;
     color: #025f2c;
@@ -327,10 +349,12 @@ body {
    PROFILE DROPDOWN
 ========================================= */
 
+/* Profile Dropdown Container */
 .profile-dropdown {
     position: relative;
 }
 
+/* Profile Toggle Button */
 .profile-toggle {
     background: none;
     border: none;
@@ -341,6 +365,7 @@ body {
     align-items: center;
 }
 
+/* Profile Dropdown Menu */
 .profile-menu {
     display: none;
 
@@ -367,14 +392,17 @@ body {
     z-index: 9999;
 }
 
+/* Show Profile Dropdown When Open */
 .profile-dropdown.open .profile-menu {
     display: block;
 }
 
+/* Profile Dropdown List Items */
 .profile-menu li {
     width: 100%;
 }
 
+/* Profile Dropdown Links */
 .profile-menu li a {
     display: flex;
     align-items: center;
@@ -391,11 +419,13 @@ body {
     white-space: nowrap;
 }
 
+/* Profile Link Hover Effect */
 .profile-menu li a:hover {
     background-color: #e1ffe6;
     color: #025f2c;
 }
 
+/* Profile Dropdown Link Icons */
 .profile-menu li a i {
     width: 16px;
 }
@@ -407,6 +437,7 @@ body {
 
 @media (max-width: 758px) {
 
+    /* Responsive Navbar Layout */
     .navbar {
         flex-wrap: wrap;
         gap: 15px;
@@ -418,11 +449,13 @@ body {
         height: auto;
     }
 
+    /* Show Mobile Menu Button */
     .menu-toggle {
         display: block;
         margin-left: auto;
     }
 
+    /* Hide Navigation Links by Default */
     .nav-links {
         display: none;
 
@@ -435,14 +468,17 @@ body {
         order: 3;
     }
 
+    /* Show Navigation Links When Active */
     .nav-links.show {
         display: flex;
     }
 
+    /* Responsive Navbar Icons */
     .nav-icons {
         gap: 15px;
     }
 
+    /* Responsive Notification Dropdown */
     .notification-box {
         right: -55px;
         width: min(320px, calc(100vw - 40px));
@@ -455,14 +491,17 @@ body {
    EMERGENCY NOTIFICATION DROPDOWN
 ========================================= */
 
+/* Notification Container */
 .notification-container {
     position: relative;
 }
 
+/* Notification Toggle Button */
 .notification-toggle {
     position: relative;
 }
 
+/* Emergency Notification Count Badge */
 .notification-count {
     display: none;
     align-items: center;
@@ -487,8 +526,11 @@ body {
 }
 
 
-/* Notification dropdown box */
+/* =========================================
+   NOTIFICATION DROPDOWN BOX
+========================================= */
 
+/* Notification Dropdown Box */
 .notification-box {
     position: absolute;
     top: calc(100% + 14px);
@@ -515,18 +557,14 @@ body {
     z-index: 9999;
 }
 
-
-/* Open dropdown */
-
+/* Open Notification Dropdown */
 .notification-box.show {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
 }
 
-
-/* Dropdown heading */
-
+/* Notification Dropdown Heading */
 .notification-box h3 {
     margin: 0;
     padding: 18px 20px;
@@ -541,9 +579,7 @@ body {
     border-bottom: 1px solid #f1e8e8;
 }
 
-
-/* Notification list */
-
+/* Notification List Container */
 .notification-list {
     max-height: 380px;
     overflow-y: auto;
@@ -551,24 +587,32 @@ body {
 }
 
 
-/* Scrollbar */
+/* =========================================
+   NOTIFICATION SCROLLBAR
+========================================= */
 
+/* Notification Scrollbar Width */
 .notification-list::-webkit-scrollbar {
     width: 6px;
 }
 
+/* Notification Scrollbar Thumb */
 .notification-list::-webkit-scrollbar-thumb {
     background: #d8d8d8;
     border-radius: 10px;
 }
 
+/* Notification Scrollbar Track */
 .notification-list::-webkit-scrollbar-track {
     background: transparent;
 }
 
 
-/* Notification item */
+/* =========================================
+   EMERGENCY NOTIFICATION ITEMS
+========================================= */
 
+/* Individual Emergency Notification */
 .emergency-notification-item {
     display: flex;
     align-items: flex-start;
@@ -582,32 +626,24 @@ body {
     transition: background 0.2s ease;
 }
 
-
-/* Unread */
-
+/* Unread Notification */
 .emergency-notification-item.unread {
     background: #fff1f2;
     border: 1px solid #ffe0e3;
 }
 
-
-/* Read */
-
+/* Read Notification */
 .emergency-notification-item.read {
     background: #ffffff;
     border: 1px solid transparent;
 }
 
-
-/* Hover */
-
+/* Notification Hover Effect */
 .emergency-notification-item:hover {
     background: #fff5f5;
 }
 
-
-/* Blood drop icon */
-
+/* Blood Drop Notification Icon */
 .notification-item-icon {
     display: flex;
     align-items: center;
@@ -625,17 +661,13 @@ body {
     font-size: 16px;
 }
 
-
-/* Notification content */
-
+/* Notification Content Container */
 .notification-item-content {
     flex: 1;
     min-width: 0;
 }
 
-
-/* Request message */
-
+/* Notification Message */
 .notification-message {
     margin: 0 0 9px;
 
@@ -645,14 +677,13 @@ body {
     color: #333333;
 }
 
+/* Important Notification Message Text */
 .notification-message strong {
     color: #222222;
     font-weight: 700;
 }
 
-
-/* Location and hospital */
-
+/* Notification Location and Hospital Details */
 .notification-location,
 .notification-hospital {
     display: flex;
@@ -669,15 +700,14 @@ body {
     overflow-wrap: anywhere;
 }
 
+/* Location and Hospital Icons */
 .notification-location i,
 .notification-hospital i {
     color: #e53945;
     margin-top: 2px;
 }
 
-
-/* New badge */
-
+/* Unread Notification Badge */
 .notification-unread-label {
     display: inline-block;
 
@@ -694,9 +724,7 @@ body {
     letter-spacing: 0.5px;
 }
 
-
-/* Empty state */
-
+/* Empty Notification Message */
 .no-notifications {
     text-align: center;
 
@@ -709,10 +737,13 @@ body {
 }
 
 
-/* Mobile responsive */
+/* =========================================
+   NOTIFICATION MOBILE RESPONSIVE DESIGN
+========================================= */
 
 @media (max-width: 480px) {
 
+    /* Mobile Notification Dropdown */
     .notification-box {
         position: fixed;
 
@@ -726,15 +757,18 @@ body {
         max-height: 70vh;
     }
 
+    /* Mobile Notification List */
     .notification-list {
         max-height: calc(70vh - 65px);
     }
 
+    /* Mobile Notification Heading */
     .notification-box h3 {
         padding: 16px;
         font-size: 17px;
     }
 
+    /* Mobile Notification Item */
     .emergency-notification-item {
         padding: 13px 10px;
     }
@@ -746,6 +780,7 @@ body {
    EMERGENCY REQUEST DETAILS MODAL
 ========================================= */
 
+/* Modal Overlay */
 .emergency-details-overlay {
     position: fixed;
     inset: 0;
@@ -762,13 +797,12 @@ body {
     z-index: 10000;
 }
 
+/* Show Emergency Details Modal */
 .emergency-details-overlay.show {
     display: flex;
 }
 
-
-/* Modal */
-
+/* Modal Container */
 .emergency-details-modal {
     width: 100%;
     max-width: 600px;
@@ -787,7 +821,7 @@ body {
     animation: emergencyModalOpen 0.25s ease;
 }
 
-
+/* Modal Opening Animation */
 @keyframes emergencyModalOpen {
 
     from {
@@ -803,8 +837,11 @@ body {
 }
 
 
-/* Header */
+/* =========================================
+   EMERGENCY MODAL HEADER
+========================================= */
 
+/* Modal Header */
 .emergency-details-header {
     display: flex;
     align-items: center;
@@ -816,14 +853,14 @@ body {
     color: #ffffff;
 }
 
-
+/* Modal Title Container */
 .emergency-details-title {
     display: flex;
     align-items: center;
     gap: 14px;
 }
 
-
+/* Modal Header Icon */
 .emergency-details-icon {
     width: 48px;
     height: 48px;
@@ -838,7 +875,7 @@ body {
     font-size: 22px;
 }
 
-
+/* Modal Heading */
 .emergency-details-title h2 {
     margin: 0;
 
@@ -846,7 +883,7 @@ body {
     font-weight: 700;
 }
 
-
+/* Modal Subtitle */
 .emergency-details-title p {
     margin: 5px 0 0;
 
@@ -854,7 +891,7 @@ body {
     color: rgba(255, 255, 255, 0.85);
 }
 
-
+/* Modal Close Button */
 .emergency-details-close {
     width: 38px;
     height: 38px;
@@ -875,14 +912,17 @@ body {
     transition: 0.2s;
 }
 
-
+/* Modal Close Button Hover Effect */
 .emergency-details-close:hover {
     background: rgba(255, 255, 255, 0.3);
 }
 
 
-/* Content */
+/* =========================================
+   EMERGENCY MODAL CONTENT
+========================================= */
 
+/* Modal Content Container */
 .emergency-details-content {
     padding: 24px;
 
@@ -891,20 +931,23 @@ body {
     background: #ffffff;
 }
 
-
+/* Modal Content Scrollbar */
 .emergency-details-content::-webkit-scrollbar {
     width: 6px;
 }
 
-
+/* Modal Content Scrollbar Thumb */
 .emergency-details-content::-webkit-scrollbar-thumb {
     background: #dddddd;
     border-radius: 10px;
 }
 
 
-/* Loading */
+/* =========================================
+   EMERGENCY MODAL LOADING
+========================================= */
 
+/* Loading Message Container */
 .emergency-details-loading {
     text-align: center;
     padding: 35px 15px;
@@ -912,21 +955,24 @@ body {
     color: #888888;
 }
 
-
+/* Loading Icon */
 .emergency-details-loading i {
     font-size: 28px;
     color: #e53945;
 }
 
-
+/* Loading Message Text */
 .emergency-details-loading p {
     margin-top: 12px;
     font-size: 14px;
 }
 
 
-/* Footer */
+/* =========================================
+   EMERGENCY MODAL FOOTER
+========================================= */
 
+/* Modal Footer Container */
 .emergency-details-footer {
     display: flex;
     justify-content: flex-end;
@@ -938,9 +984,7 @@ body {
     border-top: 1px solid #eeeeee;
 }
 
-
-/* Footer Buttons */
-
+/* Modal Footer Buttons */
 .emergency-details-close-btn,
 .emergency-respond-btn {
     display: inline-flex;
@@ -959,62 +1003,71 @@ body {
     transition: all 0.2s ease;
 }
 
-
+/* Modal Cancel Button */
 .emergency-details-close-btn {
     border: 1px solid #dddddd;
     background: #ffffff;
     color: #444444;
 }
 
-
+/* Modal Cancel Button Hover Effect */
 .emergency-details-close-btn:hover {
     background: #f0f0f0;
 }
 
-
+/* Emergency Respond Button */
 .emergency-respond-btn {
     border: none;
     background: #e53945;
     color: #ffffff;
 }
 
-
+/* Emergency Respond Button Hover Effect */
 .emergency-respond-btn:hover {
     background: #c62838;
     transform: translateY(-1px);
 }
 
 
-/* Responsive */
+/* =========================================
+   EMERGENCY MODAL RESPONSIVE DESIGN
+========================================= */
 
 @media (max-width: 600px) {
 
+    /* Mobile Modal Overlay */
     .emergency-details-overlay {
         padding: 12px;
     }
 
+    /* Mobile Modal Container */
     .emergency-details-modal {
         max-height: 92vh;
         border-radius: 16px;
     }
 
+    /* Mobile Modal Header */
     .emergency-details-header {
         padding: 18px;
     }
 
+    /* Mobile Modal Heading */
     .emergency-details-title h2 {
         font-size: 18px;
     }
 
+    /* Mobile Modal Content */
     .emergency-details-content {
         padding: 18px;
     }
 
+    /* Mobile Modal Footer */
     .emergency-details-footer {
         padding: 15px;
         flex-direction: column-reverse;
     }
 
+    /* Full Width Mobile Footer Buttons */
     .emergency-details-close-btn,
     .emergency-respond-btn {
         width: 100%;
@@ -1027,12 +1080,17 @@ body {
    EMERGENCY REQUEST DETAILS CONTENT
 ========================================= */
 
+/* Request Information Container */
 .emergency-request-info {
     width: 100%;
 }
 
-/* Blood Group Highlight */
 
+/* =========================================
+   BLOOD GROUP HIGHLIGHT
+========================================= */
+
+/* Blood Group Information */
 .emergency-request-blood {
     display: flex;
     align-items: center;
@@ -1044,12 +1102,14 @@ body {
     border-radius: 14px;
 }
 
+/* Blood Group Label */
 .emergency-blood-label {
     color: #8d2632;
     font-size: 14px;
     font-weight: 600;
 }
 
+/* Blood Group Value */
 .emergency-request-blood strong {
     display: flex;
     align-items: center;
@@ -1064,14 +1124,18 @@ body {
 }
 
 
-/* Request Details */
+/* =========================================
+   EMERGENCY REQUEST DETAILS
+========================================= */
 
+/* Request Details Grid */
 .emergency-request-details {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
 }
 
+/* Individual Detail Row */
 .emergency-detail-row {
     display: flex;
     align-items: center;
@@ -1084,11 +1148,13 @@ body {
     transition: 0.2s ease;
 }
 
+/* Detail Row Hover Effect */
 .emergency-detail-row:hover {
     background: #fff4f5;
     border-color: #ffd0d5;
 }
 
+/* Detail Row Icons */
 .emergency-detail-row > i {
     display: flex;
     align-items: center;
@@ -1102,6 +1168,7 @@ body {
     font-size: 16px;
 }
 
+/* Detail Row Text Container */
 .emergency-detail-row div {
     display: flex;
     flex-direction: column;
@@ -1109,12 +1176,14 @@ body {
     min-width: 0;
 }
 
+/* Detail Labels */
 .emergency-detail-row span {
     color: #888;
     font-size: 12px;
     font-weight: 500;
 }
 
+/* Detail Values */
 .emergency-detail-row strong {
     color: #292d36;
     font-size: 14px;
@@ -1123,8 +1192,11 @@ body {
 }
 
 
-/* Additional Details */
+/* =========================================
+   ADDITIONAL EMERGENCY DETAILS
+========================================= */
 
+/* Additional Details Container */
 .emergency-additional-details {
     margin-top: 20px;
     padding: 18px 20px;
@@ -1133,6 +1205,7 @@ body {
     border-radius: 12px;
 }
 
+/* Additional Details Heading */
 .emergency-additional-details h3 {
     display: flex;
     align-items: center;
@@ -1143,10 +1216,12 @@ body {
     font-weight: 700;
 }
 
+/* Additional Details Heading Icon */
 .emergency-additional-details h3 i {
     color: #d69b27;
 }
 
+/* Additional Details Description */
 .emergency-additional-details p {
     margin: 0;
     color: #5e5546;
@@ -1156,60 +1231,79 @@ body {
 }
 
 
-/* Loading and Error Content */
+/* =========================================
+   LOADING AND ERROR CONTENT
+========================================= */
 
+/* Loading and Error Message Container */
 .emergency-details-loading {
     text-align: center;
     padding: 35px 15px;
     color: #888;
 }
 
+/* Loading and Error Icon */
 .emergency-details-loading i {
     font-size: 28px;
     color: #e53945;
 }
 
+/* Loading and Error Message */
 .emergency-details-loading p {
     margin-top: 12px;
     font-size: 14px;
 }
 
 
-/* Responsive Design */
+/* =========================================
+   REQUEST DETAILS RESPONSIVE DESIGN
+========================================= */
 
 @media (max-width: 600px) {
 
+    /* Single Column Request Details */
     .emergency-request-details {
         grid-template-columns: 1fr;
         gap: 10px;
     }
 
+    /* Mobile Blood Group Information */
     .emergency-request-blood {
         padding: 16px;
     }
 
+    /* Mobile Blood Group Value */
     .emergency-request-blood strong {
         width: 50px;
         height: 50px;
         font-size: 20px;
     }
 
+    /* Mobile Detail Rows */
     .emergency-detail-row {
         padding: 13px;
     }
 
+    /* Mobile Additional Details */
     .emergency-additional-details {
         padding: 15px;
     }
 
 }
 
+
+/* =========================================
+   NOTIFICATION DATE AND TIME
+========================================= */
+
+/* Notification Date */
 .notification-date {
     font-size: 12px;
     color: #888;
     margin-top: 8px;
 }
 
+/* Notification Date Icon */
 .notification-date i {
     margin-right: 5px;
     color: #198754;

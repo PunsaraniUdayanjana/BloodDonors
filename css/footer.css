@@ -1,5 +1,4 @@
-
-
+/* General Reset */
 * {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
@@ -12,10 +11,12 @@
     transition: 0.2s linear;
 }
 
+/* HTML Base Font Size */
 html {
     font-size: 62.5%;
 }
 
+/* Footer Main Section */
 .footer {
     background: #000d07;
     position: relative;
@@ -24,16 +25,19 @@ html {
     z-index: 1;
 }
 
+/* Footer Spacing */
 .footer  {
     padding: 5rem 8% 0;
 }
 
+/* Footer Content Grid Layout */
 .footer .container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
     gap: 3rem;
 }
 
+/* Footer Main Heading */
 .footer .container .box h2 {
     font-size: 2.6rem;
     margin: 6rem;
@@ -41,12 +45,14 @@ html {
     color: #fff;
 }
 
+/* Footer Subheadings */
 .footer .container .box h3 {
     font-size: 2.2rem;
     padding: 1rem 0;
     color: #fff;
 }
 
+/* Footer Links */
 .footer .container .box a {
     display: block;
     font-size: 1.5rem;
@@ -54,21 +60,25 @@ html {
     color: #eee;
 }
 
+/* Footer Link Icons */
 .footer .container .box a i {
     padding-right: 0.5rem;
     color: #0ea28a;
     text-align: left;
 }
 
+/* Footer Link Icon Hover Effect */
 .footer .container .box a:hover i {
     padding-right: 1.5rem;
     color: #fff;
 }
 
+/* Footer Link Hover Effect */
 .footer .container .box a:hover {
     text-decoration: wavy;
 }
 
+/* Social Media Icons */
 .icons {
     font-size: 2.5rem;
     color: #0ea28a;
@@ -77,19 +87,20 @@ html {
     gap: 15px;
 }
 
-
+/* Social Media Icon Spacing */
 .face,
 .insta {
     padding-left: 20px;
 }
 
+/* Social Media Icon Hover Effect */
 .goog:hover,
 .face:hover,
 .insta:hover {
     color: #fff;
 }
 
-
+/* Footer Copyright Section */
 .footer .lastline {
     text-align: center;
     border-top: 0.1rem solid #222;

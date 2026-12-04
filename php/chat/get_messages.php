@@ -1,13 +1,31 @@
 
 <?php
 
+// ========================================
+// START SESSION
+// ========================================
+
 session_start();
+
+
+// ========================================
+// SET JSON RESPONSE HEADER
+// ========================================
 
 header("Content-Type: application/json");
 
+
+// ========================================
+// CONNECT TO DATABASE
+// ========================================
+
 require_once __DIR__ . "/../config/db.php";
 
-// 1. Check login
+
+// ========================================
+// 1. CHECK USER LOGIN
+// ========================================
+
 if (!isset($_SESSION["user_id"])) {
 
     http_response_code(401);
@@ -22,7 +40,11 @@ if (!isset($_SESSION["user_id"])) {
 
 $currentUserId = (int) $_SESSION["user_id"];
 
-// 2. Get conversation ID
+
+// ========================================
+// 2. GET AND VALIDATE CONVERSATION ID
+// ========================================
+
 $conversationId = (int) ($_GET["conversation_id"] ?? 0);
 
 if ($conversationId <= 0) {
@@ -37,7 +59,11 @@ if ($conversationId <= 0) {
     exit;
 }
 
-// 3. Verify conversation access and identify the other user
+
+// ========================================
+// 3. VERIFY CONVERSATION ACCESS AND IDENTIFY OTHER USER
+// ========================================
+
 $checkSql = "
     SELECT
         conversation_id,
@@ -76,6 +102,8 @@ $checkStmt->execute();
 
 $checkResult = $checkStmt->get_result();
 
+
+// Handle Unauthorized Conversation Access
 if ($checkResult->num_rows === 0) {
 
     $checkStmt->close();
@@ -90,6 +118,8 @@ if ($checkResult->num_rows === 0) {
     exit;
 }
 
+
+// Get Other User ID
 $conversation = $checkResult->fetch_assoc();
 
 $otherUserId = (int) $conversation["other_user_id"];
@@ -97,7 +127,10 @@ $otherUserId = (int) $conversation["other_user_id"];
 $checkStmt->close();
 
 
-// 4. Get messages including sender profile image
+// ========================================
+// 4. GET CONVERSATION MESSAGES
+// ========================================
+
 $sql = "
     SELECT
         m.message_id,
@@ -140,10 +173,16 @@ $stmt->execute();
 
 $result = $stmt->get_result();
 
+
+// ========================================
+// 5. FETCH AND PROCESS MESSAGES
+// ========================================
+
 $messages = [];
 
 while ($row = $result->fetch_assoc()) {
 
+    // Convert Message Details to Integer Values
     $row["message_id"] = (int) $row["message_id"];
 
     $row["conversation_id"] = (int) $row["conversation_id"];
@@ -158,7 +197,10 @@ while ($row = $result->fetch_assoc()) {
 $stmt->close();
 
 
-// 5. Mark received messages as read
+// ========================================
+// 6. MARK RECEIVED MESSAGES AS READ
+// ========================================
+
 $readSql = "
     UPDATE messages
     SET is_read = 1
@@ -183,7 +225,10 @@ if ($readStmt) {
 }
 
 
-// 6. Return messages
+// ========================================
+// 7. RETURN MESSAGE DATA AS JSON
+// ========================================
+
 echo json_encode([
 
     "success" => true,
@@ -193,6 +238,11 @@ echo json_encode([
     "messages" => $messages
 
 ]);
+
+
+// ========================================
+// 8. CLOSE DATABASE CONNECTION
+// ========================================
 
 $conn->close();
 

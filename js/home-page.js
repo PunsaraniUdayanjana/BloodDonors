@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================
-    // SWIPER INITIALIZATION
+    // 1. INITIALIZE SWIPER
     // =====================================
 
     const cardWrapper = document.querySelector(".card-wrapper");
@@ -13,17 +13,20 @@ document.addEventListener("DOMContentLoaded", () => {
             loop: true,
             spaceBetween: 30,
 
+            // Swiper pagination settings
             pagination: {
                 el: ".swiper-pagination",
                 clickable: true,
                 dynamicBullets: true
             },
 
+            // Swiper navigation settings
             navigation: {
                 nextEl: ".swiper-button-next",
                 prevEl: ".swiper-button-prev"
             },
 
+            // Responsive slide settings
             breakpoints: {
                 0: {
                     slidesPerView: 1
@@ -44,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // OPEN BLOOD GROUP POPUPS
+    // 2. OPEN BLOOD GROUP POPUPS
     // =====================================
 
     const modalButtons = document.querySelectorAll(".card-button[data-modal]");
@@ -75,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // CLOSE POPUPS
+    // 3. CLOSE BLOOD GROUP POPUPS
     // =====================================
 
     const bloodModals = document.querySelectorAll(".blood-modal");
@@ -97,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        // Close button
+        // Close popup using close button
         if (closeButton) {
 
             closeButton.addEventListener("click", closeModal);
@@ -105,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        // Cancel button
+        // Close popup using cancel button
         if (cancelButton) {
 
             cancelButton.addEventListener("click", closeModal);
@@ -113,7 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        // Close when clicking outside popup
+        // Close popup when clicking outside the content
         modal.addEventListener("click", event => {
 
             if (event.target === modal) {
@@ -128,7 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // CLOSE POPUP USING ESCAPE KEY
+    // 4. CLOSE POPUP USING ESCAPE KEY
     // =====================================
 
     document.addEventListener("keydown", event => {

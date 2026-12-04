@@ -1,15 +1,29 @@
 
 <?php
 
+// ========================================
+// START SESSION
+// ========================================
+
 session_start();
 
+
+// ========================================
+// SET JSON RESPONSE HEADER
+// ========================================
+
 header("Content-Type: application/json");
+
+
+// ========================================
+// CONNECT TO DATABASE
+// ========================================
 
 require_once "../config/db.php";
 
 
 // =====================================
-// CHECK LOGIN
+// 1. CHECK USER LOGIN
 // =====================================
 
 if (!isset($_SESSION["user_id"])) {
@@ -24,7 +38,7 @@ $user_id = (int) $_SESSION["user_id"];
 
 
 // =====================================
-// GET FORM DATA
+// 2. GET CAMP FORM DATA
 // =====================================
 
 $camp_id = isset($_POST["camp_id"]) ? (int) $_POST["camp_id"] : 0;
@@ -39,7 +53,7 @@ $description = trim($_POST["campDescription"] ?? "");
 
 
 // =====================================
-// VALIDATE REQUIRED FIELDS
+// 3. VALIDATE REQUIRED FIELDS
 // =====================================
 
 if (
@@ -60,7 +74,7 @@ if (
 
 
 // =====================================
-// CHECK CAMP OWNERSHIP
+// 4. CHECK CAMP OWNERSHIP
 // =====================================
 
 $select = $conn->prepare("
@@ -77,11 +91,15 @@ if (!$select) {
     exit;
 }
 
+
+// Retrieve Camp Details
 $select->bind_param("ii", $camp_id, $user_id);
 $select->execute();
 
 $result = $select->get_result();
 
+
+// Verify Camp Ownership
 if ($result->num_rows === 0) {
     echo json_encode([
         "success" => false,
@@ -93,6 +111,8 @@ if ($result->num_rows === 0) {
     exit;
 }
 
+
+// Get Existing Poster Image
 $camp = $result->fetch_assoc();
 $old_poster = $camp["poster_image"];
 
@@ -100,7 +120,7 @@ $select->close();
 
 
 // =====================================
-// HANDLE OPTIONAL NEW POSTER
+// 5. HANDLE OPTIONAL NEW POSTER UPLOAD
 // =====================================
 
 $new_poster = null;
@@ -112,6 +132,8 @@ if (
 
     $poster = $_FILES["campPoster"];
 
+
+    // Check Poster Upload Errors
     if ($poster["error"] !== UPLOAD_ERR_OK) {
         echo json_encode([
             "success" => false,
@@ -120,6 +142,8 @@ if (
         exit;
     }
 
+
+    // Validate Poster File Size
     if ($poster["size"] > 5 * 1024 * 1024) {
         echo json_encode([
             "success" => false,
@@ -128,15 +152,21 @@ if (
         exit;
     }
 
+
+    // Detect Poster MIME Type
     $finfo = new finfo(FILEINFO_MIME_TYPE);
     $mime_type = $finfo->file($poster["tmp_name"]);
 
+
+    // Define Allowed Image Types
     $allowed_types = [
         "image/jpeg" => "jpg",
         "image/png" => "png",
         "image/webp" => "webp"
     ];
 
+
+    // Validate Poster Image Type
     if (!isset($allowed_types[$mime_type])) {
         echo json_encode([
             "success" => false,
@@ -145,16 +175,22 @@ if (
         exit;
     }
 
+
+    // Create Poster Upload Directory
     $upload_directory = __DIR__ . "/../../uploads/camps/";
 
     if (!is_dir($upload_directory)) {
         mkdir($upload_directory, 0755, true);
     }
 
+
+    // Generate Unique Poster Filename
     $file_name = "camp_" . uniqid("", true) . "." . $allowed_types[$mime_type];
 
     $destination = $upload_directory . $file_name;
 
+
+    // Move Uploaded Poster
     if (!move_uploaded_file($poster["tmp_name"], $destination)) {
         echo json_encode([
             "success" => false,
@@ -163,16 +199,19 @@ if (
         exit;
     }
 
+
+    // Store New Poster Database Path
     $new_poster = "uploads/camps/" . $file_name;
 }
 
 
 // =====================================
-// UPDATE CAMP DETAILS
+// 6. PREPARE CAMP DETAILS UPDATE
 // =====================================
 
 if ($new_poster !== null) {
 
+    // Update Camp Details Including New Poster
     $sql = "
         UPDATE donation_camps
         SET
@@ -190,6 +229,8 @@ if ($new_poster !== null) {
     $stmt = $conn->prepare($sql);
 
     if (!$stmt) {
+
+        // Remove Newly Uploaded Poster if Query Preparation Fails
         if (file_exists($destination)) {
             unlink($destination);
         }
@@ -201,6 +242,8 @@ if ($new_poster !== null) {
         exit;
     }
 
+
+    // Bind Camp Details and New Poster Path
     $stmt->bind_param(
         "ssssssssii",
         $camp_name,
@@ -217,6 +260,7 @@ if ($new_poster !== null) {
 
 } else {
 
+    // Update Camp Details Without Changing Existing Poster
     $sql = "
         UPDATE donation_camps
         SET
@@ -240,6 +284,8 @@ if ($new_poster !== null) {
         exit;
     }
 
+
+    // Bind Camp Details Without Poster Path
     $stmt->bind_param(
         "sssssssii",
         $camp_name,
@@ -256,12 +302,15 @@ if ($new_poster !== null) {
 
 
 // =====================================
-// EXECUTE UPDATE
+// 7. EXECUTE CAMP DETAILS UPDATE
 // =====================================
 
 if ($stmt->execute()) {
 
-    // Remove old poster only after successful update
+    // ========================================
+    // REMOVE OLD POSTER AFTER SUCCESSFUL UPDATE
+    // ========================================
+
     if ($new_poster !== null && $old_poster !== "") {
 
         $old_image_path = realpath(
@@ -272,6 +321,8 @@ if ($stmt->execute()) {
             __DIR__ . "/../../uploads/camps"
         );
 
+
+        // Verify Old Poster Location Before Deleting
         if (
             $old_image_path !== false &&
             $upload_directory !== false &&
@@ -285,6 +336,11 @@ if ($stmt->execute()) {
         }
     }
 
+
+    // ========================================
+    // RETURN SUCCESS RESPONSE
+    // ========================================
+
     echo json_encode([
         "success" => true,
         "message" => "Donation camp updated successfully."
@@ -292,16 +348,29 @@ if ($stmt->execute()) {
 
 } else {
 
-    // Remove newly uploaded image if database update fails
+    // ========================================
+    // REMOVE NEW POSTER IF DATABASE UPDATE FAILS
+    // ========================================
+
     if ($new_poster !== null && isset($destination) && file_exists($destination)) {
         unlink($destination);
     }
+
+
+    // ========================================
+    // RETURN FAILURE RESPONSE
+    // ========================================
 
     echo json_encode([
         "success" => false,
         "message" => "Unable to update donation camp."
     ]);
 }
+
+
+// ========================================
+// 8. CLOSE DATABASE STATEMENT AND CONNECTION
+// ========================================
 
 $stmt->close();
 $conn->close();

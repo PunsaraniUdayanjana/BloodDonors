@@ -1,13 +1,31 @@
 
 <?php
 
+// =========================================
+// START SESSION
+// =========================================
+
 session_start();
+
+
+// =========================================
+// SET JSON RESPONSE HEADER
+// =========================================
 
 header("Content-Type: application/json");
 
+
+// =========================================
+// CONNECT TO DATABASE
+// =========================================
+
 require_once __DIR__ . "/../config/db.php";
 
-// 1. Check login
+
+// =========================================
+// 1. CHECK USER LOGIN
+// =========================================
+
 if (!isset($_SESSION["user_id"])) {
     echo json_encode([
         "success" => false,
@@ -18,7 +36,11 @@ if (!isset($_SESSION["user_id"])) {
 
 $user_id = (int) $_SESSION["user_id"];
 
-// 2. Check request method
+
+// =========================================
+// 2. VALIDATE REQUEST METHOD
+// =========================================
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     echo json_encode([
         "success" => false,
@@ -27,7 +49,11 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
-// 3. Get form data
+
+// =========================================
+// 3. GET EMERGENCY REQUEST FORM DATA
+// =========================================
+
 $name = trim($_POST["name"] ?? "");
 $age = (int) ($_POST["age"] ?? 0);
 $blood_group = trim($_POST["bloodGroup"] ?? "");
@@ -36,7 +62,11 @@ $hospital = trim($_POST["hospital"] ?? "");
 $contact_number = trim($_POST["contactNumber"] ?? "");
 $additional_details = trim($_POST["additionaldetails"] ?? "");
 
-// 4. Validate required fields
+
+// =========================================
+// 4. VALIDATE REQUIRED FORM FIELDS
+// =========================================
+
 $allowed_blood_groups = [
     "A+", "A-", "B+", "B-",
     "AB+", "AB-", "O+", "O-"
@@ -58,7 +88,11 @@ if (
     exit;
 }
 
-// 5. Insert emergency request
+
+// =========================================
+// 5. INSERT EMERGENCY REQUEST
+// =========================================
+
 $sql = "INSERT INTO emergency_requests
         (
             requester_user_id,
@@ -105,12 +139,20 @@ if (!$stmt->execute()) {
     exit;
 }
 
-// 6. Get newly created request ID
+
+// =========================================
+// 6. GET NEWLY CREATED REQUEST ID
+// =========================================
+
 $request_id = $conn->insert_id;
 
 $stmt->close();
 
-// 7. Get all registered donors
+
+// =========================================
+// 7. GET ALL REGISTERED DONORS
+// =========================================
+
 $donor_sql = "
     SELECT DISTINCT user_id
     FROM donors
@@ -135,7 +177,11 @@ $donor_stmt->execute();
 
 $donor_result = $donor_stmt->get_result();
 
-// 8. Prepare notification insertion
+
+// =========================================
+// 8. PREPARE DONOR NOTIFICATION INSERTION
+// =========================================
+
 $notification_sql = "
     INSERT IGNORE INTO emergency_notifications
     (request_id, recipient_user_id, notification_type)
@@ -155,7 +201,11 @@ if (!$notification_stmt) {
     exit;
 }
 
-// 9. Send notification to all registered donors
+
+// =========================================
+// 9. SEND NOTIFICATIONS TO ALL REGISTERED DONORS
+// =========================================
+
 $notification_count = 0;
 
 while ($donor = $donor_result->fetch_assoc()) {
@@ -173,13 +223,22 @@ while ($donor = $donor_result->fetch_assoc()) {
     }
 }
 
-// 10. Return success response
+
+// =========================================
+// 10. RETURN SUCCESS RESPONSE
+// =========================================
+
 echo json_encode([
     "success" => true,
     "message" => "Emergency request submitted successfully.",
     "request_id" => $request_id,
     "notifications_created" => $notification_count
 ]);
+
+
+// =========================================
+// 11. CLOSE DATABASE CONNECTIONS
+// =========================================
 
 $notification_stmt->close();
 $donor_stmt->close();

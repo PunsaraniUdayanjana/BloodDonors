@@ -1,11 +1,26 @@
 
 <?php
 
+// =========================================
+// START SESSION
+// =========================================
+
 session_start();
+
+
+// =========================================
+// SET JSON RESPONSE HEADER
+// =========================================
 
 header("Content-Type: application/json");
 
+
+// =========================================
+// CONNECT TO DATABASE
+// =========================================
+
 require_once __DIR__ . "/../config/db.php";
+
 
 // =========================================
 // 1. CHECK USER LOGIN
@@ -20,6 +35,7 @@ if (!isset($_SESSION["user_id"])) {
 }
 
 $user_id = (int) $_SESSION["user_id"];
+
 
 // =========================================
 // 2. GET AND VALIDATE USERNAME
@@ -43,8 +59,9 @@ if (mb_strlen($username) > 100) {
     exit;
 }
 
+
 // =========================================
-// 3. CHECK PROFILE IMAGE
+// 3. VALIDATE AND UPLOAD PROFILE IMAGE
 // =========================================
 
 $profile_image = null;
@@ -56,6 +73,7 @@ if (
 ) {
     $file = $_FILES["profile_image"];
 
+    // Check image upload errors
     if ($file["error"] !== UPLOAD_ERR_OK) {
         echo json_encode([
             "success" => false,
@@ -64,7 +82,7 @@ if (
         exit;
     }
 
-    // Maximum size: 5MB
+    // Validate maximum image size (5MB)
     if ($file["size"] > 5 * 1024 * 1024) {
         echo json_encode([
             "success" => false,
@@ -91,8 +109,10 @@ if (
         exit;
     }
 
+    // Get valid image file extension
     $extension = $allowed_types[$mime_type];
 
+    // Create profile image upload directory
     $upload_directory = __DIR__ . "/../../uploads/profiles/";
 
     if (!is_dir($upload_directory)) {
@@ -105,11 +125,13 @@ if (
         }
     }
 
+    // Generate a unique profile image filename
     $filename = "profile_" . $user_id . "_" .
                 bin2hex(random_bytes(8)) . "." . $extension;
 
     $destination = $upload_directory . $filename;
 
+    // Move uploaded image to the destination directory
     if (!move_uploaded_file($file["tmp_name"], $destination)) {
         echo json_encode([
             "success" => false,
@@ -122,10 +144,12 @@ if (
     $image_uploaded = true;
 }
 
+
 // =========================================
-// 4. UPDATE USER PROFILE
+// 4. UPDATE USER PROFILE IN DATABASE
 // =========================================
 
+// Update username and profile image when a new image is uploaded
 if ($image_uploaded) {
 
     $sql = "UPDATE users
@@ -137,6 +161,7 @@ if ($image_uploaded) {
 
 } else {
 
+    // Update username only when no new image is uploaded
     $sql = "UPDATE users
             SET username = ?
             WHERE id = ?";
@@ -158,8 +183,9 @@ if (!$stmt || !$stmt->execute()) {
 $stmt->close();
 $conn->close();
 
+
 // =========================================
-// 5. SUCCESS RESPONSE
+// 5. RETURN SUCCESS RESPONSE
 // =========================================
 
 echo json_encode([

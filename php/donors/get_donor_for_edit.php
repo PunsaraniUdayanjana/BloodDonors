@@ -1,13 +1,31 @@
 
 <?php
 
+// ========================================
+// START SESSION
+// ========================================
+
 session_start();
+
+
+// ========================================
+// SET JSON RESPONSE HEADER
+// ========================================
 
 header('Content-Type: application/json; charset=utf-8');
 
+
+// ========================================
+// CONNECT TO DATABASE
+// ========================================
+
 require_once __DIR__ . '/../config/db.php';
 
-// Check whether the user is logged in
+
+// ========================================
+// 1. CHECK USER LOGIN
+// ========================================
+
 if (!isset($_SESSION["user_id"])) {
 
     http_response_code(401);
@@ -20,10 +38,18 @@ if (!isset($_SESSION["user_id"])) {
     exit;
 }
 
-// Get logged-in user ID
+
+// ========================================
+// 2. GET LOGGED-IN USER ID
+// ========================================
+
 $user_id = $_SESSION["user_id"];
 
-// Get donor ID
+
+// ========================================
+// 3. GET AND VALIDATE DONOR ID
+// ========================================
+
 $donor_id = filter_input(INPUT_GET, "donor_id", FILTER_VALIDATE_INT);
 
 if (!$donor_id || $donor_id <= 0) {
@@ -38,7 +64,12 @@ if (!$donor_id || $donor_id <= 0) {
     exit;
 }
 
-// Retrieve donor details belonging to the logged-in user
+
+// ========================================
+// 4. RETRIEVE DONOR DETAILS
+// ========================================
+
+// Retrieve Only the Donor Record Belonging to the Logged-in User
 $query = "SELECT
             donor_id,
             full_name,
@@ -55,6 +86,8 @@ $query = "SELECT
           WHERE donor_id = ?
           AND user_id = ?";
 
+
+// Prepare Database Query
 $stmt = $conn->prepare($query);
 
 if (!$stmt) {
@@ -69,13 +102,22 @@ if (!$stmt) {
     exit;
 }
 
+
+// Bind Donor ID and User ID
 $stmt->bind_param("ii", $donor_id, $user_id);
 
+
+// Execute Query and Retrieve Donor Details
 $stmt->execute();
 
 $result = $stmt->get_result();
 
 $donor = $result->fetch_assoc();
+
+
+// ========================================
+// 5. CHECK DONOR RECORD AVAILABILITY
+// ========================================
 
 if (!$donor) {
 
@@ -89,11 +131,20 @@ if (!$donor) {
     exit;
 }
 
-// Return donor details
+
+// ========================================
+// 6. RETURN DONOR DETAILS
+// ========================================
+
 echo json_encode([
     "success" => true,
     "donor" => $donor
 ]);
+
+
+// ========================================
+// 7. CLOSE DATABASE STATEMENT AND CONNECTION
+// ========================================
 
 $stmt->close();
 $conn->close();

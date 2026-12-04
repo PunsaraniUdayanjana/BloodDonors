@@ -1,26 +1,46 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Page Metadata -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Know About Us</title>
 
+    <!-- CSS Stylesheets -->
     <link rel="stylesheet" href="../css/home-page.css">
     <link rel="stylesheet" href="../css/navbar.css">
     <link rel="stylesheet" href="../css/footer.css">
     <link rel="stylesheet" href="../css/music-player.css">
     <link rel="stylesheet" href="../css/emergency-request.css">
     <link rel="stylesheet" href="../css/about.css">
+    <link rel="stylesheet" href="../css/chat-box.css">
+
+    <!-- Website Favicon -->
     <link rel="icon" type="image/png" href="../images/cropped_circle.png">
 </head>
 <body>
+
+    <!-- Navigation Bar -->
+    <div id="navbar"></div>
+
+    <!-- Emergency Request Popup -->
+    <div id="emergency-popup-container"></div>
+
+    <!-- Music Player -->
+    <div id="music-player"></div>
+
+    <!-- Chat Box -->
+    <div id="chat-box"></div>
     
+    <!-- Hero Section -->
     <section class="hero">
 
+        <!-- Wave Background -->
         <div class="wave">
             <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
 
-                <!-- Main green shape -->
+                <!-- Main Green Wave Shape -->
                 <path
                     d="M0,0 H1440 V120
                     C1100,180 900,160 600,110
@@ -28,7 +48,7 @@
                     fill="#228B22"
                 />
 
-                <!-- First small wave -->
+                <!-- First Small Wave -->
                 <path
                     d="M1440,125
                     C1100,180 900,165 600,115
@@ -38,7 +58,7 @@
                     stroke-width="2"
                 />
 
-                <!-- Second small wave -->
+                <!-- Second Small Wave -->
                 <path
                     d="M1440,130
                     C1100,190 900,170 600,120
@@ -51,19 +71,21 @@
             </svg>
         </div>
 
+        <!-- Navigation Bar -->
+        <div id="navbar"></div>
 
-    <div id="navbar"></div>
-
-
-           <div class="hero-content">
-                <h1>About Blood Donors</h1>
-                <p>A Moment Can Change a Life</p>
-            </div>
+        <!-- Hero Header Content -->
+        <div class="hero-content">
+            <h1>About Blood Donors</h1>
+            <p>A Moment Can Change a Life</p>
+        </div>
     </section>
 
 
+    <!-- About Content Section -->
     <div class="about-content">
 
+        <!-- Introduction Paragraph -->
         <div class="First-pg">
             <p>Blood Donors is a platform designed to connect people who need blood with willing blood donors. Our goal is 
             to make finding potential blood donors easier, faster, and more convenient, especially during emergencies.<br>
@@ -71,12 +93,16 @@
         </p>
         </div>
 
+        <!-- Vision and Mission Section -->
         <div class="block-vm">
+
+            <!-- Our Vision -->
             <div class="vision">
                 <h3>Our Vision</h3>
                 <p>Our vision is to build a community where people can easily find potential blood donors when needed and where donating blood becomes a common act of kindness.</p>
             </div>
 
+            <!-- Our Mission -->
             <div class="mission">
                 <h3>Our Mission</h3>
                 <p>Our mission is to help save lives by connecting people who need blood with potential blood donors.
@@ -86,9 +112,10 @@
     </div>
 
 
-
-
+    <!-- What We Do Section -->
     <div class="block-wd">
+
+        <!-- What We Do Content -->
         <div class="para1">
             <h2>What We Do</h2>
                 <ul>
@@ -99,21 +126,26 @@
                     <li>Allow users to communicate with potential donors through our platform.</li>
                 </ul>
         </div>
+
+        <!-- First Image Slideshow -->
         <div class="par-im">
 
             <img id="slideshow" src="../images/about1.png" width="350px" height="250px" alt="slideshow">
             
-
         </div>
     </div>
 
 
+    <!-- Why Choose Blood Donors Section -->
     <div class="block-wcbd">
+
+        <!-- Second Image Slideshow -->
         <div class="par-im1">
                 <img id="slideshow2" src="../images/about2.png" width="350px" height="250px" alt="slideshow2">
             
         </div>
 
+        <!-- Why Choose Blood Donors Content -->
         <div class="para2">
             <h2>Why Choose Blood Donors?</h2>
             <p> Finding blood donors can be difficult, especially during emergencies. Our platform aims to reduce this difficulty by bringing donors and people in need together in one place. It provides a convenient way to search for potential donors and contact them.
@@ -122,20 +154,22 @@
     </div>
     
 
-
+    <!-- Important Medical Notice Heading -->
     <div class="head-note">
             <h1>📢   Important Medical Notice</h1>
         </div>
 
-        <div class="mts">
-            <h2>📝  Your Safety Matters to Us</h2>
-            
-            <p>Blood Donors is only a platform for connecting people who need blood with potential blood donors. We are not a hospital, medical center, or blood testing service.</p>
-        </div>
+    <!-- Medical Safety Information -->
+    <div class="mts">
+        <h2>📝  Your Safety Matters to Us</h2>
+        
+        <p>Blood Donors is only a platform for connecting people who need blood with potential blood donors. We are not a hospital, medical center, or blood testing service.</p>
+    </div>
 
+    <!-- Important Medical Notice Details -->
     <div class="notice">
         
-        
+        <!-- Medical Safety Points -->
         <div class="pr">
             <h3>Please remember:</h3>
             <ul >
@@ -149,63 +183,77 @@
     </div>
 
 
+    <!-- Main Donation Section -->
     <section class="donate-banner">
 
-    <div class="donate-content">
+        <!-- Donation Section Content -->
+        <div class="donate-content">
 
-        <p class="donate-label">
-            A LITTLE KINDNESS CAN SAVE A LIFE
-        </p>
-
-        <h1>Be a Hero. Donate Blood. Save Lives.</h1>
-
-        <p class="donate-description">
-            Your one donation could make a life-changing difference.
-            Join our community and help make a difference in someone's life.
-        </p>
-
-        <div class="medical-note">
-            <h3>Important Reminder</h3>
-
-            <p>
-                Always consult the hospital and follow the advice of
-                qualified medical professionals before donating or
-                receiving blood.
+            <!-- Donation Section Label -->
+            <p class="donate-label">
+                A LITTLE KINDNESS CAN SAVE A LIFE
             </p>
+
+            <!-- Donation Section Heading -->
+            <h1>Be a Hero. Donate Blood. Save Lives.</h1>
+
+            <!-- Donation Section Description -->
+            <p class="donate-description">
+                Your one donation could make a life-changing difference.
+                Join our community and help make a difference in someone's life.
+            </p>
+
+            <!-- Medical Reminder -->
+            <div class="medical-note">
+                <h3>Important Reminder</h3>
+
+                <p>
+                    Always consult the hospital and follow the advice of
+                    qualified medical professionals before donating or
+                    receiving blood.
+                </p>
+            </div>
+
+            <!-- Become a Donor Button -->
+            <a href="donar.html" class="donate-btn">
+                Become a Donor
+            </a>
+
+            <!-- Donation Section Footer Message -->
+            <p class="donate-footer">
+                Together, we can make a difference. ❤️
+            </p>
+
         </div>
 
-        <a href="donar.html" class="donate-btn">
-            Become a Donor
-        </a>
-
-        <p class="donate-footer">
-            Together, we can make a difference. ❤️
-        </p>
-
-    </div>
-
-</section>
+    </section>
 
 
-
+    <!-- Contact Section -->
     <div class="contact" id="contact">
 
+        <!-- Contact Information -->
         <div class="cont-in">
             <p class="cont-head">CONTACT</p>
 
+            <!-- Contact Section Heading -->
             <h1>Every Connection Begins with a Hello! ❤️</h1>
 
+            <!-- Contact Description -->
             <p class="info">Have a question, need a helping hand, or want to share your thoughts? We'd love to hear from you! No matter how big or small your message is, we're always here to listen and help.<br><br>
                 <b>Because behind every message, there could be a chance to save a life.</b></p>
         </div>
 
 
-
-
+        <!-- Contact Details Card -->
         <div class="cont-card">
+
+            <!-- Contact Phone Details -->
             <p class="phone">PHONE</p>
             <p class="number">041-2283120</p>
             <p class="card-in">Monday to Friday, 9.30 am to 9.30pm</p>
+
+            <!-- Contact Email and Address Table -->
             <table>
                 <tr>
                     <td class="email-na">EMAIL</td>
@@ -220,39 +268,42 @@
     </div>
 
 
+    <!-- Footer Section -->
+    <div id="footer"></div>
 
 
+    <!-- Image Slideshow JavaScript -->
+    <script>
 
-     <div id="footer"></div>
+        // Function to create a slideshow
+        function createSlideshow(imageArray, elementId, interval) {
+            let index = 0;
+            setInterval(() => {
+                index = (index + 1) % imageArray.length;
+                const imgElement = document.getElementById(elementId);
+                if (imgElement) {
+                    imgElement.src = imageArray[index];
+                }
+            }, interval);
+        }
+
+        // First Slideshow Images
+        const images1 = ["../images/about1.png", "../images/about3.png"];
+        createSlideshow(images1, "slideshow", 3000);
+
+        // Second Slideshow Images
+        const images2 = ["../images/about2.png", "../images/about4.png"];
+        createSlideshow(images2, "slideshow2", 3000);
+    </script>
 
 
-     <script>
-    // Function to create a slideshow
-    function createSlideshow(imageArray, elementId, interval) {
-        let index = 0;
-        setInterval(() => {
-            index = (index + 1) % imageArray.length;
-            const imgElement = document.getElementById(elementId);
-            if (imgElement) {
-                imgElement.src = imageArray[index];
-            }
-        }, interval);
-    }
-
-    // Slideshow 1
-    const images1 = ["../images/about1.png", "../images/about3.png"];
-    createSlideshow(images1, "slideshow", 3000);
-
-    // Slideshow 2
-    const images2 = ["../images/about2.png", "../images/about4.png"];
-    createSlideshow(images2, "slideshow2", 3000);
-</script>
-
-     <script src="../js/home-page.js"></script>
+    <!-- JavaScript Files -->
+    <script src="../js/home-page.js"></script>
     <script src="../js/footer.js"></script>
     <script src="../js/navbar.js"></script>
-    <script src="../js/script.js"></script>
     <script src="../js/music-player.js"></script>
     <script src="../js/emergency-request.js"></script>
+    <script src="../js/chat-box.js"></script>
+
 </body>
 </html>

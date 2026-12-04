@@ -1,15 +1,29 @@
 
 <?php
 
+// =========================================
+// START SESSION
+// =========================================
+
 session_start();
 
+
+// =========================================
+// SET JSON RESPONSE HEADER
+// =========================================
+
 header("Content-Type: application/json");
+
+
+// =========================================
+// CONNECT TO DATABASE
+// =========================================
 
 require_once __DIR__ . "/../config/db.php";
 
 
 // =========================================
-// 1. CHECK LOGIN
+// 1. CHECK USER LOGIN
 // =========================================
 
 if (!isset($_SESSION["user_id"])) {
@@ -26,7 +40,7 @@ $user_id = (int) $_SESSION["user_id"];
 
 
 // =========================================
-// 2. CHECK REQUEST METHOD
+// 2. VALIDATE REQUEST METHOD
 // =========================================
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -41,7 +55,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 
 
 // =========================================
-// 3. GET REQUEST ID
+// 3. GET AND VALIDATE EMERGENCY REQUEST ID
 // =========================================
 
 $request_id = (int) ($_POST["request_id"] ?? 0);
@@ -58,7 +72,7 @@ if ($request_id <= 0) {
 
 
 // =========================================
-// 4. CHECK REGISTERED DONOR
+// 4. CHECK REGISTERED DONOR STATUS
 // =========================================
 
 $donor_sql = "
@@ -106,7 +120,7 @@ $donor_id = (int) $donor["donor_id"];
 
 
 // =========================================
-// 5. CHECK REQUEST ACCESS AND GET REQUESTER
+// 5. VERIFY REQUEST ACCESS AND GET REQUESTER
 // =========================================
 
 $request_sql = "
@@ -179,7 +193,7 @@ $conn->begin_transaction();
 
 
 // =========================================
-// 7. SAVE DONOR RESPONSE
+// 7. INSERT DONOR RESPONSE
 // =========================================
 
 $insert_sql = "
@@ -306,7 +320,7 @@ $notification_stmt->close();
 
 
 // =========================================
-// 9. COMMIT TRANSACTION
+// 9. COMMIT DATABASE TRANSACTION
 // =========================================
 
 if ($conn->commit()) {
@@ -326,6 +340,11 @@ if ($conn->commit()) {
     ]);
 
 }
+
+
+// =========================================
+// 10. CLOSE DATABASE CONNECTION
+// =========================================
 
 $conn->close();
 

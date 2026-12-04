@@ -4,17 +4,21 @@
 
 <head>
 
+    <!-- Page Metadata -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Donation Camps | Blood Donors</title>
 
-    <!-- CSS Files -->
+    <!-- CSS Stylesheets -->
     <link rel="stylesheet" href="../css/donation-camps.css">
     <link rel="stylesheet" href="../css/navbar.css">
     <link rel="stylesheet" href="../css/footer.css">
     <link rel="stylesheet" href="../css/music-player.css">
     <link rel="stylesheet" href="../css/emergency-request.css">
+    <link rel="stylesheet" href="../css/chat-box.css">
+
+    <!-- Website Favicon -->
     <link rel="icon" type="image/png" href="../images/cropped_circle.png">
 
     <!-- Font Awesome -->
@@ -25,26 +29,17 @@
 
 <body>
 
-    <!-- =====================================
-         NAVBAR
-    ====================================== -->
-
+    <!-- Navigation Bar -->
     <div id="navbar"></div>
 
-
-    <!-- =====================================
-         EMERGENCY REQUEST POPUP
-    ====================================== -->
-
+    <!-- Emergency Request Popup -->
     <div id="emergency-popup-container"></div>
 
-
-    <!-- =====================================
-         MUSIC PLAYER
-    ====================================== -->
-
+    <!-- Background Music Player -->
     <div id="music-player"></div>
 
+    <!-- Chat Box -->
+    <div id="chat-box"></div>
 
     <!-- =====================================
          MAIN CONTENT
@@ -59,6 +54,7 @@
 
         <section class="camps-form-section">
 
+            <!-- Form Heading -->
             <div class="camps-section-heading">
 
                 <h1>Organize a Donation Camps</h1>
@@ -70,6 +66,7 @@
             </div>
 
 
+            <!-- Donation Camp Form -->
             <form id="donationCampsForm"
                   enctype="multipart/form-data">
 
@@ -77,14 +74,18 @@
                 <div class="camp-form-content">
 
 
-                    <!-- POSTER UPLOAD -->
+                    <!-- =====================================
+                         CAMP POSTER UPLOAD
+                    ====================================== -->
 
                     <div class="poster-update-section">
 
+                        <!-- Poster Upload Preview Area -->
                         <label for="campPoster"
                                class="poster-update-box">
 
 
+                            <!-- Default Poster Placeholder -->
                             <div id="posterPlaceholder">
 
                                 <i class="fa-solid fa-cloud-arrow-up"></i>
@@ -98,6 +99,7 @@
                             </div>
 
 
+                            <!-- Uploaded Poster Preview -->
                             <img
                                 src=""
                                 alt="Camp Poster Preview"
@@ -108,6 +110,7 @@
                         </label>
 
 
+                        <!-- Poster Image Input -->
                         <input
                             type="file"
                             id="campPoster"
@@ -119,13 +122,14 @@
                     </div>
 
 
-                    <!-- CAMP DETAILS FORM -->
+                    <!-- =====================================
+                         CAMP DETAILS FORM
+                    ====================================== -->
 
                     <div class="camp-details-form">
 
 
-                        <!-- CAMP NAME -->
-
+                        <!-- Camp Name -->
                         <div class="camp-input-group">
 
                             <i class="fa-solid fa-flag"></i>
@@ -142,8 +146,7 @@
                         </div>
 
 
-                        <!-- ORGANIZER NAME -->
-
+                        <!-- Organizer Name -->
                         <div class="camp-input-group">
 
                             <i class="fa-solid fa-users"></i>
@@ -160,8 +163,7 @@
                         </div>
 
 
-                        <!-- CONTACT NUMBER -->
-
+                        <!-- Contact Number -->
                         <div class="camp-input-group">
 
                             <i class="fa-solid fa-phone"></i>
@@ -178,8 +180,7 @@
                         </div>
 
 
-                        <!-- CAMP DATE -->
-
+                        <!-- Camp Date -->
                         <div class="camp-input-group">
 
                             <i class="fa-solid fa-calendar-days"></i>
@@ -194,8 +195,7 @@
                         </div>
 
 
-                        <!-- CAMP TIME -->
-
+                        <!-- Camp Time -->
                         <div class="camp-input-group">
 
                             <i class="fa-solid fa-clock"></i>
@@ -210,8 +210,7 @@
                         </div>
 
 
-                        <!-- CAMP LOCATION -->
-
+                        <!-- Camp Location -->
                         <div class="camp-input-group">
 
                             <i class="fa-solid fa-location-dot"></i>
@@ -228,8 +227,7 @@
                         </div>
 
 
-                        <!-- CAMP DESCRIPTION -->
-
+                        <!-- Camp Description -->
                         <div class="camp-input-group">
 
                             <i class="fa-solid fa-align-left"></i>
@@ -245,8 +243,7 @@
                         </div>
 
 
-                        <!-- PUBLISH BUTTON -->
-
+                        <!-- Publish Camp Button -->
                         <div class="camp-submit-section">
 
                             <button
@@ -280,6 +277,7 @@
         <section class="published-camp-section">
 
 
+            <!-- Published Camps Section Heading -->
             <div class="published-camp-heading">
 
                 <h2>Donation Camp Posts</h2>
@@ -292,7 +290,6 @@
 
 
             <!-- Camp Posts Loaded from Database -->
-
             <div
                 class="camp-posts-container"
                 id="campPostsContainer"
@@ -322,6 +319,7 @@
         <div class="poster-modal-content">
 
 
+            <!-- Close Poster Preview Button -->
             <button
                 type="button"
                 class="close-poster-modal"
@@ -334,6 +332,7 @@
             </button>
 
 
+            <!-- Full Poster Image -->
             <img
                 src=""
                 alt="Donation Camp Poster"
@@ -371,16 +370,15 @@
          JAVASCRIPT FILES
     ====================================== -->
 
+    <!-- Donation Camps JavaScript -->
     <script src="../js/donation-camps.js"></script>
 
-    <script src="../js/navbar.js"></script>
-
+    <!-- Shared Component JavaScript Files -->
     <script src="../js/footer.js"></script>
-
+    <script src="../js/navbar.js"></script>
     <script src="../js/music-player.js"></script>
-
     <script src="../js/emergency-request.js"></script>
-
+    <script src="../js/chat-box.js"></script>
 
 </body>
 

@@ -533,6 +533,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
+
     // =========================================
     // 15. RENDER MESSAGES
     // =========================================
@@ -883,6 +884,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
 
+    // Close the chat window
     closeButton.addEventListener("click", () => {
 
         chatWindow.classList.remove("active");
@@ -890,31 +892,31 @@ document.addEventListener("DOMContentLoaded", async () => {
         stopMessagePolling();
     });
 
-// =========================================
-// 23. BACK TO CONVERSATION LIST
-// =========================================
 
-backButton.addEventListener("click", () => {
+    // =========================================
+    // 23. BACK TO CONVERSATION LIST
+    // =========================================
 
-    individualChatView.hidden = true;
+    backButton.addEventListener("click", () => {
 
-    chatListView.style.display = "flex";
+        individualChatView.hidden = true;
 
-    optionsMenu.hidden = true;
+        chatListView.style.display = "flex";
 
-    window.currentConversationId = null;
+        optionsMenu.hidden = true;
 
-    window.currentChatUserId = null;
+        window.currentConversationId = null;
 
-    currentConversation = null;
+        window.currentChatUserId = null;
 
-    currentMessagesSignature = "";
+        currentConversation = null;
 
-    stopMessagePolling();
+        currentMessagesSignature = "";
 
-    loadConversations();
-});
+        stopMessagePolling();
 
+        loadConversations();
+    });
 
 
     // =========================================

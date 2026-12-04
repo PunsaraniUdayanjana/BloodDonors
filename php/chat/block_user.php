@@ -1,14 +1,29 @@
 
 <?php
 
+// ========================================
+// START SESSION
+// ========================================
+
 session_start();
+
+
+// ========================================
+// SET JSON RESPONSE HEADER
+// ========================================
 
 header("Content-Type: application/json; charset=UTF-8");
 
+
+// ========================================
+// CONNECT TO DATABASE
+// ========================================
+
 require_once __DIR__ . "/../config/db.php";
 
+
 // =========================================
-// 1. CHECK LOGIN
+// 1. CHECK USER LOGIN
 // =========================================
 
 if (!isset($_SESSION["user_id"])) {
@@ -44,7 +59,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 
 
 // =========================================
-// 3. GET JSON DATA
+// 3. GET AND VALIDATE JSON DATA
 // =========================================
 
 $input = json_decode(file_get_contents("php://input"), true);
@@ -53,6 +68,8 @@ $otherUserId = (int) ($input["other_user_id"] ?? 0);
 
 $action = $input["action"] ?? "";
 
+
+// Validate Other User ID
 if ($otherUserId <= 0 || $otherUserId === $currentUserId) {
 
     http_response_code(400);
@@ -65,6 +82,8 @@ if ($otherUserId <= 0 || $otherUserId === $currentUserId) {
     exit;
 }
 
+
+// Validate Block or Unblock Action
 if (!in_array($action, ["block", "unblock"], true)) {
 
     http_response_code(400);
@@ -79,7 +98,7 @@ if (!in_array($action, ["block", "unblock"], true)) {
 
 
 // =========================================
-// 4. CHECK OTHER USER
+// 4. CHECK OTHER USER IN DATABASE
 // =========================================
 
 $userSql = "
@@ -96,6 +115,8 @@ $userStmt->execute();
 
 $userResult = $userStmt->get_result();
 
+
+// Handle User Not Found
 if ($userResult->num_rows === 0) {
 
     $userStmt->close();
@@ -137,6 +158,7 @@ if ($action === "block") {
         $otherUserId
     );
 
+    // Execute Block User Query
     if ($stmt->execute()) {
 
         echo json_encode([
@@ -181,6 +203,7 @@ if ($action === "unblock") {
         $otherUserId
     );
 
+    // Execute Unblock User Query
     if ($stmt->execute()) {
 
         echo json_encode([
@@ -201,6 +224,11 @@ if ($action === "unblock") {
 
     $stmt->close();
 }
+
+
+// =========================================
+// 7. CLOSE DATABASE CONNECTION
+// =========================================
 
 $conn->close();
 

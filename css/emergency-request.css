@@ -1,4 +1,7 @@
 
+/* =========================================
+   EMERGENCY REQUEST OVERLAY
+========================================= */
 
 .emergency-overlay {
     position: fixed;
@@ -15,13 +18,24 @@
     z-index: 10000;
 }
 
+/* Active Emergency Overlay */
 .emergency-overlay.active {
     display: flex;
 }
 
+
+/* =========================================
+   BODY MODAL STATE
+========================================= */
+
 body.modal-open {
     overflow: hidden;
 }
+
+
+/* =========================================
+   EMERGENCY POPUP
+========================================= */
 
 .emergency-popup {
     position: relative;
@@ -37,6 +51,11 @@ body.modal-open {
     animation: popupAnimation 0.3s ease;
 }
 
+
+/* =========================================
+   POPUP ANIMATION
+========================================= */
+
 @keyframes popupAnimation {
     from {
         opacity: 0;
@@ -48,6 +67,11 @@ body.modal-open {
         transform: translateY(0);
     }
 }
+
+
+/* =========================================
+   POPUP CLOSE BUTTON
+========================================= */
 
 .close-popup {
     position: absolute;
@@ -68,22 +92,30 @@ body.modal-open {
     transition: 0.3s;
 }
 
+/* Close Button Hover Effect */
 .close-popup:hover {
     background: #920002;
     color: #ffffff;
     /* transform: rotate(90deg); */
 }
 
+
+/* =========================================
+   POPUP HEADING
+========================================= */
+
 .popup-heading {
     text-align: center;
     margin-bottom: 25px;
 }
 
+/* Popup Heading Icon */
 .popup-heading i {
     color: #920002;
     font-size: 32px;
 }
 
+/* Popup Title */
 .popup-heading h2 {
     color: #920002;
     font-size: 25px;
@@ -91,6 +123,7 @@ body.modal-open {
     font-weight: 700;
 }
 
+/* Popup Description */
 .popup-heading p {
     color: #777;
     font-size: 14px;
@@ -98,11 +131,20 @@ body.modal-open {
 }
 
 
+/* =========================================
+   EMERGENCY REQUEST FORM GRID
+========================================= */
+
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 18px;
 }
+
+
+/* =========================================
+   FORM FIELDS
+========================================= */
 
 .from-field {
     display: flex;
@@ -110,12 +152,14 @@ body.modal-open {
     gap: 7px;
 }
 
+/* Form Field Labels */
 .from-field label {
     font-size: 14px;
     font-weight: 600;
     color: #333;
 }
 
+/* Input, Select and Textarea Fields */
 .from-field input,
 .from-field select,
 .from-field textarea {
@@ -132,6 +176,7 @@ body.modal-open {
     transition: 0.3s;
 }
 
+/* Form Field Focus Effects */
 .from-field input:focus,
 .from-field select:focus,
 .from-field textarea:focus {
@@ -139,15 +184,25 @@ body.modal-open {
     box-shadow: 0 0 4px rgba(146, 0, 2, 0.2);
 }
 
+/* Textarea Styling */
 .from-field textarea {
     resize: vertical;
     min-height: 80px;
 }
 
+
+/* =========================================
+   FULL WIDTH FORM FIELD
+========================================= */
+
 .full-width {
     grid-column: 1 / -1;
 }
 
+
+/* =========================================
+   SUBMIT REQUEST BUTTON
+========================================= */
 
 .submit-request {
     width: 100%;
@@ -163,33 +218,46 @@ body.modal-open {
     transition: 0.3s;
 }
 
+/* Submit Button Hover Effect */
 .submit-request:hover {
     background: #025e32;
     transform: translateY(-2px);
 }
 
-/* Responsive Design */
+
+/* =========================================
+   RESPONSIVE DESIGN - MOBILE
+========================================= */
+
 @media (max-width: 600px) {
 
+    /* Emergency Popup */
     .emergency-popup {
         max-width: 100%;
         padding: 25px 20px;
     }
 
+    /* Form Grid Layout */
     .form-grid {
         grid-template-columns: 1fr;
         gap: 15px;
     }
 
+    /* Full Width Field */
     .full-width {
         grid-column: auto;
     }
 
+    /* Popup Heading */
     .popup-heading h2 {
         font-size: 21px;
     }
 }
 
+
+/* =========================================
+   INPUT ICON CONTAINER
+========================================= */
 
 .input-icon {
     position: relative;
@@ -197,6 +265,7 @@ body.modal-open {
     align-items: center;
 }
 
+/* Input Icons */
 .input-icon i {
     position: absolute;
     left: 15px;
@@ -205,12 +274,17 @@ body.modal-open {
     z-index: 1;
 }
 
+/* Input and Select Fields with Icons */
 .input-icon input,
 .input-icon select {
     width: 100%;
     padding-left: 42px;
 }
 
+
+/* =========================================
+   SUBMIT BUTTON ICON
+========================================= */
 
 .submit-request i {
     margin-right: 8px;

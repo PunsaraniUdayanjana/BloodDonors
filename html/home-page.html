@@ -2,11 +2,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Page Metadata -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Blood Donors</title>
 
+    <!-- CSS Stylesheets -->
     <link rel="stylesheet" href="../css/home-page.css">
     <link rel="stylesheet" href="../css/navbar.css">
     <link rel="stylesheet" href="../css/footer.css">
@@ -14,24 +16,39 @@
     <link rel="stylesheet" href="../css/chat-box.css">
     <link rel="stylesheet" href="../css/emergency-request.css">
 
+    <!-- Website Favicon -->
     <link rel="icon" type="image/png" href="../images/cropped_circle.png">
 
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+    <!-- Swiper CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
 </head>
 
 <body>
 
+    <!-- Common Navigation Bar -->
     <div id="navbar"></div>
+
+    <!-- Emergency Request Popup -->
     <div id="emergency-popup-container"></div>
+
+    <!-- Background Music Player -->
     <div id="music-player"></div>
+
+    <!-- Chat Box -->
     <div id="chat-box"></div>
 
-    <!-- HERO SECTION -->
+
+    <!-- =====================================
+         HERO SECTION
+    ====================================== -->
+
     <section class="hero-section">
         <div class="hero-container">
 
+            <!-- Hero Text Content -->
             <div class="hero-content">
                 <h1>Hello, Welcome!</h1>
                 <h2 class="brand-title">Blood Donors</h2>
@@ -39,12 +56,14 @@
                 <p class="tagline">Connecting Lives Through Blood Donation</p>
                 <p class="sub-tagline">A Moment Can Change a Life</p>
 
+                <!-- Hero Navigation Buttons -->
                 <div class="hero-buttons">
                     <a href="find-donor.html" class="btn btn-red">Find a Donor</a>
                     <a href="donar.html" class="btn btn-teal">Blood Donor</a>
                 </div>
             </div>
 
+            <!-- Hero Image -->
             <div class="hero-image">
                 <img src="../images/home_image.jpg" alt="Blood Donation Illustration">
             </div>
@@ -53,14 +72,19 @@
     </section>
 
 
-    <!-- ABOUT SECTION -->
+    <!-- =====================================
+         ABOUT SECTION
+    ====================================== -->
+
     <section class="about-section">
         <div class="about-container">
 
+            <!-- About Image -->
             <div class="about-image">
                 <img src="../images/about_image.png" alt="About Blood Donation">
             </div>
 
+            <!-- About Content -->
             <div class="about-content">
                 <h1>Connecting Lives Through Blood Donation</h1>
 
@@ -68,6 +92,7 @@
                     <span class="animated-word">Every Donation Saves Lives</span>
                 </h2>
 
+                <!-- About Description -->
                 <p class="disription">
                     Welcome to Blood Donors, a platform dedicated to connecting blood donors
                     with people in need. Our system helps patients and their families find
@@ -88,22 +113,27 @@
     </section>
 
 
-    <!-- BLOOD GROUP CARDS SECTION -->
+    <!-- =====================================
+         BLOOD GROUP CARDS SECTION
+    ====================================== -->
+
     <section class="card-section">
 
         <div class="card-container swiper">
 
             <div class="card-wrapper">
 
+                <!-- Blood Group Section Heading -->
                 <div class="card-heading">
                     <p class="main-badge">Blood Groups</p>
                     <h1>Know. Match. Save Lives.</h1>
                     <p>Explore our services and learn how we help save lives through blood donation.</p>
                 </div>
 
+                <!-- Blood Group Cards -->
                 <ul class="card-list swiper-wrapper">
 
-                    <!-- A+ -->
+                    <!-- A+ Blood Group Card -->
                     <li class="card-item swiper-slide">
                         <div class="card-link">
 
@@ -126,7 +156,7 @@
                     </li>
 
 
-                    <!-- A- -->
+                    <!-- A- Blood Group Card -->
                     <li class="card-item swiper-slide">
                         <div class="card-link">
 
@@ -149,7 +179,7 @@
                     </li>
 
 
-                    <!-- B+ -->
+                    <!-- B+ Blood Group Card -->
                     <li class="card-item swiper-slide">
                         <div class="card-link">
 
@@ -172,7 +202,7 @@
                     </li>
 
 
-                    <!-- B- -->
+                    <!-- B- Blood Group Card -->
                     <li class="card-item swiper-slide">
                         <div class="card-link">
 
@@ -195,7 +225,7 @@
                     </li>
 
 
-                    <!-- AB+ -->
+                    <!-- AB+ Blood Group Card -->
                     <li class="card-item swiper-slide">
                         <div class="card-link">
 
@@ -218,7 +248,7 @@
                     </li>
 
 
-                    <!-- AB- -->
+                    <!-- AB- Blood Group Card -->
                     <li class="card-item swiper-slide">
                         <div class="card-link">
 
@@ -241,7 +271,7 @@
                     </li>
 
 
-                    <!-- O+ -->
+                    <!-- O+ Blood Group Card -->
                     <li class="card-item swiper-slide">
                         <div class="card-link">
 
@@ -264,7 +294,7 @@
                     </li>
 
 
-                    <!-- O- -->
+                    <!-- O- Blood Group Card -->
                     <li class="card-item swiper-slide">
                         <div class="card-link">
 
@@ -288,6 +318,7 @@
 
                 </ul>
 
+                <!-- Swiper Pagination -->
                 <div class="swiper-pagination"></div>
 
             </div>
@@ -296,276 +327,341 @@
 
 
     <!-- =====================================
-         A+ POPUP
+         A+ BLOOD GROUP DETAILS POPUP
     ====================================== -->
+
     <div class="blood-modal" id="bloodType1">
         <div class="blood-modal-content">
 
+            <!-- Close Modal Button -->
             <button class="modal-close" type="button">&times;</button>
 
+            <!-- Blood Group Image -->
             <img src="../images/blood_types/A+.jpg" alt="A+ Blood Group">
 
             <h2>A+ Blood Group</h2>
 
+            <!-- Blood Group Description -->
             <p>
                 A+ is one of the common blood groups. People with A+ blood can
                 donate red blood cells to A+ and AB+ recipients.
             </p>
 
+            <!-- Donation Compatibility Details -->
             <div class="blood-modal-details">
                 <h3>Donation Compatibility</h3>
                 <p><strong>Can donate to:</strong> A+, AB+</p>
                 <p><strong>Can receive from:</strong> O-, O+, A-, A+</p>
             </div>
 
+            <!-- Medical Disclaimer -->
             <p class="blood-modal-note">
                 Blood transfusions must always be checked by healthcare professionals.
             </p>
 
+            <!-- Cancel Modal Button -->
             <button class="modal-cancel" type="button">Cancel</button>
         </div>
     </div>
 
 
     <!-- =====================================
-         A- POPUP
+         A- BLOOD GROUP DETAILS POPUP
     ====================================== -->
+
     <div class="blood-modal" id="bloodType2">
         <div class="blood-modal-content">
 
+            <!-- Close Modal Button -->
             <button class="modal-close" type="button">&times;</button>
 
+            <!-- Blood Group Image -->
             <img src="../images/blood_types/A-.jpg" alt="A- Blood Group">
 
             <h2>A- Blood Group</h2>
 
+            <!-- Blood Group Description -->
             <p>
                 A- is a relatively uncommon blood group. Its red blood cells
                 can help both Rh-negative and Rh-positive recipients with
                 A or AB blood types.
             </p>
 
+            <!-- Donation Compatibility Details -->
             <div class="blood-modal-details">
                 <h3>Donation Compatibility</h3>
                 <p><strong>Can donate to:</strong> A-, A+, AB-, AB+</p>
                 <p><strong>Can receive from:</strong> O-, A-</p>
             </div>
 
+            <!-- Medical Disclaimer -->
             <p class="blood-modal-note">
                 Blood transfusions must always be checked by healthcare professionals.
             </p>
 
+            <!-- Cancel Modal Button -->
             <button class="modal-cancel" type="button">Cancel</button>
         </div>
     </div>
 
 
     <!-- =====================================
-         B+ POPUP
+         B+ BLOOD GROUP DETAILS POPUP
     ====================================== -->
+
     <div class="blood-modal" id="bloodType3">
         <div class="blood-modal-content">
 
+            <!-- Close Modal Button -->
             <button class="modal-close" type="button">&times;</button>
 
+            <!-- Blood Group Image -->
             <img src="../images/blood_types/B+.jpg" alt="B+ Blood Group">
 
             <h2>B+ Blood Group</h2>
 
+            <!-- Blood Group Description -->
             <p>
                 B+ red blood cells can be donated to B+ and AB+ recipients.
                 People with B+ can receive red blood cells from O and B groups
                 with compatible Rh status.
             </p>
 
+            <!-- Donation Compatibility Details -->
             <div class="blood-modal-details">
                 <h3>Donation Compatibility</h3>
                 <p><strong>Can donate to:</strong> B+, AB+</p>
                 <p><strong>Can receive from:</strong> O-, O+, B-, B+</p>
             </div>
 
+            <!-- Medical Disclaimer -->
             <p class="blood-modal-note">
                 Blood transfusions must always be checked by healthcare professionals.
             </p>
 
+            <!-- Cancel Modal Button -->
             <button class="modal-cancel" type="button">Cancel</button>
         </div>
     </div>
 
 
     <!-- =====================================
-         B- POPUP
+         B- BLOOD GROUP DETAILS POPUP
     ====================================== -->
+
     <div class="blood-modal" id="bloodType4">
         <div class="blood-modal-content">
 
+            <!-- Close Modal Button -->
             <button class="modal-close" type="button">&times;</button>
 
+            <!-- Blood Group Image -->
             <img src="../images/blood_types/B-.jpg" alt="B- Blood Group">
 
             <h2>B- Blood Group</h2>
 
+            <!-- Blood Group Description -->
             <p>
                 B- red blood cells can support both Rh-negative and
                 Rh-positive patients with B or AB blood groups.
             </p>
 
+            <!-- Donation Compatibility Details -->
             <div class="blood-modal-details">
                 <h3>Donation Compatibility</h3>
                 <p><strong>Can donate to:</strong> B-, B+, AB-, AB+</p>
                 <p><strong>Can receive from:</strong> O-, B-</p>
             </div>
 
+            <!-- Medical Disclaimer -->
             <p class="blood-modal-note">
                 Blood transfusions must always be checked by healthcare professionals.
             </p>
 
+            <!-- Cancel Modal Button -->
             <button class="modal-cancel" type="button">Cancel</button>
         </div>
     </div>
 
 
     <!-- =====================================
-         AB+ POPUP
+         AB+ BLOOD GROUP DETAILS POPUP
     ====================================== -->
+
     <div class="blood-modal" id="bloodType5">
         <div class="blood-modal-content">
 
+            <!-- Close Modal Button -->
             <button class="modal-close" type="button">&times;</button>
 
+            <!-- Blood Group Image -->
             <img src="../images/blood_types/AB+.jpg" alt="AB+ Blood Group">
 
             <h2>AB+ Blood Group</h2>
 
+            <!-- Blood Group Description -->
             <p>
                 AB+ is known as the universal red blood cell recipient.
                 People with this blood group can receive red blood cells
                 from all eight blood groups.
             </p>
 
+            <!-- Donation Compatibility Details -->
             <div class="blood-modal-details">
                 <h3>Donation Compatibility</h3>
                 <p><strong>Can donate to:</strong> AB+</p>
                 <p><strong>Can receive from:</strong> O-, O+, A-, A+, B-, B+, AB-, AB+</p>
             </div>
 
+            <!-- Medical Disclaimer -->
             <p class="blood-modal-note">
                 Blood transfusions must always be checked by healthcare professionals.
             </p>
 
+            <!-- Cancel Modal Button -->
             <button class="modal-cancel" type="button">Cancel</button>
         </div>
     </div>
 
 
     <!-- =====================================
-         AB- POPUP
+         AB- BLOOD GROUP DETAILS POPUP
     ====================================== -->
+
     <div class="blood-modal" id="bloodType6">
         <div class="blood-modal-content">
 
+            <!-- Close Modal Button -->
             <button class="modal-close" type="button">&times;</button>
 
+            <!-- Blood Group Image -->
             <img src="../images/blood_types/AB-.jpg" alt="AB- Blood Group">
 
             <h2>AB- Blood Group</h2>
 
+            <!-- Blood Group Description -->
             <p>
                 AB- is a rare blood group. Its red blood cells can be donated
                 to both AB-negative and AB-positive recipients.
             </p>
 
+            <!-- Donation Compatibility Details -->
             <div class="blood-modal-details">
                 <h3>Donation Compatibility</h3>
                 <p><strong>Can donate to:</strong> AB-, AB+</p>
                 <p><strong>Can receive from:</strong> O-, A-, B-, AB-</p>
             </div>
 
+            <!-- Medical Disclaimer -->
             <p class="blood-modal-note">
                 Blood transfusions must always be checked by healthcare professionals.
             </p>
 
+            <!-- Cancel Modal Button -->
             <button class="modal-cancel" type="button">Cancel</button>
         </div>
     </div>
 
 
     <!-- =====================================
-         O+ POPUP
+         O+ BLOOD GROUP DETAILS POPUP
     ====================================== -->
+
     <div class="blood-modal" id="bloodType7">
         <div class="blood-modal-content">
 
+            <!-- Close Modal Button -->
             <button class="modal-close" type="button">&times;</button>
 
+            <!-- Blood Group Image -->
             <img src="../images/blood_types/O+.jpg" alt="O+ Blood Group">
 
             <h2>O+ Blood Group</h2>
 
+            <!-- Blood Group Description -->
             <p>
                 O+ is one of the most common blood groups. Its red blood cells
                 can be donated to all Rh-positive blood groups.
             </p>
 
+            <!-- Donation Compatibility Details -->
             <div class="blood-modal-details">
                 <h3>Donation Compatibility</h3>
                 <p><strong>Can donate to:</strong> O+, A+, B+, AB+</p>
                 <p><strong>Can receive from:</strong> O-, O+</p>
             </div>
 
+            <!-- Medical Disclaimer -->
             <p class="blood-modal-note">
                 Blood transfusions must always be checked by healthcare professionals.
             </p>
 
+            <!-- Cancel Modal Button -->
             <button class="modal-cancel" type="button">Cancel</button>
         </div>
     </div>
 
 
     <!-- =====================================
-         O- POPUP
+         O- BLOOD GROUP DETAILS POPUP
     ====================================== -->
+
     <div class="blood-modal" id="bloodType8">
         <div class="blood-modal-content">
 
+            <!-- Close Modal Button -->
             <button class="modal-close" type="button">&times;</button>
 
+            <!-- Blood Group Image -->
             <img src="../images/blood_types/O-.jpg" alt="O- Blood Group">
 
             <h2>O- Blood Group</h2>
 
+            <!-- Blood Group Description -->
             <p>
                 O- is known as the universal red blood cell donor.
                 Its red blood cells can be used for patients of all
                 eight blood groups when clinically appropriate.
             </p>
 
+            <!-- Donation Compatibility Details -->
             <div class="blood-modal-details">
                 <h3>Donation Compatibility</h3>
                 <p><strong>Can donate to:</strong> O-, O+, A-, A+, B-, B+, AB-, AB+</p>
                 <p><strong>Can receive from:</strong> O-</p>
             </div>
 
+            <!-- Medical Disclaimer -->
             <p class="blood-modal-note">
                 Blood transfusions must always be checked by healthcare professionals.
             </p>
 
+            <!-- Cancel Modal Button -->
             <button class="modal-cancel" type="button">Cancel</button>
         </div>
     </div>
 
 
-    <!-- FOOTER -->
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
     <div id="footer"></div>
 
 
-    <!-- SCRIPTS -->
+    <!-- =====================================
+         JAVASCRIPT FILES
+    ====================================== -->
+
+    <!-- Swiper JavaScript Library -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
 
+    <!-- Home Page JavaScript -->
     <script src="../js/home-page.js"></script>
+
+    <!-- Shared Component JavaScript Files -->
     <script src="../js/footer.js"></script>
     <script src="../js/navbar.js"></script>
-    <script src="../js/script.js"></script>
     <script src="../js/music-player.js"></script>
     <script src="../js/emergency-request.js"></script>
     <script src="../js/chat-box.js"></script>

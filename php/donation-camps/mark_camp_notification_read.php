@@ -1,13 +1,31 @@
 
 <?php
 
+// ========================================
+// START SESSION
+// ========================================
+
 session_start();
+
+
+// ========================================
+// SET JSON RESPONSE HEADER
+// ========================================
 
 header("Content-Type: application/json");
 
+
+// ========================================
+// CONNECT TO DATABASE
+// ========================================
+
 require_once __DIR__ . "/../config/db.php";
 
-// 1. Check login
+
+// ========================================
+// 1. CHECK USER LOGIN
+// ========================================
+
 if (!isset($_SESSION["user_id"])) {
 
     echo json_encode([
@@ -20,7 +38,11 @@ if (!isset($_SESSION["user_id"])) {
 
 $user_id = (int) $_SESSION["user_id"];
 
-// 2. Check request method
+
+// ========================================
+// 2. VALIDATE REQUEST METHOD
+// ========================================
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 
     echo json_encode([
@@ -31,7 +53,11 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
-// 3. Get notification ID
+
+// ========================================
+// 3. GET AND VALIDATE NOTIFICATION ID
+// ========================================
+
 $notification_id = (int) ($_POST["notification_id"] ?? 0);
 
 if ($notification_id <= 0) {
@@ -44,7 +70,12 @@ if ($notification_id <= 0) {
     exit;
 }
 
-// 4. Mark camp notification as read
+
+// ========================================
+// 4. MARK CAMP NOTIFICATION AS READ
+// ========================================
+
+// Update Notification Read Status for the Logged-in User
 $sql = "
     UPDATE camp_notifications
     SET is_read = 1
@@ -53,6 +84,8 @@ $sql = "
       AND is_read = 0
 ";
 
+
+// Prepare Database Query
 $stmt = $conn->prepare($sql);
 
 if (!$stmt) {
@@ -65,10 +98,15 @@ if (!$stmt) {
     exit;
 }
 
+
+// Bind Notification ID and User ID
 $stmt->bind_param("ii", $notification_id, $user_id);
 
+
+// Execute Notification Update
 if ($stmt->execute()) {
 
+    // Return Success Response
     echo json_encode([
         "success" => true,
         "message" => "Camp notification marked as read."
@@ -76,12 +114,18 @@ if ($stmt->execute()) {
 
 } else {
 
+    // Return Failure Response
     echo json_encode([
         "success" => false,
         "message" => "Failed to update camp notification."
     ]);
 
 }
+
+
+// ========================================
+// 5. CLOSE DATABASE STATEMENT AND CONNECTION
+// ========================================
 
 $stmt->close();
 $conn->close();

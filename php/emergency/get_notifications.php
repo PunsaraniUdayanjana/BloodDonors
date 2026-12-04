@@ -1,13 +1,31 @@
 
 <?php
 
+// ========================================
+// START SESSION
+// ========================================
+
 session_start();
+
+
+// ========================================
+// SET JSON RESPONSE HEADER
+// ========================================
 
 header("Content-Type: application/json");
 
+
+// ========================================
+// CONNECT TO DATABASE
+// ========================================
+
 require_once __DIR__ . "/../config/db.php";
 
-// 1. Check login
+
+// ========================================
+// 1. CHECK USER LOGIN
+// ========================================
+
 if (!isset($_SESSION["user_id"])) {
     echo json_encode([
         "success" => false,
@@ -20,9 +38,11 @@ $user_id = (int) $_SESSION["user_id"];
 
 
 // =========================================
-// 2. Create monthly donor update reminders
+// 2. CREATE MONTHLY DONOR UPDATE REMINDERS
 // =========================================
 
+// Create reminders for donors whose details
+// have not been updated for at least one month
 $reminder_insert_sql = "
     INSERT IGNORE INTO donor_update_notifications
     (
@@ -43,7 +63,7 @@ $conn->query($reminder_insert_sql);
 
 
 // =========================================
-// 3. Get unread Emergency notification count
+// 3. GET UNREAD EMERGENCY NOTIFICATION COUNT
 // =========================================
 
 $emergency_count_sql = "
@@ -64,7 +84,7 @@ $stmt->close();
 
 
 // =========================================
-// 4. Get unread Camp notification count
+// 4. GET UNREAD CAMP NOTIFICATION COUNT
 // =========================================
 
 $camp_count_sql = "
@@ -85,7 +105,7 @@ $stmt->close();
 
 
 // =========================================
-// 5. Get unread Donor Update notification count
+// 5. GET UNREAD DONOR UPDATE NOTIFICATION COUNT
 // =========================================
 
 $donor_update_count_sql = "
@@ -106,7 +126,7 @@ $stmt->close();
 
 
 // =========================================
-// 6. Get Emergency notifications
+// 6. GET EMERGENCY NOTIFICATIONS
 // =========================================
 
 $emergency_sql = "
@@ -162,7 +182,7 @@ $stmt->close();
 
 
 // =========================================
-// 7. Get Camp notifications
+// 7. GET CAMP NOTIFICATIONS
 // =========================================
 
 $camp_sql = "
@@ -208,7 +228,7 @@ $stmt->close();
 
 
 // =========================================
-// 8. Get Donor Update Reminder notifications
+// 8. GET DONOR UPDATE REMINDER NOTIFICATIONS
 // =========================================
 
 $donor_update_sql = "
@@ -251,23 +271,24 @@ $stmt->close();
 
 
 // =========================================
-// 9. Sort notifications by date
+// 9. SORT NOTIFICATIONS BY DATE
 // =========================================
 
+// Display the newest notifications first
 usort($notifications, function ($a, $b) {
     return strtotime($b["created_at"]) - strtotime($a["created_at"]);
 });
 
 
 // =========================================
-// 10. Get latest 10 notifications
+// 10. GET LATEST 10 NOTIFICATIONS
 // =========================================
 
 $notifications = array_slice($notifications, 0, 10);
 
 
 // =========================================
-// 11. Total unread count
+// 11. CALCULATE TOTAL UNREAD NOTIFICATION COUNT
 // =========================================
 
 $unread_count =
@@ -277,7 +298,7 @@ $unread_count =
 
 
 // =========================================
-// 12. Return JSON response
+// 12. RETURN NOTIFICATION DATA AS JSON
 // =========================================
 
 echo json_encode([
@@ -285,6 +306,11 @@ echo json_encode([
     "unread_count" => $unread_count,
     "notifications" => $notifications
 ]);
+
+
+// =========================================
+// 13. CLOSE DATABASE CONNECTION
+// =========================================
 
 $conn->close();
 

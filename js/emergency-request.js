@@ -1,6 +1,10 @@
 
 document.addEventListener("DOMContentLoaded", async function () {
 
+    // =========================================
+    // 1. GET EMERGENCY POPUP CONTAINER
+    // =========================================
+
     const popupContainer = document.getElementById(
         "emergency-popup-container"
     );
@@ -10,8 +14,9 @@ document.addEventListener("DOMContentLoaded", async function () {
         return;
     }
 
+
     // =========================================
-    // 1. LOAD EMERGENCY POPUP HTML
+    // 2. LOAD EMERGENCY POPUP HTML
     // =========================================
 
     try {
@@ -37,8 +42,9 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     }
 
+
     // =========================================
-    // 2. GET POPUP ELEMENTS
+    // 3. GET POPUP ELEMENTS
     // =========================================
 
     const overlay = document.getElementById("emergencyOverlay");
@@ -50,8 +56,9 @@ document.addEventListener("DOMContentLoaded", async function () {
         return;
     }
 
+
     // =========================================
-    // 3. OPEN POPUP
+    // 4. OPEN EMERGENCY POPUP
     // =========================================
 
     document.addEventListener("click", function (event) {
@@ -73,8 +80,9 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     });
 
+
     // =========================================
-    // 4. CLOSE POPUP
+    // 5. CLOSE EMERGENCY POPUP
     // =========================================
 
     function closePopup() {
@@ -84,9 +92,12 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     }
 
+
+    // Close popup using close button
     closeButton.addEventListener("click", closePopup);
 
-    // Click outside popup
+
+    // Close popup when clicking outside the popup
     overlay.addEventListener("click", function (event) {
 
         if (event.target === overlay) {
@@ -95,7 +106,8 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     });
 
-    // Escape key
+
+    // Close popup using Escape key
     document.addEventListener("keydown", function (event) {
 
         if (
@@ -107,15 +119,20 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     });
 
+
     // =========================================
-    // 5. EMERGENCY FORM SUBMISSION
+    // 6. EMERGENCY FORM SUBMISSION
     // =========================================
 
     emergencyForm.addEventListener("submit", async function (event) {
 
         event.preventDefault();
 
-        // Validate age
+
+        // =====================================
+        // 6.1 VALIDATE REQUESTER AGE
+        // =====================================
+
         const age = Number(
             document.getElementById("requesterAge").value
         );
@@ -127,6 +144,11 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         }
 
+
+        // =====================================
+        // 6.2 GET SUBMIT BUTTON
+        // =====================================
+
         const submitButton = emergencyForm.querySelector(
             ".submit-request"
         );
@@ -136,9 +158,18 @@ document.addEventListener("DOMContentLoaded", async function () {
             return;
         }
 
-        // Prevent duplicate submissions
+
+        // =====================================
+        // 6.3 PREVENT DUPLICATE SUBMISSIONS
+        // =====================================
+
         submitButton.disabled = true;
         submitButton.textContent = "Submitting...";
+
+
+        // =====================================
+        // 6.4 COLLECT AND SEND FORM DATA
+        // =====================================
 
         try {
 
@@ -156,11 +187,21 @@ document.addEventListener("DOMContentLoaded", async function () {
 
             const result = await response.json();
 
+
+            // =====================================
+            // 6.5 CHECK SERVER RESPONSE
+            // =====================================
+
             if (!response.ok) {
                 throw new Error(
                     result.message || "Request submission failed."
                 );
             }
+
+
+            // =====================================
+            // 6.6 HANDLE SUCCESSFUL SUBMISSION
+            // =====================================
 
             if (result.success) {
 
@@ -171,11 +212,13 @@ document.addEventListener("DOMContentLoaded", async function () {
                     result.request_id
                 );
 
+                // Reset form and close popup
                 emergencyForm.reset();
                 closePopup();
 
             } else {
 
+                // Display submission error
                 alert(
                     result.message || "Failed to submit emergency request."
                 );
@@ -184,6 +227,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         } catch (error) {
 
+            // Handle submission errors
             console.error(
                 "Emergency request submission error:",
                 error
@@ -196,6 +240,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         } finally {
 
+            // Restore submit button after submission
             submitButton.disabled = false;
             submitButton.textContent = "Submit Emergency Request";
 

@@ -1,9 +1,13 @@
 
+// =========================================
+// DONOR REGISTRATION FORM
+// =========================================
+
 const donorForm = document.getElementById("donorForm");
 
 
 // =========================================
-// PROFILE IMAGE PREVIEW
+// 1. PROFILE IMAGE PREVIEW
 // =========================================
 
 const profileImageInput = document.getElementById("profile_image");
@@ -15,12 +19,14 @@ profileImageInput.addEventListener("change", function () {
 
     if (file) {
 
+        // Validate selected image file
         if (!file.type.startsWith("image/")) {
             alert("Please select a valid image.");
             this.value = "";
             return;
         }
 
+        // Read and display selected image
         const reader = new FileReader();
 
         reader.onload = function (event) {
@@ -39,7 +45,7 @@ profileImageInput.addEventListener("change", function () {
 
 
 // =========================================
-// PREVIOUS DONATION SELECTION
+// 2. PREVIOUS DONATION SELECTION
 // =========================================
 
 const donatedBefore = document.getElementById("donated_before");
@@ -49,10 +55,11 @@ const dateContainer = document.getElementById("last-donated-date-container");
 const dateInput = document.getElementById("last_donated_date");
 
 
-// Initially hide the date field
+// Initially hide and disable the date field
 dateInput.disabled = true;
 
 
+// Show or hide the last donated date field
 donatedBefore.addEventListener("change", function () {
 
     if (this.value === "yes") {
@@ -80,7 +87,7 @@ donatedBefore.addEventListener("change", function () {
 
 
 // =========================================
-// DONOR FORM VALIDATION
+// 3. DONOR FORM VALIDATION
 // =========================================
 
 donorForm.addEventListener("submit", function (event) {
@@ -109,7 +116,7 @@ donorForm.addEventListener("submit", function (event) {
 
 
     // =====================================
-    // 1. CHECK EMPTY REQUIRED FIELDS
+    // 3.1 CHECK EMPTY REQUIRED FIELDS
     // =====================================
 
     if (
@@ -130,7 +137,7 @@ donorForm.addEventListener("submit", function (event) {
 
 
     // =====================================
-    // 2. CHECK AGE
+    // 3.2 CHECK AGE
     // =====================================
 
     if (!Number.isInteger(age) || age < 18 || age > 60) {
@@ -142,7 +149,7 @@ donorForm.addEventListener("submit", function (event) {
 
 
     // =====================================
-    // 3. CHECK WEIGHT
+    // 3.3 CHECK WEIGHT
     // =====================================
 
     if (weight < 50) {
@@ -154,7 +161,7 @@ donorForm.addEventListener("submit", function (event) {
 
 
     // =====================================
-    // 4. CHECK BLOOD GROUP
+    // 3.4 CHECK BLOOD GROUP
     // =====================================
 
     const validGroups = [
@@ -173,7 +180,7 @@ donorForm.addEventListener("submit", function (event) {
 
 
     // =====================================
-    // 5. CHECK NIC
+    // 3.5 CHECK NIC
     // =====================================
 
     const nicPattern = /^([0-9]{9}[vVxX]|[0-9]{12})$/;
@@ -187,7 +194,7 @@ donorForm.addEventListener("submit", function (event) {
 
 
     // =====================================
-    // 6. CHECK CONTACT NUMBER
+    // 3.6 CHECK CONTACT NUMBER
     // =====================================
 
     const phonePattern = /^(?:0|\+94)?7[0-9]{8}$/;
@@ -201,7 +208,7 @@ donorForm.addEventListener("submit", function (event) {
 
 
     // =====================================
-    // 7. CHECK LAST DONATED DATE
+    // 3.7 CHECK LAST DONATED DATE
     // =====================================
 
     if (donationStatus === "yes") {
@@ -253,7 +260,7 @@ donorForm.addEventListener("submit", function (event) {
 
 
     // =====================================
-    // 8. CHECK DONOR ELIGIBILITY AGREEMENT
+    // 3.8 CHECK DONOR ELIGIBILITY AGREEMENT
     // =====================================
 
     const agreement = document.getElementById("eligibility_agreement");
@@ -267,7 +274,7 @@ donorForm.addEventListener("submit", function (event) {
 
 
     // =====================================
-    // 9. SUBMIT FORM TO PHP BACKEND
+    // 3.9 SUBMIT FORM TO PHP BACKEND
     // =====================================
 
     donorForm.submit();

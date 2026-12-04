@@ -1,4 +1,8 @@
 
+/* =========================================
+   FIND DONOR HERO SECTION
+========================================= */
+
 .container1 {
     width: 100%;
     min-height: calc(100vh - 60px);
@@ -15,6 +19,11 @@
     box-sizing: border-box;
 }
 
+
+/* =========================================
+   HERO HEADLINE
+========================================= */
+
 .headline {
     width: 48%;
     min-height: 600px;
@@ -24,7 +33,7 @@
     box-sizing: border-box;
 }
 
-
+/* Headline Text */
 .headline h1 {
     color: white;
     font-size: 33px;
@@ -33,6 +42,11 @@
     max-width: 390px;
     text-transform: uppercase;
 }
+
+
+/* =========================================
+   DONOR SEARCH CONTAINER
+========================================= */
 
 .search-container {
     width: 400px;
@@ -49,6 +63,7 @@
     box-sizing: border-box;
 }
 
+/* Search Container Heading */
 .search-container h2 {
     color: #a00000;
     font-size: 30px;
@@ -57,6 +72,11 @@
     
 }
 
+
+/* =========================================
+   DONOR SEARCH FORM
+========================================= */
+
 .search-form {
     width: 100%;
     display: flex;
@@ -64,6 +84,11 @@
     align-items: center;
     gap: 25px;
 }
+
+
+/* =========================================
+   SEARCH INPUT GROUP
+========================================= */
 
 .input-group {
     width: 95%;
@@ -77,12 +102,14 @@
     background: rgba(255, 255, 255, 0.85);
 }
 
+/* Search Input Icon */
 .input-group i {
     color: #a6191b;
     font-size: 17px;
     margin-right: 12px;
 }
 
+/* Search Select Field */
 .input-group select {
     flex: 1;
     border: none;
@@ -93,6 +120,11 @@
     cursor: pointer;
 }
 
+
+/* =========================================
+   SEARCH AND REQUEST BUTTONS
+========================================= */
+
 .btn-group {
     width: 95%;
     display: flex;
@@ -100,6 +132,7 @@
     margin-top: 10px;
 }
 
+/* Common Button Styles */
 .btn-group button {
     width: 50%;
     height: 42px;
@@ -112,23 +145,30 @@
     transition: 0.3s;
 }
 
+/* Search Button */
 .search-btn {
     background-color: #024927;
 }
 
+/* Request Button */
 .request-btn {
     background-color: #920002;
 }
 
-
+/* Search and Request Button Hover Effect */
 .btn-group button:hover {
     transform: translateY(-3px);
     opacity: 0.85;
 }
 
+
+/* =========================================
+   HERO SECTION - RESPONSIVE DESIGN
+========================================= */
+
 @media(max-width: 768px) {
 
-
+    /* Hero Container */
     .container1 {
         flex-direction: column;
         justify-content: center;
@@ -136,17 +176,20 @@
         padding: 30px 15px;
     }
 
+    /* Hero Headline */
     .headline {
         width: 100%;
         min-height: 250px;
         padding: 25px;
     }
 
+    /* Headline Text */
     .headline h1 {
         font-size: 33px;
         color: #010101;
     }
 
+    /* Search Container */
     .search-container {
         width: 100%;
         max-width: 400px;
@@ -155,7 +198,11 @@
     }
 }
 
-/* Donor Search Results Section */
+
+/* =========================================
+   DONOR SEARCH RESULTS SECTION
+========================================= */
+
 .donor-results-section {
     width: 100%;
     padding: 60px 5%;
@@ -166,30 +213,44 @@
     gap: 50px;
 }
 
+/* Donor Results Containers */
 .donor-results-container,
 .other-donors-container {
     width: 100%;
 }
+
+
+/* =========================================
+   RESULTS SECTION HEADING
+========================================= */
 
 .results-heading {
     text-align: center;
     margin-bottom: 30px;
 }
 
+/* Results Heading Title */
 .results-heading h2 {
     color: #a00000;
     font-size: 28px;
     margin-bottom: 10px;
 }
 
+/* Results Heading Icon */
 .results-heading h2 i {
     margin-right: 10px;
 }
 
+/* Results Heading Description */
 .results-heading p {
     color: #555;
     font-size: 15px;
 }
+
+
+/* =========================================
+   RESULTS STATUS AND ERROR MESSAGES
+========================================= */
 
 .results-status {
     text-align: center;
@@ -197,6 +258,7 @@
     margin-bottom: 20px;
 }
 
+/* Search Results Error Message */
 .results-error {
     text-align: center;
     color: #a00000;
@@ -204,7 +266,11 @@
     margin-bottom: 20px;
 }
 
-/* Donor Cards Container */
+
+/* =========================================
+   DONOR CARDS CONTAINER
+========================================= */
+
 .find-donor-cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -212,7 +278,11 @@
     width: 100%;
 }
 
-/* Individual Donor Card */
+
+/* =========================================
+   INDIVIDUAL DONOR CARD
+========================================= */
+
 .find-donor-card {
     background: white;
     border: 1px solid #ddd;
@@ -225,28 +295,33 @@
     transition: 0.3s;
 }
 
+/* Donor Card Hover Effect */
 .find-donor-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
+/* Donor Name */
 .find-donor-card h3 {
     color: #a00000;
     font-size: 20px;
     margin: 0;
 }
 
+/* Donor Information */
 .find-donor-card p {
     color: #555;
     font-size: 14px;
     margin: 0;
 }
 
+/* Donor Information Icons */
 .find-donor-card p i {
     color: #a00000;
     margin-right: 8px;
 }
 
+/* Blood Group Badge */
 .find-donor-card .blood-group-badge {
     background: #a00000;
     color: white;
@@ -257,13 +332,18 @@
     width: fit-content;
 }
 
-/* Donor Card Buttons */
+
+/* =========================================
+   DONOR CARD ACTION BUTTONS
+========================================= */
+
 .find-donor-card-actions {
     display: flex;
     gap: 12px;
     margin-top: auto;
 }
 
+/* Common Donor Action Button Styles */
 .find-donor-card-actions button {
     flex: 1;
     height: 40px;
@@ -276,20 +356,28 @@
     transition: 0.3s;
 }
 
+/* Contact Donor Button */
 .contact-donor-btn {
     background-color: #024927;
 }
 
+/* View Donor Details Button */
 .donor-details-btn {
     background-color: #920002;
 }
 
+/* Donor Action Buttons Hover Effect */
 .find-donor-card-actions button:hover {
     transform: translateY(-3px);
     opacity: 0.85;
 }
 
-/* Donor Details Modal */
+
+/* =========================================
+   DONOR DETAILS MODAL
+========================================= */
+
+/* Modal Background */
 .donor-details-modal {
     display: none;
     position: fixed;
@@ -304,10 +392,12 @@
     box-sizing: border-box;
 }
 
+/* Active Donor Details Modal */
 .donor-details-modal.active {
     display: flex;
 }
 
+/* Modal Content */
 .donor-details-content {
     background: white;
     width: 100%;
@@ -320,6 +410,7 @@
     position: relative;
 }
 
+/* Modal Close Button */
 .donor-details-close {
     position: absolute;
     top: 15px;
@@ -331,23 +422,27 @@
     background: transparent;
 }
 
+/* Modal Heading */
 .donor-details-content h2 {
     color: #a00000;
     text-align: center;
     margin-bottom: 25px;
 }
 
+/* Donor Details Information */
 .donor-details-content .donor-detail-item {
     margin-bottom: 15px;
     color: #444;
     font-size: 15px;
 }
 
+/* Donor Details Icons */
 .donor-details-content .donor-detail-item i {
     color: #a00000;
     width: 25px;
 }
 
+/* Donor Details Profile Image */
 .donor-details-content .donor-detail-image {
     width: 130px;
     height: 130px;
@@ -358,30 +453,47 @@
     border: 3px solid #a00000;
 }
 
-/* Responsive Design */
+
+/* =========================================
+   RESPONSIVE DESIGN - TABLET
+========================================= */
+
 @media (max-width: 992px) {
+
+    /* Donor Cards Layout */
     .find-donor-cards {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
+
+/* =========================================
+   RESPONSIVE DESIGN - MOBILE
+========================================= */
+
 @media (max-width: 600px) {
+
+    /* Donor Results Section */
     .donor-results-section {
         padding: 40px 15px;
     }
 
+    /* Donor Cards Layout */
     .find-donor-cards {
         grid-template-columns: 1fr;
     }
 
+    /* Results Heading */
     .results-heading h2 {
         font-size: 23px;
     }
 
+    /* Donor Card */
     .find-donor-card {
         padding: 20px;
     }
 
+    /* Donor Card Action Buttons */
     .find-donor-card-actions {
         flex-direction: column;
     }
@@ -390,48 +502,63 @@
         width: 100%;
     }
 
+    /* Donor Details Modal */
     .donor-details-content {
         padding: 25px 20px;
     }
 }
 
-/* Other District Donor Cards - Different Color */
 
+/* =========================================
+   OTHER DISTRICT DONOR CARDS
+========================================= */
+
+/* Other District Donor Card */
 .other-donors-container .find-donor-card {
     background: #e8f1ff;
     border: 1px solid #b8d2f5;
     box-shadow: 0 5px 15px rgba(40, 90, 150, 0.08);
 }
 
+/* Other District Donor Name */
 .other-donors-container .find-donor-card h3 {
     color: #174a82;
 }
 
+/* Other District Donor Information */
 .other-donors-container .find-donor-card p {
     color: #425b78;
 }
 
+/* Other District Donor Information Icons */
 .other-donors-container .find-donor-card p i {
     color: #2864a6;
 }
 
+/* Other District Blood Group Badge */
 .other-donors-container .find-donor-card .blood-group-badge {
     background: #036234;
 }
 
+/* Other District Contact Button */
 .other-donors-container .contact-donor-btn {
     background: #024927;
 }
 
+/* Other District Details Button */
 .other-donors-container .donor-details-btn {
     background: #174a82;
 }
 
+/* Other District Donor Card Hover Effect */
 .other-donors-container .find-donor-card:hover {
     box-shadow: 0 8px 20px rgba(40, 90, 150, 0.15);
 }
 
-/* Registered Donor Badge in Popup */
+
+/* =========================================
+   REGISTERED DONOR BADGE
+========================================= */
 
 .registered-donor-badge {
     display: flex;
@@ -449,6 +576,7 @@
     font-weight: 600;
 }
 
+/* Registered Donor Badge Icon */
 .registered-donor-badge i {
     font-size: 16px;
     color: #0b9b51;

@@ -1,11 +1,19 @@
 
+/* Google Fonts Import */
 @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap');
 
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+/* Hero Section Container */
 .hero-section {
     max-width: 1500px;
     margin: 10px;
 }
 
+/* Hero Background and Layout */
 .hero-container {
     display: flex;
     justify-content: space-between;
@@ -19,12 +27,13 @@
     gap: 30px;
 }
 
+/* Hero Text Content */
 .hero-content {
     flex: 1;
     margin-left: 50px;
 }
 
-
+/* Hero Main Heading */
 .hero-content h1 {
     color: #a90808;
     font-size: 36px;
@@ -32,7 +41,7 @@
     margin-bottom: 5px;
 }
 
-
+/* Hero Brand Title */
 .hero-content .brand-title {
     color: #a90808;
     font-size: 32px;
@@ -40,6 +49,7 @@
     margin-bottom: 15px;
 }
 
+/* Hero Tagline */
 .hero-content .tagline {
     color: #a90808;
     font-size: 18px;
@@ -48,6 +58,7 @@
     margin-bottom: 8px;
 }
 
+/* Hero Sub Tagline */
 .hero-content .sub-tagline {
     color: #a90808;
     font-size: 16px;
@@ -55,11 +66,13 @@
     margin-bottom: 30px;
 }
 
+/* Hero Action Buttons Container */
 .hero-buttons {
     display: flex;
     gap: 15px;
 }
 
+/* Common Button Styles */
 .btn {
     text-decoration: none;
     padding: 12px 25px;
@@ -70,26 +83,31 @@
     box-shadow: 0 4px 6px rgba(0,0,0,0.5);
 }
 
+/* Red Button */
 .btn-red {
     background-color: #920002;
     color: #ffffff;
     border: 2px solid #8f0005;
 }
 
+/* Red Button Hover Effect */
 .btn-red:hover {
     background-color: #b40101;
 }
 
+/* Teal Button */
 .btn-teal {
     background-color: #024927;
     color: #ffffff;
     border: #01321b;
 }
 
+/* Teal Button Hover Effect */
 .btn-teal:hover {
     background-color: #026c39;
 }
 
+/* Hero Image Container */
 .hero-image {
     flex: 1;
     display: flex;
@@ -97,6 +115,7 @@
     align-items: center;
 }
 
+/* Hero Image Styling */
 .hero-image img {
     max-width: 100%;
     height: auto;
@@ -105,6 +124,12 @@
     box-shadow: 0 4px 15px rgba(0,0,0,0.6);
 }
 
+
+/* =====================================
+   ABOUT SECTION
+===================================== */
+
+/* About Section Container */
 .about-section {
     max-width: 1500px;
     margin: 10px;
@@ -113,6 +138,7 @@
     margin-top: 170px;
 }
 
+/* About Section Layout */
 .about-container {
     display: flex;
     justify-content: space-between;
@@ -123,6 +149,7 @@
     gap: 40px;
 }
 
+/* About Image Container */
 .about-image {
     flex: 1;
     display: flex;
@@ -130,6 +157,7 @@
     align-items: center;
 }
 
+/* About Section Image */
 .about-image img {
     height: 520px;
     width: 520px;
@@ -137,11 +165,13 @@
     border-radius: 60px;
 }
 
+/* About Text Content */
 .about-content {
     flex: 1;
     margin-right: 50px;
 }
 
+/* About Main Heading */
 .about-content h1 {
     color: #303030;
     font-size: 36px;
@@ -149,6 +179,7 @@
     
 }
 
+/* About Subheading */
 .about-content h2 {
     color: #057440;
     font-size: 32px;
@@ -157,12 +188,14 @@
     margin-bottom: 70px;
 }
 
+/* Animated Word */
 .animated-word {
     color: #057440;
     display: inline-block;
     animation: fadeIn 2s ease-in-out infinite alternate;
 }
 
+/* Fade In Animation */
 @keyframes fadeIn {
     from {
         opacity: 0.4;
@@ -175,6 +208,7 @@
     }
 }
 
+/* About Description */
 .about-content .disription {
     text-align: justify;
     color: #5f6f76;
@@ -182,29 +216,40 @@
 }
 
 
+/* =====================================
+   HERO AND ABOUT RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 768px) {
+
+    /* Mobile Hero Layout */
     .hero-container {
         flex-direction: column;
         text-align: center;
         padding: 20px;
     }
 
+    /* Mobile Hero Buttons */
     .hero-buttons {
         justify-content: center;
         flex-wrap: wrap;
     }
 
+    /* Mobile About Layout */
     .about-container {
         flex-direction: column;
         text-align: center;
         padding: 20px;
     }
 
-    
 }
 
 
+/* =====================================
+   BLOOD GROUP CARD SECTION
+===================================== */
+
+/* Card Section Background and Layout */
 .card-section {
     margin-top: 0;
     padding: 40px 0;
@@ -218,6 +263,7 @@
     background: linear-gradient(#ececec, #cefbd8);
 }
 
+/* Card Wrapper */
 .card-wrapper {
     max-width: 1400px;
     margin: 0 60px 35px;
@@ -226,11 +272,13 @@
 
 }
 
+/* Card Section Heading */
 .card-heading {
     text-align: center;
     margin-bottom: 70px;
 }
 
+/* Card Heading Badge */
 .card-heading .main-badge {
     color: #a50808;
     padding: 8px 16px;
@@ -242,23 +290,25 @@
     border-radius: 50px;
 }
 
+/* Card Main Title */
 .card-heading h1 {
     color: #01321b;
     font-size: 40px;
 }
 
+/* Card Section Description */
 .card-heading p {
     color: #5f6f76;
     margin-top: 15px;
     font-size: 17px;
 }
 
-
+/* Card List */
 .card-list {
     list-style: none;
 }
 
-
+/* Individual Card Link */
 .card-list .card-item .card-link {
     user-select: none;
     display: flex;
@@ -273,10 +323,12 @@
     transition: 0.2s ease;
 }
 
+/* Card Hover Effect */
 .card-list .card-item .card-link:hover {
     border-color: #bd1e1e;
 }
 
+/* Card Image */
 .card-list .card-link .card-image {
     display: block;        
     width: 150px;
@@ -287,7 +339,7 @@
     border-radius: 10px;
 }
 
-
+/* Card Badge */
 .card-list .card-link .badge {
     color: #101010;
     padding: 5px 10px;
@@ -299,12 +351,14 @@
     border-radius: 50px;
 }
 
+/* Card Title */
 .card-list .card-link .card-title {
     font-size: 12px;
     color: #7f7f7f;
     font-weight: 600;
 }
 
+/* Card Button */
 .card-list .card-link .card-button {
 
     display: flex;
@@ -321,23 +375,24 @@
 }  
 
 
-
+/* Previous Card Button Hover Style */
 /* .card-list .card-link:hover .card-button {
     color: #fff;
     background: #2564d1 ;
 } */
 
+/* Previous HTML and Body Reset */
 /* html, body {
     margin: 0;
     padding: 0;
 } */
 
 
-
 /* =====================================
    BLOOD GROUP MODAL
 ===================================== */
 
+/* Modal Overlay */
 .blood-modal {
     display: none;
     position: fixed;
@@ -349,13 +404,12 @@
     padding: 20px;
 }
 
+/* Active Modal Display */
 .blood-modal.active {
     display: flex;
 }
 
-
 /* Modal Content */
-
 .blood-modal-content {
     position: relative;
     width: 100%;
@@ -370,6 +424,7 @@
     animation: bloodModalOpen 0.3s ease;
 }
 
+/* Modal Opening Animation */
 @keyframes bloodModalOpen {
     from {
         opacity: 0;
@@ -382,9 +437,7 @@
     }
 }
 
-
 /* Modal Image */
-
 .blood-modal-content > img {
     width: 100%;
     height: 190px;
@@ -393,18 +446,14 @@
     margin-bottom: 15px;
 }
 
-
-/* Heading */
-
+/* Modal Heading */
 .blood-modal-content h2 {
     color: #c62828;
     font-size: 25px;
     margin: 8px 0 15px;
 }
 
-
-/* Description */
-
+/* Modal Description */
 .blood-modal-content > p {
     color: #666;
     font-size: 14px;
@@ -412,9 +461,7 @@
     text-align: left;
 }
 
-
-/* Compatibility Details */
-
+/* Blood Compatibility Details */
 .blood-modal-details {
     background: #fff3f3;
     border-left: 4px solid #c62828;
@@ -424,12 +471,14 @@
     text-align: left;
 }
 
+/* Compatibility Details Heading */
 .blood-modal-details h3 {
     color: #c62828;
     margin: 0 0 12px;
     font-size: 17px;
 }
 
+/* Compatibility Details Text */
 .blood-modal-details p {
     color: #444;
     font-size: 13px;
@@ -437,18 +486,14 @@
     margin: 8px 0;
 }
 
-
 /* Medical Note */
-
 .blood-modal-content .blood-modal-note {
     font-size: 12px;
     color: #888;
     font-style: italic;
 }
 
-
-/* Close Button */
-
+/* Modal Close Button */
 .blood-modal .modal-close {
     position: absolute;
     display: flex;
@@ -469,13 +514,12 @@
     z-index: 2;
 }
 
+/* Modal Close Button Hover Effect */
 .blood-modal .modal-close:hover {
     background: #a91f1f;
 }
 
-
-/* Cancel Button */
-
+/* Modal Cancel Button */
 .blood-modal .modal-cancel {
     width: 130px;
     padding: 11px 20px;
@@ -490,29 +534,36 @@
     transition: 0.3s;
 }
 
+/* Modal Cancel Button Hover Effect */
 .blood-modal .modal-cancel:hover {
     background: #a91f1f;
     transform: translateY(-2px);
 }
 
 
-/* Responsive */
+/* =====================================
+   BLOOD GROUP MODAL RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 480px) {
 
+    /* Mobile Modal Overlay */
     .blood-modal {
         padding: 12px;
     }
 
+    /* Mobile Modal Content */
     .blood-modal-content {
         padding: 22px 18px;
         max-height: 88vh;
     }
 
+    /* Mobile Modal Image */
     .blood-modal-content > img {
         height: 150px;
     }
 
+    /* Mobile Modal Heading */
     .blood-modal-content h2 {
         font-size: 21px;
     }

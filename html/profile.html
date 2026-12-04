@@ -2,28 +2,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Basic Page Information -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>My Profile | BloodDonors</title>
 
-    <!-- Font Awesome -->
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Shared CSS -->
+    <!-- Shared CSS Files -->
     <link rel="stylesheet" href="../css/navbar.css">
     <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/music-player.css">
+    <link rel="stylesheet" href="../css/chat-box.css">
+    <link rel="stylesheet" href="../css/emergency-request.css">
+
+
+    <!-- Website Favicon -->
     <link rel="icon" type="image/png" href="../images/cropped_circle.png">
 
-    <!-- Profile CSS -->
+    <!-- Profile Page Stylesheet -->
     <link rel="stylesheet" href="../css/profile.css">
 </head>
 
 <body>
 
-    <!-- Navbar -->
+    <!-- Common Navigation Bar -->
     <div id="navbar"></div>
+
+    <!-- Emergency Request Popup -->
+    <div id="emergency-popup-container"></div>
+
+    <!-- Background Music Player -->
+    <div id="music-player"></div>
+
+    <!-- Chat Box -->
+    <div id="chat-box"></div>
 
 
     <!-- =====================================
@@ -41,12 +56,13 @@
             </div>
 
 
-            <!-- Profile Card -->
+            <!-- Main Profile Card -->
             <section class="profile-card">
 
                 <!-- Profile Header -->
                 <div class="profile-header">
 
+                    <!-- Profile Image -->
                     <div class="profile-image-container">
 
                         <img
@@ -57,6 +73,7 @@
 
                     </div>
 
+                    <!-- Profile Name, Email and Donor Status -->
                     <div class="profile-header-info">
 
                         <h2 id="profileName">Loading...</h2>
@@ -65,6 +82,7 @@
                             Loading...
                         </p>
 
+                        <!-- Registered Donor Status -->
                         <span id="donorStatus" class="donor-status">
                             <i class="fa-solid fa-heart"></i>
                             Registered Donor
@@ -75,21 +93,25 @@
                 </div>
 
 
-                <!-- Personal Information -->
+                <!-- Personal Information Section -->
                 <div class="profile-section">
 
+                    <!-- Section Heading -->
                     <div class="section-heading">
                         <i class="fa-solid fa-user"></i>
                         <h3>Personal Information</h3>
                     </div>
 
+                    <!-- Personal Details -->
                     <div class="profile-details">
 
+                        <!-- Full Name -->
                         <div class="detail-item">
                             <label>Full Name</label>
                             <p id="fullName">Loading...</p>
                         </div>
 
+                        <!-- Email Address -->
                         <div class="detail-item">
                             <label>Email Address</label>
                             <p id="emailAddress">Loading...</p>
@@ -97,6 +119,7 @@
 
                     </div>
 
+                    <!-- Edit Profile Button -->
                     <button type="button" id="editProfileBtn"
                             class="profile-btn">
                         <i class="fa-solid fa-pen"></i>
@@ -106,14 +129,16 @@
                 </div>
 
 
-                <!-- Account Information -->
+                <!-- Account Information Section -->
                 <div class="profile-section">
 
+                    <!-- Section Heading -->
                     <div class="section-heading">
                         <i class="fa-solid fa-circle-info"></i>
                         <h3>Account Information</h3>
                     </div>
 
+                    <!-- Account Created Date -->
                     <div class="detail-item">
                         <label>Account Created Date</label>
                         <p id="accountCreated">Loading...</p>
@@ -122,14 +147,16 @@
                 </div>
 
 
-                <!-- Security Settings -->
+                <!-- Security Settings Section -->
                 <div class="profile-section">
 
+                    <!-- Section Heading -->
                     <div class="section-heading">
                         <i class="fa-solid fa-shield-halved"></i>
                         <h3>Security Settings</h3>
                     </div>
 
+                    <!-- Change Password Button -->
                     <button type="button" id="changePasswordBtn"
                             class="profile-btn secondary-btn">
                         <i class="fa-solid fa-lock"></i>
@@ -139,19 +166,22 @@
                 </div>
 
 
-                <!-- Delete Account -->
+                <!-- Delete Account Section -->
                 <div class="profile-section delete-section">
 
+                    <!-- Section Heading -->
                     <div class="section-heading">
                         <i class="fa-solid fa-triangle-exclamation"></i>
                         <h3>Delete Account</h3>
                     </div>
 
+                    <!-- Account Deletion Information -->
                     <p>
                         Permanently delete your account and associated
                         account information.
                     </p>
 
+                    <!-- Delete Account Button -->
                     <button type="button" id="deleteAccountBtn"
                             class="profile-btn delete-btn">
                         <i class="fa-solid fa-trash"></i>
@@ -175,29 +205,35 @@
 
     <div class="profile-modal">
 
+        <!-- Modal Header -->
         <div class="profile-modal-header">
             <h2>Edit Profile</h2>
 
+            <!-- Close Modal Button -->
             <button type="button" id="closeEditProfile"
                     class="modal-close-btn">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
 
+        <!-- Edit Profile Form -->
         <form id="editProfileForm" enctype="multipart/form-data">
 
-            <!-- Profile Photo -->
+            <!-- Profile Photo Upload -->
             <div class="edit-profile-image">
 
+                <!-- Profile Image Preview -->
                 <img src="../images/home_image.png"
                      id="editProfilePreview"
                      alt="Profile Preview">
 
+                <!-- Change Photo Button -->
                 <label for="editProfilePhoto" class="upload-photo-btn">
                     <i class="fa-solid fa-camera"></i>
                     Change Photo
                 </label>
 
+                <!-- Profile Image File Input -->
                 <input type="file"
                        id="editProfilePhoto"
                        name="profile_image"
@@ -206,7 +242,7 @@
 
             </div>
 
-            <!-- Full Name -->
+            <!-- Full Name Input -->
             <div class="form-group">
                 <label for="editFullName">Full Name</label>
 
@@ -218,7 +254,7 @@
                        maxlength="100">
             </div>
 
-            <!-- Email (Read Only) -->
+            <!-- Email Address (Read Only) -->
             <div class="form-group">
                 <label for="editEmail">Email Address</label>
 
@@ -227,13 +263,16 @@
                        readonly>
             </div>
 
+            <!-- Edit Profile Modal Actions -->
             <div class="profile-modal-actions">
 
+                <!-- Cancel Button -->
                 <button type="button" id="cancelEditProfile"
                         class="cancel-btn">
                     Cancel
                 </button>
 
+                <!-- Save Profile Changes Button -->
                 <button type="submit" class="save-profile-btn">
                     <i class="fa-solid fa-check"></i>
                     Save Changes
@@ -256,10 +295,12 @@
 
     <div class="profile-modal">
 
+        <!-- Modal Header -->
         <div class="profile-modal-header">
 
             <h2>Change Password</h2>
 
+            <!-- Close Modal Button -->
             <button type="button"
                     id="closeChangePassword"
                     class="modal-close-btn">
@@ -269,9 +310,10 @@
         </div>
 
 
+        <!-- Change Password Form -->
         <form id="changePasswordForm">
 
-            <!-- Current Password -->
+            <!-- Current Password Input -->
             <div class="form-group">
 
                 <label for="currentPassword">
@@ -289,7 +331,7 @@
             </div>
 
 
-            <!-- New Password -->
+            <!-- New Password Input -->
             <div class="form-group">
 
                 <label for="newPassword">
@@ -305,12 +347,13 @@
                     required
                 >
 
+                <!-- Password Requirement Hint -->
                 <small>Password must contain at least 8 characters.</small>
 
             </div>
 
 
-            <!-- Confirm New Password -->
+            <!-- Confirm New Password Input -->
             <div class="form-group">
 
                 <label for="confirmPassword">
@@ -329,15 +372,17 @@
             </div>
 
 
-            <!-- Modal Buttons -->
+            <!-- Change Password Modal Actions -->
             <div class="profile-modal-actions">
 
+                <!-- Cancel Button -->
                 <button type="button"
                         id="cancelChangePassword"
                         class="cancel-btn">
                     Cancel
                 </button>
 
+                <!-- Update Password Button -->
                 <button type="submit"
                         class="save-profile-btn">
                     <i class="fa-solid fa-lock"></i>
@@ -354,15 +399,20 @@
 
 
 
-<!-- DELETE ACCOUNT MODAL -->
+<!-- =========================================
+     DELETE ACCOUNT MODAL
+========================================= -->
+
 <div class="profile-modal-overlay" id="deleteAccountModal">
 
     <div class="profile-modal">
 
+        <!-- Modal Header -->
         <div class="profile-modal-header">
 
             <h2>Delete Account</h2>
 
+            <!-- Close Modal Button -->
             <button
                 type="button"
                 class="modal-close"
@@ -373,6 +423,7 @@
 
         </div>
 
+        <!-- Account Deletion Warning -->
         <div class="delete-warning">
 
             <i class="fa-solid fa-triangle-exclamation"></i>
@@ -387,8 +438,10 @@
 
         </div>
 
+        <!-- Delete Account Confirmation Form -->
         <form id="deleteAccountForm">
 
+            <!-- Current Password Confirmation -->
             <div class="form-group">
 
                 <label for="deleteAccountPassword">
@@ -405,8 +458,10 @@
 
             </div>
 
+            <!-- Delete Account Modal Actions -->
             <div class="profile-modal-actions">
 
+                <!-- Cancel Deletion Button -->
                 <button
                     type="button"
                     class="profile-btn secondary-btn"
@@ -415,6 +470,7 @@
                     Cancel
                 </button>
 
+                <!-- Confirm Account Deletion Button -->
                 <button
                     type="submit"
                     class="profile-btn danger-btn"
@@ -433,16 +489,16 @@
 
 
 
-    <!-- Footer -->
+    <!-- Footer Section -->
     <div id="footer"></div>
 
 
-    <!-- Music Player -->
-    <div id="music-player"></div>
-
-
-    <!-- JavaScript -->
+    <!-- JavaScript Files -->
+    <script src="../js/footer.js"></script>
     <script src="../js/navbar.js"></script>
+    <script src="../js/music-player.js"></script>
+    <script src="../js/emergency-request.js"></script>
+    <script src="../js/chat-box.js"></script>
     <script src="../js/profile.js"></script>
 
 </body>

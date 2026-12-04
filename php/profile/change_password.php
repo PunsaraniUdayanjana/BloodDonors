@@ -1,15 +1,29 @@
 
 <?php
 
+// =========================================
+// START SESSION
+// =========================================
+
 session_start();
 
+
+// =========================================
+// SET JSON RESPONSE HEADER
+// =========================================
+
 header("Content-Type: application/json");
+
+
+// =========================================
+// CONNECT TO DATABASE
+// =========================================
 
 require_once __DIR__ . "/../config/db.php";
 
 
 // =========================================
-// CHECK USER LOGIN
+// 1. CHECK USER LOGIN
 // =========================================
 
 if (!isset($_SESSION["user_id"])) {
@@ -26,7 +40,7 @@ $user_id = $_SESSION["user_id"];
 
 
 // =========================================
-// GET POST DATA
+// 2. GET PASSWORD FORM DATA
 // =========================================
 
 $current_password = $_POST["current_password"] ?? "";
@@ -35,7 +49,7 @@ $confirm_password = $_POST["confirm_password"] ?? "";
 
 
 // =========================================
-// VALIDATE INPUTS
+// 3. VALIDATE PASSWORD INPUTS
 // =========================================
 
 if (
@@ -53,6 +67,10 @@ if (
 }
 
 
+// =========================================
+// 4. VALIDATE NEW PASSWORD LENGTH
+// =========================================
+
 if (strlen($new_password) < 8) {
 
     echo json_encode([
@@ -64,6 +82,10 @@ if (strlen($new_password) < 8) {
 }
 
 
+// =========================================
+// 5. CHECK PASSWORD CONFIRMATION
+// =========================================
+
 if ($new_password !== $confirm_password) {
 
     echo json_encode([
@@ -74,6 +96,10 @@ if ($new_password !== $confirm_password) {
     exit;
 }
 
+
+// =========================================
+// 6. CHECK NEW PASSWORD DIFFERENCE
+// =========================================
 
 if ($current_password === $new_password) {
 
@@ -87,7 +113,7 @@ if ($current_password === $new_password) {
 
 
 // =========================================
-// GET CURRENT PASSWORD FROM DATABASE
+// 7. GET CURRENT PASSWORD FROM DATABASE
 // =========================================
 
 $sql = "SELECT password FROM users WHERE id = ? LIMIT 1";
@@ -128,7 +154,7 @@ $stmt->close();
 
 
 // =========================================
-// VERIFY CURRENT PASSWORD
+// 8. VERIFY CURRENT PASSWORD
 // =========================================
 
 if (!password_verify($current_password, $user["password"])) {
@@ -143,7 +169,7 @@ if (!password_verify($current_password, $user["password"])) {
 
 
 // =========================================
-// HASH NEW PASSWORD
+// 9. HASH NEW PASSWORD
 // =========================================
 
 $hashed_password = password_hash(
@@ -153,7 +179,7 @@ $hashed_password = password_hash(
 
 
 // =========================================
-// UPDATE PASSWORD
+// 10. UPDATE USER PASSWORD
 // =========================================
 
 $update_sql = "UPDATE users SET password = ? WHERE id = ?";
@@ -193,6 +219,11 @@ if ($update_stmt->execute()) {
 }
 
 $update_stmt->close();
+
+
+// =========================================
+// 11. CLOSE DATABASE CONNECTION
+// =========================================
 
 $conn->close();
 

@@ -1,12 +1,19 @@
 
 <?php
 
+// ========================================
+// START SESSION AND CONNECT TO DATABASE
+// ========================================
+
 session_start();
 
 require_once __DIR__ . '/../config/db.php';
 
 
-// Login Error Redirect Function
+// ========================================
+// LOGIN ERROR REDIRECT FUNCTION
+// ========================================
+
 function loginError($message, $username = "") {
 
     $url = "../../html/login.html?form=login";
@@ -19,18 +26,28 @@ function loginError($message, $username = "") {
 }
 
 
+// ========================================
+// CHECK REQUEST METHOD
+// ========================================
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: ../../html/login.html");
     exit();
 }
 
 
-// Get Form Data
+// ========================================
+// GET LOGIN FORM DATA
+// ========================================
+
 $username = trim($_POST["username"] ?? "");
 $password = $_POST["password"] ?? "";
 
 
-// Validate Empty Fields
+// ========================================
+// VALIDATE EMPTY FIELDS
+// ========================================
+
 if (empty($username)) {
     loginError("Please enter your username.", $username);
 }
@@ -40,9 +57,12 @@ if (empty($password)) {
 }
 
 
-// Check Username in Database
+// ========================================
+// CHECK USERNAME IN DATABASE
+// ========================================
+
 $stmt = $conn->prepare(
-    "SELECT id, username, password FROM users WHERE username = ?"
+    "SELECT id, username, password, role FROM users WHERE username = ?"
 );
 
 if (!$stmt) {
@@ -55,7 +75,10 @@ $stmt->execute();
 $result = $stmt->get_result();
 
 
-// Username Not Found
+// ========================================
+// HANDLE USERNAME NOT FOUND
+// ========================================
+
 if ($result->num_rows === 0) {
 
     $stmt->close();
@@ -68,11 +91,17 @@ if ($result->num_rows === 0) {
 }
 
 
-// Get User Details
+// ========================================
+// GET USER DETAILS
+// ========================================
+
 $user = $result->fetch_assoc();
 
 
-// Verify Password
+// ========================================
+// VERIFY USER PASSWORD
+// ========================================
+
 if (!password_verify($password, $user["password"])) {
 
     $stmt->close();
@@ -85,15 +114,47 @@ if (!password_verify($password, $user["password"])) {
 }
 
 
-// Login Successful
+// ========================================
+// HANDLE SUCCESSFUL LOGIN
+// ========================================
+
+// Regenerate Session ID for Security
+session_regenerate_id(true);
+
+
+// ========================================
+// STORE USER DETAILS IN SESSION
+// ========================================
+
 $_SESSION["user_id"] = $user["id"];
 $_SESSION["username"] = $user["username"];
+$_SESSION["role"] = $user["role"];
+
+
+// ========================================
+// CLOSE DATABASE CONNECTION
+// ========================================
 
 $stmt->close();
 $conn->close();
 
 
-// Redirect to Home Page
+// ========================================
+// REDIRECT ACCORDING TO USER ROLE
+// ========================================
+
+if ($user["role"] === "admin") {
+
+    header("Location: ../../php/admin/dashboard.php");
+    exit();
+
+}
+
+
+// ========================================
+// REDIRECT NORMAL USER TO HOME PAGE
+// ========================================
+
 header("Location: ../../html/home-page.html");
 exit();
 

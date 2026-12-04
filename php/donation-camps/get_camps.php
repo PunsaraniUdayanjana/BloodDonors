@@ -1,15 +1,29 @@
 
 <?php
 
+// ========================================
+// START SESSION
+// ========================================
+
 session_start();
 
+
+// ========================================
+// SET JSON RESPONSE HEADER
+// ========================================
+
 header("Content-Type: application/json");
+
+
+// ========================================
+// CONNECT TO DATABASE
+// ========================================
 
 require_once "../config/db.php";
 
 
 // =====================================
-// CHECK DATABASE CONNECTION
+// 1. CHECK DATABASE CONNECTION
 // =====================================
 
 if ($conn->connect_error) {
@@ -24,7 +38,7 @@ if ($conn->connect_error) {
 
 
 // =====================================
-// GET CURRENT LOGGED-IN USER
+// 2. GET CURRENT LOGGED-IN USER
 // =====================================
 
 $current_user_id = isset($_SESSION["user_id"])
@@ -33,9 +47,10 @@ $current_user_id = isset($_SESSION["user_id"])
 
 
 // =====================================
-// GET ALL DONATION CAMP POSTS
+// 3. GET ALL DONATION CAMP POSTS
 // =====================================
 
+// Retrieve Camp Details and Identify Post Owners
 $sql = "
     SELECT
         dc.camp_id,
@@ -61,6 +76,7 @@ $sql = "
 ";
 
 
+// Prepare Database Query
 $stmt = $conn->prepare($sql);
 
 
@@ -75,9 +91,11 @@ if (!$stmt) {
 }
 
 
+// Bind Current User ID
 $stmt->bind_param("i", $current_user_id);
 
 
+// Execute Database Query
 if (!$stmt->execute()) {
 
     echo json_encode([
@@ -98,27 +116,28 @@ $camps = [];
 
 
 // =====================================
-// FETCH CAMP DATA
+// 4. FETCH AND PROCESS CAMP DATA
 // =====================================
 
 while ($row = $result->fetch_assoc()) {
 
-    // Convert owner status to integer
+    // Convert Owner Status to Integer
     $row["is_owner"] = (int) $row["is_owner"];
 
-    // Convert camp ID to integer
+    // Convert Camp ID to Integer
     $row["camp_id"] = (int) $row["camp_id"];
 
-    // Build image URL relative to html folder
+    // Build Image URL Relative to HTML Folder
     $row["poster_image"] =
         "../" . ltrim($row["poster_image"], "/");
 
+    // Add Camp Details to the Result Array
     $camps[] = $row;
 }
 
 
 // =====================================
-// SUCCESS RESPONSE
+// 5. RETURN SUCCESS RESPONSE
 // =====================================
 
 echo json_encode([
@@ -129,6 +148,10 @@ echo json_encode([
 
 ], JSON_UNESCAPED_UNICODE);
 
+
+// =====================================
+// 6. CLOSE DATABASE STATEMENT AND CONNECTION
+// =====================================
 
 $stmt->close();
 

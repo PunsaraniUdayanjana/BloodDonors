@@ -11,13 +11,25 @@ document.addEventListener("DOMContentLoaded", () => {
     const donorCount =
         document.getElementById("donorCount");
 
-    if (!donorCardsContainer || !donorCount) {
+    const donorDetailsModal =
+        document.getElementById("donorDetailsModal");
+
+    // Check Required HTML Elements
+    if (!donorCardsContainer || !donorCount || !donorDetailsModal) {
+        console.error("Available Donors: Required HTML elements are missing.");
         return;
     }
 
 
     // =========================================
-    // 2. HTML ESCAPE FUNCTION
+    // 2. STORE RESPONDED DONORS
+    // =========================================
+
+    let respondedDonors = [];
+
+
+    // =========================================
+    // 3. HTML ESCAPE FUNCTION
     // =========================================
 
     function escapeHTML(value) {
@@ -40,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 3. FORMAT RESPONSE DATE & TIME
+    // 4. FORMAT RESPONSE DATE & TIME
     // =========================================
 
     function formatResponseDateTime(dateTime) {
@@ -70,13 +82,167 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 4. LOAD RESPONDED DONORS
+    // 5. DONOR IMAGE PATH
+    // =========================================
+
+    function getDonorImagePath(imagePath) {
+
+        if (!imagePath) {
+            return "../images/default-profile.png";
+        }
+
+        imagePath = String(imagePath).replace(/\\/g, "/");
+
+        if (
+            imagePath.startsWith("http://") ||
+            imagePath.startsWith("https://") ||
+            imagePath.startsWith("/")
+        ) {
+            return imagePath;
+        }
+
+        imagePath = imagePath.replace(/^(\.\.\/)+/, "");
+
+        return "../" + imagePath;
+
+    }
+
+
+    // =========================================
+    // 6. SHOW DONOR DETAILS POPUP
+    // =========================================
+
+    function showDonorDetails(donor) {
+
+        const imagePath = getDonorImagePath(donor.profile_image);
+
+        // Generate Donor Details Modal Content
+        donorDetailsModal.innerHTML = `
+
+            <div class="donor-details-content">
+
+                <!-- Close Details Popup Button -->
+                <button
+                    type="button"
+                    class="donor-details-close"
+                    aria-label="Close">
+                    &times;
+                </button>
+
+                <!-- Modal Heading -->
+                <h2>Donor Details</h2>
+
+                <!-- Registered Donor Badge -->
+                <div class="registered-donor-badge">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Registered Donor
+                </div>
+
+                <!-- Donor Profile Image -->
+                <img
+                    class="donor-detail-image"
+                    src="${escapeHTML(imagePath)}"
+                    alt="Donor profile image"
+                    onerror="this.onerror=null;this.src='../images/default-profile.png';"
+                >
+
+                <!-- Donor Personal Details -->
+                <div class="donor-detail-item">
+                    <i class="fa-solid fa-user"></i>
+                    <strong>Name:</strong>
+                    ${escapeHTML(donor.full_name)}
+                </div>
+
+                <!-- Blood Group -->
+                <div class="donor-detail-item">
+                    <i class="fa-solid fa-droplet"></i>
+                    <strong>Blood Group:</strong>
+                    ${escapeHTML(donor.blood_group)}
+                </div>
+
+                <!-- Donor Age -->
+                <div class="donor-detail-item">
+                    <i class="fa-solid fa-calendar"></i>
+                    <strong>Age:</strong>
+                    ${escapeHTML(donor.age)}
+                </div>
+
+                <!-- Donor Weight -->
+                <div class="donor-detail-item">
+                    <i class="fa-solid fa-weight-scale"></i>
+                    <strong>Weight:</strong>
+                    ${escapeHTML(donor.weight)} kg
+                </div>
+
+                <!-- Donor Location -->
+                <div class="donor-detail-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <strong>Location:</strong>
+                    ${escapeHTML(donor.town_district || "Not specified")}
+                </div>
+
+                <!-- Last Blood Donation Date -->
+                <div class="donor-detail-item">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <strong>Last Donated Date:</strong>
+                    ${escapeHTML(donor.last_donated_date || "Not specified")}
+                </div>
+
+                <!-- Chronic Illnesses and Medications -->
+                <div class="donor-detail-item">
+                    <i class="fa-solid fa-notes-medical"></i>
+                    <strong>Illnesses:</strong>
+                    ${escapeHTML(donor.illnesses || "Not specified")}
+                </div>
+
+            </div>
+
+        `;
+
+        // Display Donor Details Modal
+        donorDetailsModal.classList.add("active");
+
+    }
+
+
+    // =========================================
+    // 7. CLOSE DONOR DETAILS POPUP
+    // =========================================
+
+    // Close Popup When Clicking Outside or Close Button
+    donorDetailsModal.addEventListener("click", event => {
+
+        if (
+            event.target === donorDetailsModal ||
+            event.target.closest(".donor-details-close")
+        ) {
+
+            donorDetailsModal.classList.remove("active");
+
+        }
+
+    });
+
+
+    // Close Popup Using Escape Key
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+            donorDetailsModal.classList.remove("active");
+        }
+
+    });
+
+
+    // =========================================
+    // 8. LOAD RESPONDED DONORS
     // =========================================
 
     async function loadRespondedDonors() {
 
         try {
 
+            // Display Loading State
             donorCardsContainer.innerHTML = `
                 <div class="empty-state">
 
@@ -93,12 +259,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
             `;
 
+            // Fetch Responded Donor Records
             const response = await fetch(
                 "../php/emergency/get_responses.php"
             );
 
             const result = await response.json();
 
+            // Check API Response
             if (!response.ok || !result.success) {
 
                 throw new Error(
@@ -107,14 +275,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
             }
 
-            donorCount.textContent = `${result.count} Donors`;
+            // Store Donor Records
+            respondedDonors = Array.isArray(result.donors)
+                ? result.donors
+                : [];
+
+            // Update Total Donor Count
+            donorCount.textContent = `${respondedDonors.length} Donors`;
 
 
             // =========================================
-            // 5. CHECK DONOR RECORDS
+            // 9. CHECK DONOR RECORDS
             // =========================================
 
-            if (!result.donors || result.donors.length === 0) {
+            // Display Empty State When No Donors Are Available
+            if (respondedDonors.length === 0) {
 
                 donorCardsContainer.innerHTML = `
                     <div class="empty-state">
@@ -139,20 +314,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
             // =========================================
-            // 6. DISPLAY DONOR CARDS
+            // 10. DISPLAY DONOR CARDS
             // =========================================
 
+            // Clear Existing Donor Cards
             donorCardsContainer.innerHTML = "";
 
-            result.donors.forEach(donor => {
+            // Create a Card for Each Responded Donor
+            respondedDonors.forEach(donor => {
 
                 const card = document.createElement("div");
 
                 card.className = "donor-card";
 
-                const imagePath = donor.profile_image
-                    ? `../${donor.profile_image}`
-                    : "../images/default-profile.png";
+                // Get Donor Image and Response Date
+                const imagePath = getDonorImagePath(donor.profile_image);
 
                 const responseDateTime =
                     formatResponseDateTime(donor.responded_at);
@@ -200,6 +376,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         </h3>
 
 
+                        <!-- Donor Response Status -->
                         <span class="responded-badge">
 
                             <i class="fa-solid fa-check-circle"></i>
@@ -209,6 +386,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         </span>
 
 
+                        <!-- Donor Blood Group -->
                         <div class="donor-blood-group">
 
                             ${escapeHTML(donor.blood_group)}
@@ -216,6 +394,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         </div>
 
 
+                        <!-- Donor Information -->
                         <div class="donor-info">
 
                             <p>
@@ -247,6 +426,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         </div>
 
 
+                        <!-- Donor Card Divider -->
                         <div class="donor-card-divider"></div>
 
 
@@ -290,16 +470,21 @@ document.addEventListener("DOMContentLoaded", () => {
                 `;
 
 
+                // Add Donor Card to the Page
                 donorCardsContainer.appendChild(card);
 
             });
 
         } catch (error) {
 
+            // Handle Donor Loading Errors
             console.error("Available Donors Error:", error);
+
+            respondedDonors = [];
 
             donorCount.textContent = "0 Donors";
 
+            // Display Error Message
             donorCardsContainer.innerHTML = `
 
                 <div class="empty-state">
@@ -324,9 +509,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 7. CONTACT DONOR - OPEN CHAT
+    // 11. VIEW DETAILS BUTTON
     // =========================================
 
+    // Handle View Details Button Clicks
+    document.addEventListener("click", event => {
+
+        const detailsButton = event.target.closest(
+            ".donor-details-btn"
+        );
+
+        if (!detailsButton) return;
+
+        const donorId = detailsButton.dataset.donorId;
+
+        // Find Selected Donor Record
+        const donor = respondedDonors.find(item =>
+            String(item.donor_id) === String(donorId)
+        );
+
+        if (donor) {
+
+            showDonorDetails(donor);
+
+        } else {
+
+            alert("Unable to find donor details.");
+
+        }
+
+    });
+
+
+    // =========================================
+    // 12. CONTACT DONOR - OPEN CHAT
+    // =========================================
+
+    // Handle Contact Donor Button Clicks
     document.addEventListener("click", event => {
 
         const contactButton = event.target.closest(
@@ -337,6 +556,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const donorId = contactButton.dataset.donorId;
 
+        // Check Donor ID
         if (!donorId) {
 
             alert("Unable to identify this donor.");
@@ -345,6 +565,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
+        // Open Chat With Selected Donor
         if (typeof window.openDonorChat === "function") {
 
             window.openDonorChat(donorId);
@@ -361,9 +582,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 8. CANCEL DONOR RESPONSE
+    // 13. CANCEL DONOR RESPONSE
     // =========================================
 
+    // Handle Cancel Response Button Clicks
     document.addEventListener("click", async event => {
 
         const cancelButton = event.target.closest(
@@ -374,6 +596,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const responseId = cancelButton.dataset.responseId;
 
+        // Check Response ID
         if (!responseId) {
 
             alert("Unable to identify this response.");
@@ -394,6 +617,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
 
+            // Disable Button and Display Loading Icon
             cancelButton.disabled = true;
 
             cancelButton.innerHTML = `
@@ -401,6 +625,7 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
 
 
+            // Send Cancellation Request to the Server
             const response = await fetch(
                 "../php/emergency/cancel_response.php",
                 {
@@ -419,6 +644,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const result = await response.json();
 
+            // Check Cancellation Response
             if (!response.ok || !result.success) {
 
                 throw new Error(
@@ -428,18 +654,20 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
 
+            // Display Success Message
             alert("Donor response cancelled successfully.");
 
             // RELOAD DONOR CARDS
-
             await loadRespondedDonors();
 
         } catch (error) {
 
+            // Handle Cancellation Errors
             console.error("Cancel Response Error:", error);
 
             alert(error.message);
 
+            // Restore Cancel Button
             cancelButton.disabled = false;
 
             cancelButton.innerHTML = `
@@ -452,9 +680,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 9. INITIAL LOAD
+    // 14. INITIAL LOAD
     // =========================================
 
+    // Load Responded Donors When Page Opens
     loadRespondedDonors();
 
 });

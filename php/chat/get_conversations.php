@@ -1,13 +1,31 @@
 
 <?php
 
+// ========================================
+// START SESSION
+// ========================================
+
 session_start();
+
+
+// ========================================
+// SET JSON RESPONSE HEADER
+// ========================================
 
 header("Content-Type: application/json; charset=UTF-8");
 
+
+// ========================================
+// CONNECT TO DATABASE
+// ========================================
+
 require_once __DIR__ . "/../config/db.php";
 
-// Check login
+
+// ========================================
+// 1. CHECK USER LOGIN
+// ========================================
+
 if (!isset($_SESSION["user_id"])) {
     http_response_code(401);
 
@@ -20,6 +38,11 @@ if (!isset($_SESSION["user_id"])) {
 }
 
 $current_user_id = (int) $_SESSION["user_id"];
+
+
+// ========================================
+// 2. GET USER CONVERSATIONS
+// ========================================
 
 $sql = "
     SELECT
@@ -88,6 +111,11 @@ $sql = "
         c.conversation_id DESC
 ";
 
+
+// ========================================
+// 3. PREPARE DATABASE QUERY
+// ========================================
+
 $stmt = $conn->prepare($sql);
 
 if (!$stmt) {
@@ -100,6 +128,11 @@ if (!$stmt) {
 
     exit;
 }
+
+
+// ========================================
+// 4. BIND PARAMETERS AND EXECUTE QUERY
+// ========================================
 
 $stmt->bind_param(
     "iiiiii",
@@ -115,12 +148,19 @@ $stmt->execute();
 
 $result = $stmt->get_result();
 
+
+// ========================================
+// 5. FETCH AND PROCESS CONVERSATIONS
+// ========================================
+
 $conversations = [];
 
 while ($row = $result->fetch_assoc()) {
 
+    // Convert Unread Count to Integer
     $row["unread_count"] = (int) $row["unread_count"];
 
+    // Convert Block Status Values to Boolean
     $row["blocked_by_me"] = (bool) $row["blocked_by_me"];
 
     $row["blocked_me"] = (bool) $row["blocked_me"];
@@ -128,12 +168,27 @@ while ($row = $result->fetch_assoc()) {
     $conversations[] = $row;
 }
 
+
+// ========================================
+// 6. CLOSE QUERY STATEMENT
+// ========================================
+
 $stmt->close();
+
+
+// ========================================
+// 7. RETURN CONVERSATION DATA AS JSON
+// ========================================
 
 echo json_encode([
     "success" => true,
     "conversations" => $conversations
 ]);
+
+
+// ========================================
+// 8. CLOSE DATABASE CONNECTION
+// ========================================
 
 $conn->close();
 

@@ -1,9 +1,17 @@
 
 <?php
 
+// ========================================
+// CONNECT TO DATABASE
+// ========================================
+
 require_once __DIR__ . '/../config/db.php';
 
-// Redirect helper for registration errors
+
+// ========================================
+// REGISTRATION ERROR REDIRECT FUNCTION
+// ========================================
+
 function registerError($message, $username = "", $email = "") {
 
     $url = "../../html/login.html?form=register";
@@ -15,28 +23,48 @@ function registerError($message, $username = "", $email = "") {
     exit();
 }
 
-// Check request method
+
+// ========================================
+// CHECK REQUEST METHOD
+// ========================================
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: ../../html/login.html");
     exit();
 }
 
-// Get form data
+
+// ========================================
+// GET REGISTRATION FORM DATA
+// ========================================
+
 $username = trim($_POST["username"] ?? "");
 $email = trim($_POST["email"] ?? "");
 $password = $_POST["password"] ?? "";
 
-// Validate empty fields
+
+// ========================================
+// VALIDATE EMPTY FIELDS
+// ========================================
+
 if (empty($username) || empty($email) || empty($password)) {
     registerError("Please fill in all fields.", $username, $email);
 }
 
-// Validate email
+
+// ========================================
+// VALIDATE EMAIL ADDRESS
+// ========================================
+
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     registerError("Invalid email address.", $username, $email);
 }
 
-// Validate password length
+
+// ========================================
+// VALIDATE PASSWORD LENGTH
+// ========================================
+
 if (strlen($password) < 8) {
     registerError(
         "Password must contain at least 8 characters.",
@@ -45,7 +73,11 @@ if (strlen($password) < 8) {
     );
 }
 
-// Check existing username or email
+
+// ========================================
+// CHECK EXISTING USERNAME OR EMAIL
+// ========================================
+
 $check = $conn->prepare(
     "SELECT id FROM users WHERE username = ? OR email = ?"
 );
@@ -63,6 +95,11 @@ $check->execute();
 
 $result = $check->get_result();
 
+
+// ========================================
+// HANDLE EXISTING USER DETAILS
+// ========================================
+
 if ($result->num_rows > 0) {
 
     $check->close();
@@ -76,10 +113,18 @@ if ($result->num_rows > 0) {
 
 $check->close();
 
-// Hash password
+
+// ========================================
+// HASH USER PASSWORD
+// ========================================
+
 $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-// Insert user into database
+
+// ========================================
+// PREPARE USER INSERT QUERY
+// ========================================
+
 $stmt = $conn->prepare(
     "INSERT INTO users (username, email, password) VALUES (?, ?, ?)"
 );
@@ -94,13 +139,17 @@ if (!$stmt) {
 
 $stmt->bind_param("sss", $username, $email, $hashedPassword);
 
-// Execute registration
+
+// ========================================
+// EXECUTE USER REGISTRATION
+// ========================================
+
 if ($stmt->execute()) {
 
     $stmt->close();
     $conn->close();
 
-    // Registration successful
+    // Redirect After Successful Registration
     header("Location: ../../html/login.html?status=registered");
     exit();
 
@@ -114,7 +163,5 @@ if ($stmt->execute()) {
         $email
     );
 }
-
-
 
 ?>

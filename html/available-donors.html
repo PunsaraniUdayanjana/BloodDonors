@@ -3,6 +3,7 @@
 <html lang="en">
 
 <head>
+    <!-- Page Metadata -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -12,34 +13,46 @@
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Navbar CSS -->
-    <link rel="stylesheet" href="../css/navbar.css">
-
-    <!-- Available Donors CSS -->
+    <!-- CSS Stylesheets -->
     <link rel="stylesheet" href="../css/available-donors.css">
+    <link rel="stylesheet" href="../css/navbar.css">
     <link rel="stylesheet" href="../css/chat-box.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/music-player.css">
+    <link rel="stylesheet" href="../css/emergency-request.css">
+
+    <!-- Website Favicon -->
     <link rel="icon" type="image/png" href="../images/cropped_circle.png">
 
 </head>
 
 <body>
 
-    <!-- Navbar -->
+    <!-- Navigation Bar -->
     <div id="navbar"></div>
-    <div id="chat-box"></div>
 
+    <!-- Emergency Request Popup -->
+    <div id="emergency-popup-container"></div>
+
+    <!-- Background Music Player -->
+    <div id="music-player"></div>
+
+    <!-- Chat Box -->
+    <div id="chat-box"></div>
 
 
     <!-- Main Content -->
     <main class="available-donors-page">
 
-        <!-- Page Heading -->
+        <!-- Page Header -->
         <section class="page-header">
 
+            <!-- Header Icon -->
             <div class="header-icon">
                 <i class="fa-solid fa-hand-holding-heart"></i>
             </div>
 
+            <!-- Page Title and Description -->
             <h1>Available Donors</h1>
 
             <p>
@@ -49,10 +62,10 @@
         </section>
 
 
-        <!-- Donor Section -->
+        <!-- Responded Donors Section -->
         <section class="donor-section">
 
-            <!-- Section Heading -->
+            <!-- Section Heading and Donor Count -->
             <div class="section-heading">
 
                 <div>
@@ -63,6 +76,7 @@
                     </p>
                 </div>
 
+                <!-- Donor Count -->
                 <div class="donor-count">
                     <i class="fa-solid fa-users"></i>
                     <span id="donorCount">0 Donors</span>
@@ -76,6 +90,7 @@
 
                 <!-- Donor cards will be loaded using JavaScript -->
 
+                <!-- Empty State Message -->
                 <div class="empty-state">
 
                     <div class="empty-icon">
@@ -97,19 +112,25 @@
 
     </main>
 
+    <!-- Donor Details Modal -->
+    <div id="donorDetailsModal" class="donor-details-modal">
+
+        <!-- Donor details will be displayed here -->
+
+    </div>
+
 
     <!-- Footer -->
     <div id="footer"></div>
 
 
-    <!-- Navbar JavaScript -->
-<script src="../js/navbar.js"></script>
-
-<!-- Chat JavaScript -->
-<script src="../js/chat-box.js"></script>
-
-<!-- Available Donors JavaScript -->
-<script src="../js/available-donors.js"></script>
+    <!-- JavaScript Files -->
+    <script src="../js/navbar.js"></script>
+    <script src="../js/footer.js"></script>
+    <script src="../js/music-player.js"></script>
+    <script src="../js/emergency-request.js"></script>
+    <script src="../js/chat-box.js"></script>
+    <script src="../js/available-donors.js"></script>
 
 </body>
 </html>

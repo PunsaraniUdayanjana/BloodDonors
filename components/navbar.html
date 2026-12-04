@@ -1,16 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Page Metadata -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Navigation</title>
 </head>
 <body>
 
+<!-- Navigation Bar -->
 <nav class="navbar">
 
-    <!-- Logo -->
+    <!-- Logo and Website Name -->
     <div class="logo-container">
         <img src="../images/cropped_circle.png" alt="Logo" class="logo-img">
         <span class="brand-name">Blood Donors</span>
@@ -25,10 +26,12 @@
     <!-- Navigation Links -->
     <ul class="nav-links" id="nav-links">
 
+        <!-- Home Link -->
         <li>
             <a href="home-page.html" class="active">Home</a>
         </li>
 
+        <!-- Donor Dropdown Menu -->
         <li class="dropdown">
             <a href="#" class="dropdown-toggle">
                 Donor <i class="fa-solid fa-chevron-down"></i>
@@ -41,14 +44,17 @@
             </ul>
         </li>
 
+        <!-- Donation Camps Link -->
         <li>
             <a href="donation-camps.html">Donation Camps</a>
         </li>
 
+        <!-- Emergency Request Link -->
         <li>
             <a href="#" data-open-emergency>Emergency</a>
         </li>
 
+        <!-- About and Contact Links -->
         <li><a href="about.html">About</a></li>
         <li><a href="about.html#contact">Contact</a></li>
 
@@ -60,6 +66,7 @@
         <!-- Notification Dropdown -->
         <div class="notification-container">
 
+            <!-- Notification Button and Count -->
             <button type="button" class="icon-btn notification-toggle"
                     id="notificationButton"
                     aria-label="Notifications"
@@ -71,6 +78,7 @@
 
             </button>
 
+            <!-- Notification List -->
             <div class="notification-box" id="notificationBox">
 
                 <h3>Notifications</h3>
@@ -90,6 +98,7 @@
         <!-- Profile Dropdown -->
         <div class="profile-dropdown">
 
+            <!-- Profile Button -->
             <button type="button" class="icon-btn profile-toggle"
                     id="profileToggle"
                     aria-label="Profile menu"
@@ -99,8 +108,10 @@
 
             </button>
 
+            <!-- Profile Menu Options -->
             <ul class="profile-menu" id="profileMenu">
 
+                <!-- My Profile Link -->
                 <li>
                     <a href="../html/profile.html" id="myProfileLink">
                         <i class="fa-solid fa-user"></i>
@@ -108,6 +119,7 @@
                     </a>
                 </li>
 
+                <!-- Logout Link -->
                 <li>
                     <a href="../php/auth/logout.php" id="logoutLink">
                         <i class="fa-solid fa-right-from-bracket"></i>
@@ -124,18 +136,15 @@
 </nav>
 
 
-<!-- =========================================
-     EMERGENCY REQUEST DETAILS MODAL
-========================================= -->
-
+<!-- Emergency Request Details Modal -->
 <div class="emergency-details-overlay" id="emergencyDetailsOverlay">
 
     <div class="emergency-details-modal">
 
         <!-- Modal Header -->
-
         <div class="emergency-details-header">
 
+            <!-- Modal Title and Icon -->
             <div class="emergency-details-title">
 
                 <div class="emergency-details-icon">
@@ -149,6 +158,7 @@
 
             </div>
 
+            <!-- Close Modal Button -->
             <button type="button"
                     class="emergency-details-close"
                     id="closeEmergencyDetails"
@@ -158,11 +168,10 @@
 
         </div>
 
-
         <!-- Modal Content -->
-
         <div class="emergency-details-content" id="emergencyDetailsContent">
 
+            <!-- Loading Message -->
             <div class="emergency-details-loading">
                 <i class="fa-solid fa-spinner fa-spin"></i>
                 <p>Loading request details...</p>
@@ -170,17 +179,17 @@
 
         </div>
 
-
-        <!-- Modal Footer -->
-
+        <!-- Modal Footer Buttons -->
         <div class="emergency-details-footer">
 
+            <!-- Close Button -->
             <button type="button"
                     class="emergency-details-close-btn"
                     id="closeEmergencyDetailsFooter">
                 Close
             </button>
 
+            <!-- Respond to Emergency Request Button -->
             <button type="button"
                     class="emergency-respond-btn"
                     id="emergencyRespondButton">
@@ -193,7 +202,6 @@
     </div>
 
 </div>
-
 
 </body>
 </html>

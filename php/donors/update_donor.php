@@ -1,13 +1,31 @@
 
 <?php
 
+// ========================================
+// START SESSION
+// ========================================
+
 session_start();
+
+
+// ========================================
+// SET JSON RESPONSE HEADER
+// ========================================
 
 header('Content-Type: application/json; charset=utf-8');
 
+
+// ========================================
+// CONNECT TO DATABASE
+// ========================================
+
 require_once __DIR__ . '/../config/db.php';
 
-// Check login
+
+// ========================================
+// 1. CHECK USER LOGIN
+// ========================================
+
 if (!isset($_SESSION["user_id"])) {
     http_response_code(401);
     echo json_encode([
@@ -19,7 +37,11 @@ if (!isset($_SESSION["user_id"])) {
 
 $user_id = (int) $_SESSION["user_id"];
 
-// Accept POST data
+
+// ========================================
+// 2. VALIDATE REQUEST METHOD
+// ========================================
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     http_response_code(405);
     echo json_encode([
@@ -29,7 +51,11 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
-// Get form data
+
+// ========================================
+// 3. GET DONOR FORM DATA
+// ========================================
+
 $donor_id = filter_input(INPUT_POST, "donor_id", FILTER_VALIDATE_INT);
 $full_name = trim($_POST["full_name"] ?? "");
 $age = filter_input(INPUT_POST, "age", FILTER_VALIDATE_INT);
@@ -41,7 +67,11 @@ $last_donated_date = trim($_POST["last_donated_date"] ?? "");
 $town_district = trim($_POST["town_district"] ?? "");
 $illnesses = trim($_POST["illnesses"] ?? "");
 
-// Required field validation
+
+// ========================================
+// 4. VALIDATE REQUIRED FIELDS
+// ========================================
+
 if (
     !$donor_id ||
     $donor_id <= 0 ||
@@ -62,7 +92,11 @@ if (
     exit;
 }
 
-// Age validation
+
+// ========================================
+// 5. VALIDATE AGE
+// ========================================
+
 if ($age < 18 || $age > 60) {
     http_response_code(400);
     echo json_encode([
@@ -72,7 +106,11 @@ if ($age < 18 || $age > 60) {
     exit;
 }
 
-// Weight validation
+
+// ========================================
+// 6. VALIDATE WEIGHT
+// ========================================
+
 if ($weight < 50) {
     http_response_code(400);
     echo json_encode([
@@ -82,7 +120,11 @@ if ($weight < 50) {
     exit;
 }
 
-// Blood group validation
+
+// ========================================
+// 7. VALIDATE BLOOD GROUP
+// ========================================
+
 $allowed_blood_groups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
 if (!in_array($blood_group, $allowed_blood_groups, true)) {
@@ -94,7 +136,11 @@ if (!in_array($blood_group, $allowed_blood_groups, true)) {
     exit;
 }
 
-// Contact number validation
+
+// ========================================
+// 8. VALIDATE CONTACT NUMBER
+// ========================================
+
 if (!preg_match('/^(?:\+94|0)?7[0-9]{8}$/', $contact_number)) {
     http_response_code(400);
     echo json_encode([
@@ -104,7 +150,11 @@ if (!preg_match('/^(?:\+94|0)?7[0-9]{8}$/', $contact_number)) {
     exit;
 }
 
-// NIC validation
+
+// ========================================
+// 9. VALIDATE NIC NUMBER
+// ========================================
+
 if (!preg_match('/^(?:[0-9]{9}[vVxX]|[0-9]{12})$/', $nic)) {
     http_response_code(400);
     echo json_encode([
@@ -114,7 +164,11 @@ if (!preg_match('/^(?:[0-9]{9}[vVxX]|[0-9]{12})$/', $nic)) {
     exit;
 }
 
-// Date validation
+
+// ========================================
+// 10. VALIDATE LAST DONATION DATE
+// ========================================
+
 $date_object = DateTime::createFromFormat('Y-m-d', $last_donated_date);
 
 if (!$date_object || $date_object->format('Y-m-d') !== $last_donated_date) {
@@ -128,6 +182,7 @@ if (!$date_object || $date_object->format('Y-m-d') !== $last_donated_date) {
 
 $today = new DateTime('today');
 
+// Check whether the donation date is in the future
 if ($date_object > $today) {
     http_response_code(400);
     echo json_encode([
@@ -137,7 +192,12 @@ if ($date_object > $today) {
     exit;
 }
 
-// Check donor ownership and NIC uniqueness
+
+// ========================================
+// 11. CHECK DONOR OWNERSHIP
+// ========================================
+
+// Verify that the donor belongs to the logged-in user
 $check_query = "SELECT donor_id FROM donors
                 WHERE donor_id = ?
                 AND user_id = ?";
@@ -160,7 +220,12 @@ if ($check_result->num_rows === 0) {
 
 $check_stmt->close();
 
-// Check whether NIC belongs to another donor
+
+// ========================================
+// 12. CHECK DUPLICATE NIC NUMBER
+// ========================================
+
+// Check whether the NIC belongs to another donor
 $nic_query = "SELECT donor_id FROM donors
               WHERE nic = ?
               AND donor_id != ?";
@@ -183,7 +248,11 @@ if ($nic_result->num_rows > 0) {
 
 $nic_stmt->close();
 
-// Update donor details
+
+// ========================================
+// 13. PREPARE DONOR DETAILS UPDATE
+// ========================================
+
 $update_query = "UPDATE donors SET
                     full_name = ?,
                     age = ?,
@@ -200,6 +269,7 @@ $update_query = "UPDATE donors SET
 
 $update_stmt = $conn->prepare($update_query);
 
+// Check whether the update query was prepared successfully
 if (!$update_stmt) {
     http_response_code(500);
     echo json_encode([
@@ -208,6 +278,11 @@ if (!$update_stmt) {
     ]);
     exit;
 }
+
+
+// ========================================
+// 14. BIND DONOR DATA AND EXECUTE UPDATE
+// ========================================
 
 $update_stmt->bind_param(
     "sisdsssssii",
@@ -224,18 +299,34 @@ $update_stmt->bind_param(
     $user_id
 );
 
+
+// ========================================
+// 15. RETURN UPDATE RESPONSE
+// ========================================
+
 if ($update_stmt->execute()) {
+
+    // Return success response
     echo json_encode([
         "success" => true,
         "message" => "Donor details updated successfully."
     ]);
+
 } else {
+
+    // Return failure response
     http_response_code(500);
     echo json_encode([
         "success" => false,
         "message" => "Failed to update donor details."
     ]);
+
 }
+
+
+// ========================================
+// 16. CLOSE DATABASE CONNECTIONS
+// ========================================
 
 $update_stmt->close();
 $conn->close();

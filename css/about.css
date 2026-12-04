@@ -1,21 +1,25 @@
+/* General Reset */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Smooth Scrolling */
 html {
     scroll-behavior: smooth;
 }
 
+/* Body Styling */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     position: relative;
     padding-top: 15px;
     background-color: rgb(255, 255, 255) !important;
-    
+
 }
 
+/* Hero Section */
 .hero {
     background: transparent;
     position: relative;
@@ -28,6 +32,7 @@ body {
     background-color: rgb(255, 255, 255) !important;
 }
 
+/* Wave Background */
 .wave {
      position: absolute; /* IMPORTANT: Wave stays behind other content */
     top: 0;
@@ -38,29 +43,31 @@ body {
     height: 490px !important;
 }
 
+/* Wave SVG Styling */
 .wave svg {
     width: 100%;
     height: 100%;
     display: block;
 }
 
-/* NAVBAR */
+/* Navbar Section */
 #navbar {
     position: relative;
     z-index: 10;
     padding-top: 15px;
 }
 
-/* HEADER */
+/* Hero Header Content */
 .hero-content {
     position: relative;
     z-index: 2;
     text-align: center;
     padding-top: 90px;
     padding-left: 550px;
-    
+
 }
 
+/* Hero Heading */
 .hero-content h1{
     color: white;
     font-weight:bolder;
@@ -69,12 +76,13 @@ body {
 
 }
 
+/* Hero Description */
 .hero-content p{
     color: rgb(248, 245, 227);
     font-size: 16px;
 }
 
-
+/* About Content Section */
 .about-content {
     position: relative;
     width: 100%;
@@ -84,6 +92,7 @@ body {
     line-height: 1.5;
 }
 
+/* First Paragraph */
 .First-pg{
     font-size: 17.5px;
    text-shadow: 2px 2px 4px rgb(224, 248, 218);
@@ -96,11 +105,9 @@ body {
     margin-left: 130px;
     padding-left: 20px;
     margin-bottom: 15px;
-    
-
 }
 
-
+/* Vision and Mission Section */
 .block-vm{
     display: flex;
     padding-top: 70px;
@@ -109,53 +116,44 @@ body {
     font-size: 17.5px;
     text-align: center;
     box-shadow: 20px solid pink;
-   
-    
-    
-    
-   
 }
 
+/* Vision and Mission Headings */
 .block-vm h3{
     padding-top: 20px;
     padding-bottom: 10px;
     color: rgb(185, 41, 41);
     font-weight: bold;
-    
 }
 
+/* Vision Section */
 .vision{
-display: block;
-border: 2px solid rgb(243, 169, 195);
-border-radius: 20px;
-padding-left: 20px;
-margin-left: 130px;
-width: 54%;
-background-color: rgb(237, 203, 215); 
-padding-right:15px ;
-
-
-
-
-
+    display: block;
+    border: 2px solid rgb(243, 169, 195);
+    border-radius: 20px;
+    padding-left: 20px;
+    margin-left: 130px;
+    width: 54%;
+    background-color: rgb(237, 203, 215); 
+    padding-right:15px ;
 }
 
+/* Mission Section */
 .mission{
-display: block;
-border: 2px solid  rgb(237, 163, 189);;
-border-radius: 20px;
-padding-left: 20px;
-margin-right: 150px;
-width: 55%;
- background-color: rgb(237, 203, 215) ;
- padding-right: 20px;
+    display: block;
+    border: 2px solid  rgb(237, 163, 189);;
+    border-radius: 20px;
+    padding-left: 20px;
+    margin-right: 150px;
+    width: 55%;
+    background-color: rgb(237, 203, 215) ;
+    padding-right: 20px;
 }
 
+/* Vision and Mission Hover Effects */
 .vision{
     transition: 0.3s ease;
 }
-
-
 
 .vision:hover {
     transform: translateY(-5px);
@@ -171,30 +169,28 @@ width: 55%;
     border-color:  rgb(242, 212, 233);
 }
 
-
+/* Who We Are Section */
 .block-wd{
     display: flex;
     padding: 20px;
-   
-
-    
 }
+
+/* Who We Are Heading */
 .para1 h2{
     padding-left: 140px;
     font-size: 30px;
     padding-bottom: 30px;
 }
 
+/* Who We Are Content */
 .para1 {
-    
     display: block;
     color: black;
     background-color: white;
     font-size: 17.5px;
-    
-    
 }
 
+/* Who We Are List */
 .para1 ul {
     display: block;
     list-style-type: disc;
@@ -207,43 +203,46 @@ width: 55%;
     margin-bottom: 10px;
 }
 
+/* Slideshow Images */
 #slideshow{
     border-radius: 10px  !important; 
     padding-left: 40px;
-    
 }
 
 .slideshow2{
     border-radius: 10px  !important; 
 }
 
+/* Why Choose Blood Donors Section */
 .block-wcbd{
     display: flex;
     gap: 100px;
     margin-top: 60px;
     padding-bottom: 80px;
-    
 }
 
+/* Section Image */
 .par-im1{
     border: 1px solid rgb(252, 252, 252);
     width: 300px;
     margin-left: 200px;
-    
 }
+
+/* Section Description */
 .para2{
-border: 1px solid rgb(255, 255, 255);
-width: 800px;
-font-size: 18px;
-line-height: 1.5;
-
+    border: 1px solid rgb(255, 255, 255);
+    width: 800px;
+    font-size: 18px;
+    line-height: 1.5;
 }
 
+/* Section Description Heading */
 .para2 h2{
     font-size: 30px;
     padding-bottom: 30px;
 }
 
+/* Important Notice Heading */
 .head-note{
     color: rgb(178, 29, 29);
     text-align: center;
@@ -252,9 +251,9 @@ line-height: 1.5;
     padding-bottom: 30px;
     border-top: 3px solid rgb(142, 5, 5);
     border-style:dotted;
-    
 }
 
+/* Important Notice Section */
 .notice{
     padding-left: 50px;
     margin-top: 60px;
@@ -267,96 +266,82 @@ line-height: 1.5;
     border-radius: 60px;
     margin-left: 87px;
     margin-right: 87px;
-
-    
-    
 }
 
+/* More Information Section */
 .mts{
-padding-left: 170px;
-padding-top: 50px;
+    padding-left: 170px;
+    padding-top: 50px;
 }
 
+/* More Information Heading */
 .mts h2{
     color: black;
     font-size: 26px;
-    
     padding-bottom:20px;
 }
 
+/* More Information Paragraph */
 .mts p{
     font-size: 18px;
     color: black;
-    
     margin-right: 240px;
     line-height: 1.5;
 }
 
-
+/* Important Points Section */
 .pr h3{
-  font-size: 30px;
-  padding-left: 34px;
+    font-size: 30px;
+    padding-left: 34px;
 }
 
 .pr li{
     font-size: 19px;
     line-height: 1.5;
-    
 }
+
 .pr ul{
     padding-top: 17px;
     padding-left: 60px;
     margin-right: 140px;
 }
 
-
-
-
+/* Contact Section */
 .contact{
     display: flex;
     line-height: 1.5;
     gap: 30px;
     padding-bottom: 50px;
     padding-top: 100px;
-    
 }
 
-
-
+/* Contact Information */
 .cont-in{
      font-family: Arial, sans-serif;
      width: 800px;
-    
 }
 
+/* Contact Section Heading */
 .cont-head{
- font-size: 15px;
- padding-left: 100px;
- 
+    font-size: 15px;
+    padding-left: 100px;
 }
-
-
-
 
 .cont-in h1{
     font-weight: lighter;
-padding-left: 120px;
-font-size: 33px;
-font-weight: 90px;
+    padding-left: 120px;
+    font-size: 33px;
+    font-weight: 90px;
 }
 
+/* Contact Information Details */
 .cont-in .info{
     padding-left: 140px ;
     font-size: 17.5px; 
-    padding-top: 20px; 
-   
+    padding-top: 20px;
 }
 
-
-
-
-
-
+/* Contact Details Card */
 .cont-card {
     border: 2px solid rgb(166, 244, 220);
     background-color: rgb(166, 244, 220);
@@ -371,58 +356,55 @@ font-weight: 90px;
     margin-bottom: 100px;
 }
 
-
+/* Contact Card Phone Label */
 .phone {
     font-size: 14px;
     padding-left: 30px;
     padding-top: 10px;
 }
 
-
+/* Contact Card Phone Number */
 .number {
     font-size: 40px;
     text-align: center;
     margin: 5px 0;
 }
 
-
+/* Contact Card Description */
 .card-in {
     font-size: 16px;
     text-align: center;
     margin-bottom: 20px;
 }
 
-
+/* Contact Card Table */
 .cont-card table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 15px;
 }
 
-
+/* Contact Card Table Cells */
 .cont-card td {
     padding: 12px 10px;
     border-top: 1px solid rgb(25, 109, 25);
 }
 
-
+/* Contact Card Email and Main Information */
 .email-na,
 .main-in {
     text-align: left;
     font-size: 16px;
 }
 
-
+/* Contact Card Email and Phone Details */
 .email-no,
 .mail-no {
     text-align: right;
     font-size: 16px;
 }
 
-
-
-
-/*mobile phones*/
+/* Mobile Responsive Design */
 @media (max-width: 600px) {
 
     .block-vm {
@@ -440,7 +422,7 @@ font-weight: 90px;
         padding: 15px;
     }
 
-     .donate-banner {
+    .donate-banner {
         margin: 25px 15px;
         padding: 35px 20px;
     }
@@ -449,15 +431,13 @@ font-weight: 90px;
         font-size: 26px;
     }
 
-     .donate-description {
+    .donate-description {
         font-size: 15px;
     }
 
 }
 
-
-
-/* Main donation section */
+/* Main Donation Section */
 .donate-banner {
     background: linear-gradient(135deg, #fff1f1, #ffe0e0);
     padding: 60px 30px;
@@ -466,13 +446,13 @@ font-weight: 90px;
     text-align: center;
 }
 
-/* Inner content */
+/* Donation Section Inner Content */
 .donate-content {
     max-width: 850px;
     margin: auto;
 }
 
-/* Small heading */
+/* Donation Section Label */
 .donate-label {
     color: #b71c1c;
     font-size: 17px;
@@ -480,14 +460,14 @@ font-weight: 90px;
     letter-spacing: 2px;
 }
 
-/* Main heading */
+/* Donation Section Main Heading */
 .donate-content h1 {
     color: #8e1717;
     font-size: 36px;
     margin: 20px 0;
 }
 
-/* Description */
+/* Donation Section Description */
 .donate-description {
     font-size: 19px;
     line-height: 1.8;
@@ -495,7 +475,7 @@ font-weight: 90px;
     margin-bottom: 25px;
 }
 
-/* Medical reminder */
+/* Medical Reminder Section */
 .medical-note {
     background-color: white;
     border-left: 5px solid #228b22;
@@ -516,7 +496,7 @@ font-weight: 90px;
     line-height: 1.7;
 }
 
-/* Button */
+/* Donation Button */
 .donate-btn {
     display: inline-block;
     background-color: #b71c1c;
@@ -535,7 +515,7 @@ font-weight: 90px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.2);
 }
 
-/* Footer message */
+/* Donation Section Footer Message */
 .donate-footer {
     color: #8e1717;
     margin-top: 25px;
@@ -543,12 +523,7 @@ font-weight: 90px;
     font-size: 16px;
 }
 
-
-
-
-
-
-/*Tablets*/
+/* Tablet Responsive Design */
 @media (min-width: 601px) and (max-width: 1024px) {
 
     .block-vm {
@@ -566,7 +541,8 @@ font-weight: 90px;
     }
 
 }
-/*desktop*/
+
+/* Desktop Responsive Design */
 @media (min-width: 1025px) {
 
     .block-vm {
@@ -575,7 +551,8 @@ font-weight: 90px;
     }
 
 }
-/*two optio windows*/
+
+/* Responsive Design for Medium-Sized Screens */
 @media (min-width: 601px) and (max-width: 800px) {
 
     .block-vm {

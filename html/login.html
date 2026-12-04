@@ -1,15 +1,24 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Basic Page Information -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Blood Donors</title>
+
+    <!-- External Icon Libraries -->
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Page Stylesheet -->
     <link rel="stylesheet" href="../css/login.css">
+
+    <!-- Website Favicon -->
     <link rel="icon" type="image/png" href="../images/cropped_circle.png">
 
+    <!-- Display Register Form When Registration Error Occurs -->
     <script>
         if (new URLSearchParams(window.location.search).get("form") === "register") {
             document.documentElement.classList.add("register-error");
@@ -18,24 +27,41 @@
 </head>
 
 <body>
+    <!-- Main Login and Register Container -->
     <div class="container">
+
+      <!-- Login Form Section -->
       <div class="form-box login">
         <form action="../php/auth/login.php" method="post">
+
+            <!-- Website Logo and Tagline -->
             <img src="../images/cropped_circle.png" alt="Blood Donors Logo" class="logo">
             <p style="font-weight: bold; color: #A6191B;">A Moment Can Change a Life</p>
+
+            <!-- Login Error Message -->
             <div id="loginError" class="error-message"></div>
+
+            <!-- Username Input -->
             <div class="input-box">
                 <input type="text" name="username" placeholder="Username" >
                 <i class='bx bxs-user'></i>
             </div>
+
+            <!-- Password Input -->
             <div class="input-box">
                 <input type="password" name="password" placeholder="Password" >
                 <i class='bx bxs-lock-open-alt'></i>
             </div>
+
+            <!-- Forgot Password Link -->
             <div class="forgot-link">
                 <a href="#" style="display: inline-block; margin-top: 10px; text-decoration: underline;">forgot password?</a>
             </div>
+
+            <!-- Login Submit Button -->
             <button type="submit" class="btn">Login</button>
+
+            <!-- Social Login Options -->
             <p> or login with </p>
             <div class="social-icons">
                 <a href="#"><i class='bx bxl-google' style='color:#DB4437'  ></i></a>
@@ -43,33 +69,49 @@
                 <a href="#"><i class='bx bxl-instagram-alt' style='color:#E1306C'  ></i></a>
             </div> 
             
+            <!-- Footer Links -->
             <div class="footer-links">
                 <p>Privacy | Team & Condition | License | About Us</p>
             </div>
         </form> 
       </div>
 
+      <!-- Registration Form Section -->
       <div class="form-box register">
         <form action="../php/auth/register.php" method="post">
+
+            <!-- Website Logo and Tagline -->
             <img src="../images/cropped_circle.png" alt="Blood Donors Logo" class="logo">
             <p style="font-weight: bold; color: #A6191B;">A Moment Can Change a Life</p>
+
+            <!-- Registration Error Message -->
             <div id="registerError" class="error-message"></div>
+
+            <!-- Username Input -->
             <div class="input-box">
                 <input type="text" name="username" placeholder="Username" required>
                 <i class='bx bxs-user'></i>
             </div>
+
+            <!-- Email Input -->
             <div class="input-box">
                 <input type="email" name="email" placeholder="Email" required>
                 <i class='bx bxs-envelope'></i>
             </div>
+
+            <!-- Password Input -->
             <div class="input-box">
                 <input type="password" name="password" placeholder="Password">
                 <i class='bx bxs-lock-open-alt'></i>
             </div>
 
+            <!-- Password Requirement Hint -->
             <p class="password-hint"><i class="fa-solid fa-circle-info"></i>Password must contain at least 8 characters.</p>
 
+            <!-- Registration Submit Button -->
             <button type="submit" class="btn">Register</button>
+
+            <!-- Social Registration Options -->
             <p> or register with </p>
             <div class="social-icons">
                 <a href="#"><i class='bx bxl-google' style='color:#DB4437'  ></i></a>
@@ -77,6 +119,7 @@
                 <a href="#"><i class='bx bxl-instagram-alt' style='color:#E1306C'  ></i></a>
             </div>
 
+            <!-- Footer Links -->
             <div class="footer-links">
                 <p>Privacy | Team & Condition | License | About Us</p>
             </div>
@@ -84,12 +127,17 @@
         </form> 
       </div>
 
+      <!-- Login and Register Toggle Section -->
       <div class="toggle-box">
+
+        <!-- Left Toggle Panel - Registration -->
         <div class="toggle-panel toggle-left">
             <h1>Blood Donors</h1>
             <p>Connecting Lives Through Blood Donation</p>
             <button class="btn register-btn">Register</button>
         </div>
+
+        <!-- Right Toggle Panel - Login -->
         <div class="toggle-panel toggle-right">
             <h1>Blood Donors</h1>
             <p>Connecting Lives Through Blood Donation</p>
@@ -98,6 +146,7 @@
       </div>
     </div>
     
+    <!-- Login and Register JavaScript -->
     <script src="../js/login.js"></script>
 </body>
 </html>

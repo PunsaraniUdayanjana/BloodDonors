@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     // =====================================
-    // DOM ELEMENTS
+    // 1. DOM ELEMENTS
     // =====================================
 
     const donationCampsForm = document.getElementById("donationCampsForm");
@@ -19,15 +19,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const campNotification = document.getElementById("campNotification");
     const publishCampBtn = document.getElementById("publishCampBtn");
 
+
     // =====================================
-    // EDIT STATE
+    // 2. EDIT STATE
     // =====================================
 
     let editingPostId = null;
 
 
     // =====================================
-    // NOTIFICATION
+    // 3. NOTIFICATION
     // =====================================
 
     function showNotification(message, type = "success") {
@@ -47,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // HTML ESCAPE
+    // 4. HTML ESCAPE
     // =====================================
 
     function escapeHTML(value) {
@@ -68,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // RESET FORM
+    // 5. RESET FORM
     // =====================================
 
     function resetCampForm() {
@@ -99,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // POSTER PREVIEW
+    // 6. POSTER PREVIEW
     // =====================================
 
     if (campPoster) {
@@ -110,6 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!file) return;
 
+            // Validate poster file type
             const allowedTypes = [
                 "image/jpeg",
                 "image/png",
@@ -127,6 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
+            // Validate poster file size
             if (file.size > 5 * 1024 * 1024) {
 
                 showNotification(
@@ -138,6 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
+            // Display selected poster preview
             const reader = new FileReader();
 
             reader.onload = (event) => {
@@ -158,7 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // CREATE / UPDATE CAMP
+    // 7. CREATE / UPDATE CAMP
     // =====================================
 
     if (donationCampsForm) {
@@ -227,7 +231,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
             }
 
-            // API URL
+            // Set API URL for create or update
             let apiURL = "../php/donation-camps/create_camp.php";
 
             if (isEditing) {
@@ -243,7 +247,7 @@ document.addEventListener("DOMContentLoaded", () => {
             console.log("FormData Poster:", formData.get("campPoster"));
             console.log("All FormData:", [...formData.entries()]);
 
-            // Send request
+            // Send request to PHP backend
             try {
 
                 if (publishCampBtn) {
@@ -311,13 +315,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // LOAD CAMP POSTS
+    // 8. LOAD CAMP POSTS
     // =====================================
 
     async function loadCampPosts() {
 
         if (!campPostsContainer) return;
 
+        // Display loading message
         campPostsContainer.innerHTML = `
             <p class="loading-message">
                 Loading donation camps...
@@ -346,10 +351,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
             }
 
+            // Display retrieved camp posts
             renderCampPosts(data.camps || []);
 
+
             // =====================================
-            // OPEN CAMP POST FROM NOTIFICATION
+            // 8.1 OPEN CAMP POST FROM NOTIFICATION
             // =====================================
 
             const targetId = window.location.hash.substring(1);
@@ -387,6 +394,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             console.error("Camp loading error:", error);
 
+            // Display error message
             campPostsContainer.innerHTML = `
                 <p class="error-message">
                     Unable to load donation camp posts.
@@ -398,13 +406,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // RENDER CAMP POSTS
+    // 9. RENDER CAMP POSTS
     // =====================================
 
     function renderCampPosts(camps) {
 
         if (!campPostsContainer) return;
 
+        // Display message when no camp posts are available
         if (camps.length === 0) {
 
             campPostsContainer.innerHTML = `
@@ -416,6 +425,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        // Generate HTML for all camp posts
         campPostsContainer.innerHTML = camps.map(camp => {
 
             const campId = Number(camp.camp_id);
@@ -514,14 +524,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // CAMP POST ACTIONS
+    // 10. CAMP POST ACTIONS
     // =====================================
 
     if (campPostsContainer) {
 
         campPostsContainer.addEventListener("click", async (event) => {
 
-            // Poster Modal
+            // =====================================
+            // 10.1 OPEN POSTER MODAL
+            // =====================================
+
             const poster = event.target.closest(".camp-post-poster");
 
             if (poster) {
@@ -538,7 +551,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
             // =====================================
-            // EDIT CAMP
+            // 10.2 EDIT CAMP
             // =====================================
 
             const editButton = event.target.closest(".edit-camp-btn");
@@ -588,7 +601,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         throw new Error("Donation camp form was not found.");
                     }
 
-                    // Fill form fields
+                    // Fill form fields with existing camp details
                     donationCampsForm.querySelector('[name="campName"]').value =
                         camp.camp_name || "";
 
@@ -610,7 +623,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     donationCampsForm.querySelector('[name="campDescription"]').value =
                         camp.description || "";
 
-                    // Set edit mode
+                    // Enable edit mode
                     editingPostId = campId;
 
                     // Poster is optional during editing
@@ -619,6 +632,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         campPoster.value = "";
                     }
 
+                    // Display existing poster
                     if (posterPreview) {
                         posterPreview.src = camp.poster_image || "";
                         posterPreview.style.display = "block";
@@ -628,11 +642,13 @@ document.addEventListener("DOMContentLoaded", () => {
                         posterPlaceholder.style.display = "none";
                     }
 
+                    // Update submit button for editing
                     if (publishCampBtn) {
                         publishCampBtn.innerHTML =
                             '<i class="fa-solid fa-pen"></i> Update Camp';
                     }
 
+                    // Scroll to the camp form
                     donationCampsForm.scrollIntoView({
                         behavior: "smooth",
                         block: "center"
@@ -659,7 +675,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
             // =====================================
-            // DELETE CAMP
+            // 10.3 DELETE CAMP
             // =====================================
 
             const deleteButton = event.target.closest(".delete-camp-btn");
@@ -668,6 +684,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const campId = Number(deleteButton.dataset.id);
 
+                // Confirm camp post deletion
                 if (!confirm(
                     "Are you sure you want to delete this donation camp post?"
                 )) {
@@ -679,10 +696,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     deleteButton.disabled = true;
                     deleteButton.textContent = "Deleting...";
 
+                    // Prepare camp ID for deletion
                     const formData = new FormData();
 
                     formData.append("camp_id", campId);
 
+                    // Send delete request to PHP backend
                     const response = await fetch(
                         "../php/donation-camps/delete_camp.php",
                         {
@@ -699,6 +718,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         );
                     }
 
+                    // Reset form if the deleted camp is being edited
                     if (editingPostId === campId) {
                         resetCampForm();
                     }
@@ -708,6 +728,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         "success"
                     );
 
+                    // Refresh camp posts
                     await loadCampPosts();
 
                 } catch (error) {
@@ -726,7 +747,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // POSTER MODAL CLOSE
+    // 11. POSTER MODAL CLOSE
     // =====================================
 
     if (closePosterModal && posterModal) {
@@ -736,6 +757,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Close modal when clicking outside the poster
     if (posterModal) {
 
         posterModal.addEventListener("click", (event) => {
@@ -748,7 +770,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // ESCAPE KEY
+    // 12. ESCAPE KEY
     // =====================================
 
     document.addEventListener("keydown", (event) => {
@@ -760,7 +782,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =====================================
-    // INITIAL LOAD
+    // 13. INITIAL LOAD
     // =====================================
 
     loadCampPosts();

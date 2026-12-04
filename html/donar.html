@@ -2,42 +2,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Page Metadata -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Welcome, Donor</title>
+    <title>Donor Registration | BloodDonors</title>
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- CSS Files -->
+    <!-- CSS Stylesheets -->
     <link rel="stylesheet" href="../css/donar.css">
     <link rel="stylesheet" href="../css/navbar.css">
     <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/music-player.css">
+    <link rel="stylesheet" href="../css/chat-box.css">
     <link rel="stylesheet" href="../css/emergency-request.css">
+
+    <!-- Website Favicon -->
     <link rel="icon" type="image/png" href="../images/cropped_circle.png">
 </head>
 
 <body>
 
+    <!-- Navigation Bar -->
     <div id="navbar"></div>
+
+    <!-- Emergency Request Popup -->
     <div id="emergency-popup-container"></div>
 
+    <!-- Background Music Player -->
+    <div id="music-player"></div>
+
+    <!-- Chat Box -->
+    <div id="chat-box"></div>
+
+    <!-- Main Registration Container -->
     <div class="container1">
 
-        <!-- Headline -->
+        <!-- Page Headline -->
         <div class="headline">
             <h1>
                 CONNECT WITH WILLING DONORS AND HELP SAVE LIVES WHEN BLOOD IS NEEDED
             </h1>
         </div>
 
-        <!-- Donor Registration Form -->
+        <!-- Donor Registration Form Section -->
         <div class="forum">
 
             <h1 class="welcome">Welcome, Donor</h1>
             <p class="word-line">Donor Registration Form</p>
 
+            <!-- Donor Registration Form -->
             <form
                 name="Donor Registration Form"
                 class="info"
@@ -47,20 +63,23 @@
                 enctype="multipart/form-data"
             >
 
-                <!-- Profile Image -->
+                <!-- Profile Image Upload -->
                 <li class="profile-image-item">
 
                     <div class="profile-image-upload">
 
+                        <!-- Profile Image Preview -->
                         <div class="image-preview" id="imagePreview">
                             <i class="fa-solid fa-user"></i>
                         </div>
 
+                        <!-- Profile Image Upload Label -->
                         <label for="profile_image" class="profile-image-label">
                             <i class="fa-solid fa-camera"></i>
                             <span>Upload Profile Image</span>
                         </label>
 
+                        <!-- Profile Image Input -->
                         <input
                             type="file"
                             name="profile_image"
@@ -76,7 +95,7 @@
                 </li>
 
 
-                <!-- Name -->
+                <!-- Donor Full Name -->
                 <li>
                     <div class="input-group">
                         <i class="fa-solid fa-user"></i>
@@ -91,7 +110,7 @@
                 </li>
 
 
-                <!-- Age -->
+                <!-- Donor Age -->
                 <li>
                     <div class="input-group">
                         <i class="fa-solid fa-calendar-days"></i>
@@ -123,7 +142,7 @@
                 </li>
 
 
-                <!-- Blood Group -->
+                <!-- Blood Group Selection -->
                 <li>
                     <div class="input-group">
                         <i class="fa-solid fa-droplet"></i>
@@ -148,7 +167,7 @@
                 </li>
 
 
-                <!-- Weight -->
+                <!-- Donor Weight -->
                 <li>
                     <div class="input-group">
                         <i class="fa-solid fa-weight-scale"></i>
@@ -165,7 +184,7 @@
                 </li>
 
 
-                <!-- NIC -->
+                <!-- National Identity Card Number -->
                 <li>
                     <div class="input-group">
                         <i class="fa-solid fa-id-card"></i>
@@ -180,7 +199,7 @@
                 </li>
 
 
-                <!-- Previous Donation -->
+                <!-- Previous Blood Donation Status -->
                 <li>
                     <div class="input-group">
                         <i class="fa-solid fa-circle-question"></i>
@@ -202,24 +221,27 @@
                 </li>
 
 
-                <!-- Last Donated Date -->
+                <!-- Last Blood Donation Date -->
                 <li id="last-donated-date-container" style="display: none;">
 
                     <div class="input-group">
                         <i class="fa-solid fa-calendar-check"></i>
 
                         <input
-                            type="date"
+                            type="text"
                             name="last_donated_date"
                             id="last_donated_date"
                             class="date"
+                            placeholder="Last Donated Date"
+                            onfocus="this.type='date'"
+                            onblur="if(!this.value) this.type='text'"
                         >
                     </div>
 
                 </li>
 
 
-                <!-- Town -->
+                <!-- Donor Location -->
                 <li>
                     <div class="input-group">
                         <i class="fa-solid fa-map-location-dot"></i>
@@ -234,7 +256,7 @@
                 </li>
 
 
-                <!-- Illnesses -->
+                <!-- Chronic Illnesses and Medications -->
                 <li>
                     <div class="input-group textarea-group">
                         <i class="fa-solid fa-heart-pulse"></i>
@@ -252,12 +274,14 @@
                 <!-- Donor Eligibility Agreement -->
                 <li class="eligibility-agreement">
 
+                    <!-- Eligibility Information -->
                     <p class="eligibility-note">
                         These are some of the basic eligibility requirements
                         for blood donation. You will undergo a further medical
                         assessment at the hospital before donating blood.
                     </p>
 
+                    <!-- Agreement Checkbox -->
                     <label class="agreement-label">
 
                         <input
@@ -274,7 +298,7 @@
                 </li>
 
 
-                <!-- Submit Button -->
+                <!-- Form Submit Button -->
                 <div class="but-submit">
 
                     <input
@@ -290,16 +314,22 @@
     </div>
 
 
+    <!-- Footer -->
     <div id="footer"></div>
 
 
-    <!-- JavaScript Files -->
+    <!-- JavaScript Libraries and Files -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
 
+    <!-- Donor Registration JavaScript -->
+    <script src="../js/donar.js"></script>
+
+    <!-- Shared Component JavaScript Files -->
     <script src="../js/footer.js"></script>
     <script src="../js/navbar.js"></script>
-    <script src="../js/donar.js"></script>
+    <script src="../js/music-player.js"></script>
     <script src="../js/emergency-request.js"></script>
+    <script src="../js/chat-box.js"></script>
 
 </body>
 </html>

@@ -1,9 +1,18 @@
 
 <?php
 
+// ========================================
+// START SESSION AND CONNECT TO DATABASE
+// ========================================
+
 session_start();
 
 require_once __DIR__ . '/../config/db.php';
+
+
+// ========================================
+// 1. CHECK USER LOGIN
+// ========================================
 
 if (!isset($_SESSION["user_id"])) {
     header("Location: ../../html/login.html?form=login");
@@ -12,13 +21,18 @@ if (!isset($_SESSION["user_id"])) {
 
 $user_id = (int) $_SESSION["user_id"];
 
+
+// ========================================
+// 2. VALIDATE REQUEST METHOD
+// ========================================
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit("Invalid request.");
 }
 
 
 // ========================================
-// GET FORM DATA
+// 3. GET FORM DATA
 // ========================================
 
 $name = trim($_POST['full_name'] ?? '');
@@ -38,7 +52,7 @@ $agreement = $_POST['eligibility_agreement'] ?? '';
 
 
 // ========================================
-// ERROR MESSAGE FUNCTION
+// 4. ERROR MESSAGE FUNCTION
 // ========================================
 
 function showError($message) {
@@ -62,7 +76,7 @@ function showError($message) {
 
 
 // ========================================
-// REQUIRED FIELD VALIDATION
+// 5. VALIDATE REQUIRED FIELDS
 // ========================================
 
 if (
@@ -80,7 +94,7 @@ if (
 
 
 // ========================================
-// DONATION STATUS VALIDATION
+// 6. VALIDATE DONATION STATUS
 // ========================================
 
 if (!in_array($donationStatus, ['yes', 'no'], true)) {
@@ -89,7 +103,7 @@ if (!in_array($donationStatus, ['yes', 'no'], true)) {
 
 
 // ========================================
-// AGREEMENT VALIDATION
+// 7. VALIDATE ELIGIBILITY AGREEMENT
 // ========================================
 
 if ($agreement !== 'agreed') {
@@ -98,7 +112,7 @@ if ($agreement !== 'agreed') {
 
 
 // ========================================
-// AGE VALIDATION
+// 8. VALIDATE AGE
 // ========================================
 
 if (
@@ -111,7 +125,7 @@ if (
 
 
 // ========================================
-// WEIGHT VALIDATION
+// 9. VALIDATE WEIGHT
 // ========================================
 
 if (!is_numeric($weight) || $weight < 50 || $weight > 500) {
@@ -120,7 +134,7 @@ if (!is_numeric($weight) || $weight < 50 || $weight > 500) {
 
 
 // ========================================
-// BLOOD GROUP VALIDATION
+// 10. VALIDATE BLOOD GROUP
 // ========================================
 
 $validGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
@@ -131,7 +145,7 @@ if (!in_array($bloodGroup, $validGroups, true)) {
 
 
 // ========================================
-// NIC VALIDATION
+// 11. VALIDATE NIC NUMBER
 // ========================================
 
 $nicPattern = '/^([0-9]{9}[vVxX]|[0-9]{12})$/';
@@ -142,7 +156,7 @@ if (!preg_match($nicPattern, $nic)) {
 
 
 // ========================================
-// CONTACT NUMBER VALIDATION
+// 12. VALIDATE CONTACT NUMBER
 // ========================================
 
 $phonePattern = '/^(?:0|\+94)?7[0-9]{8}$/';
@@ -153,7 +167,7 @@ if (!preg_match($phonePattern, $contactNumber)) {
 
 
 // ========================================
-// DONATION DATE VALIDATION
+// 13. VALIDATE LAST DONATION DATE
 // ========================================
 
 // Default value for first-time donors
@@ -175,15 +189,15 @@ if ($donationStatus === 'yes') {
 
     $today = new DateTime('today');
 
-    // Check future date
+    // Check whether the donation date is in the future
     if ($dateObject > $today) {
         showError("Last donated date cannot be in the future.");
     }
 
-    // Calculate date 3 months ago
+    // Calculate the date three months ago
     $threeMonthsAgo = (clone $today)->modify('-3 months');
 
-    // Check 3-month gap
+    // Check the required three-month donation gap
     if ($dateObject > $threeMonthsAgo) {
         showError("You must wait at least 3 months after your last blood donation.");
     }
@@ -192,7 +206,7 @@ if ($donationStatus === 'yes') {
 
 
 // ========================================
-// CHECK DUPLICATE NIC
+// 14. CHECK FOR DUPLICATE NIC NUMBER
 // ========================================
 
 $checkQuery = "SELECT donor_id FROM donors WHERE nic = ?";
@@ -221,7 +235,7 @@ $checkStmt->close();
 
 
 // ========================================
-// PROFILE IMAGE UPLOAD
+// 15. HANDLE PROFILE IMAGE UPLOAD
 // ========================================
 
 $profileImagePath = null;
@@ -234,11 +248,12 @@ if (
 
     $image = $_FILES['profile_image'];
 
+    // Check image upload status
     if ($image['error'] !== UPLOAD_ERR_OK) {
         showError("Image upload failed. Please try again.");
     }
 
-    // Maximum image size: 2 MB
+    // Validate maximum image size (2 MB)
     if ($image['size'] > 2 * 1024 * 1024) {
         showError("Profile image must be smaller than 2 MB.");
     }
@@ -250,10 +265,12 @@ if (
         showError("Please upload a valid image.");
     }
 
+    // Detect image MIME type
     $finfo = new finfo(FILEINFO_MIME_TYPE);
 
     $mimeType = $finfo->file($image['tmp_name']);
 
+    // Define allowed image formats
     $allowedTypes = [
         'image/jpeg' => 'jpg',
         'image/png'  => 'png',
@@ -264,11 +281,11 @@ if (
         showError("Only JPG, PNG and WEBP images are allowed.");
     }
 
-    // Generate unique filename
+    // Generate a unique filename
     $fileName = 'donor_' . bin2hex(random_bytes(16))
               . '.' . $allowedTypes[$mimeType];
 
-    // Upload folder
+    // Define the upload directory
     $uploadDirectory = dirname(__DIR__, 2) . '/uploads/donors/';
 
     if (!is_dir($uploadDirectory)) {
@@ -277,11 +294,12 @@ if (
 
     $destination = $uploadDirectory . $fileName;
 
+    // Move uploaded image to the destination
     if (!move_uploaded_file($image['tmp_name'], $destination)) {
         showError("Unable to save the profile image.");
     }
 
-    // Save relative path for database
+    // Store the relative image path for the database
     $profileImagePath = 'uploads/donors/' . $fileName;
 
     $uploadedFilePath = $destination;
@@ -290,7 +308,7 @@ if (
 
 
 // ========================================
-// INSERT DONOR DETAILS INTO DATABASE
+// 16. PREPARE DONOR DATABASE INSERT
 // ========================================
 
 $insertQuery = "INSERT INTO donors
@@ -314,6 +332,7 @@ $stmt = $conn->prepare($insertQuery);
 
 if (!$stmt) {
 
+    // Remove uploaded image if database preparation fails
     if ($uploadedFilePath && file_exists($uploadedFilePath)) {
         unlink($uploadedFilePath);
     }
@@ -323,7 +342,7 @@ if (!$stmt) {
 }
 
 
-// Bind parameters
+// Bind donor details to the prepared statement
 $stmt->bind_param(
     "isisdssssss",
     $user_id,
@@ -341,23 +360,27 @@ $stmt->bind_param(
 
 
 // ========================================
-// EXECUTE INSERT
+// 17. EXECUTE DONOR REGISTRATION
 // ========================================
 
 if ($stmt->execute()) {
 
+    // Close database resources after successful registration
     $stmt->close();
     $conn->close();
 
+    // Redirect to registered donors page
     header("Location: ../../html/registered-donors.html?registered=success");
     exit();
 
 } else {
 
+    // Remove uploaded image if database insertion fails
     if ($uploadedFilePath && file_exists($uploadedFilePath)) {
         unlink($uploadedFilePath);
     }
 
+    // Close database resources
     $stmt->close();
     $conn->close();
 

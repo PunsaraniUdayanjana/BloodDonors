@@ -2,18 +2,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Page Metadata -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Find Donor | BloodDonors</title>
 
-    <!-- CSS Files -->
+    <!-- CSS Stylesheets -->
     <link rel="stylesheet" href="../css/find-donor.css">
     <link rel="stylesheet" href="../css/navbar.css">
     <link rel="stylesheet" href="../css/footer.css">
     <link rel="stylesheet" href="../css/music-player.css">
     <link rel="stylesheet" href="../css/emergency-request.css">
     <link rel="stylesheet" href="../css/chat-box.css">
+
+    <!-- Website Favicon -->
     <link rel="icon" type="image/png" href="../images/cropped_circle.png">
 
     <!-- Font Awesome -->
@@ -23,20 +26,26 @@
 
 <body>
 
-    <!-- Common Navbar -->
+    <!-- Common Navigation Bar -->
     <div id="navbar"></div>
 
-    <!-- Emergency Popup -->
+    <!-- Emergency Request Popup -->
     <div id="emergency-popup-container"></div>
 
-    <!-- Music Player -->
+    <!-- Background Music Player -->
     <div id="music-player"></div>
+
+    <!-- Chat Box -->
     <div id="chat-box"></div>
 
 
-    <!-- Find Donor Section -->
+    <!-- =====================================
+         FIND DONOR SECTION
+    ====================================== -->
+
     <section class="container1">
 
+        <!-- Page Headline -->
         <div class="headline">
 
             <h1>
@@ -49,7 +58,10 @@
         </div>
 
 
-        <!-- Search Container -->
+        <!-- =====================================
+             DONOR SEARCH FORM
+        ====================================== -->
+
         <div class="search-container">
 
             <h2>Find a Donor</h2>
@@ -57,7 +69,7 @@
             <div class="search-form">
 
 
-                <!-- Blood Group -->
+                <!-- Blood Group Selection -->
                 <div class="input-group">
 
                     <i class="fa-solid fa-droplet"></i>
@@ -80,7 +92,7 @@
                 </div>
 
 
-                <!-- District -->
+                <!-- District Selection -->
                 <div class="input-group">
 
                     <i class="fa-solid fa-location-dot"></i>
@@ -120,7 +132,7 @@
                 </div>
 
 
-                <!-- Town -->
+                <!-- Town Input -->
                 <div class="input-group">
 
                     <i class="fa-solid fa-house"></i>
@@ -135,7 +147,7 @@
                 </div>
 
 
-                <!-- Buttons -->
+                <!-- Search Button -->
                 <div class="btn-group">
 
                     <button type="button" class="search-btn" id="searchDonorBtn">
@@ -154,12 +166,19 @@
     </section>
 
 
-    <!-- Search Results Section -->
+    <!-- =====================================
+         DONOR SEARCH RESULTS SECTION
+    ====================================== -->
+
     <section class="donor-results-section" id="donorResultsSection">
 
-        <!-- Matching Search Results -->
+        <!-- =====================================
+             MATCHING SEARCH RESULTS
+        ====================================== -->
+
         <div class="donor-results-container">
 
+            <!-- Search Results Heading -->
             <div class="results-heading">
 
                 <h2>
@@ -191,9 +210,13 @@
         </div>
 
 
-        <!-- Other Donors in Selected District -->
+        <!-- =====================================
+             OTHER DONORS IN SELECTED DISTRICT
+        ====================================== -->
+
         <div class="other-donors-container">
 
+            <!-- Other Donors Section Heading -->
             <div class="results-heading">
 
                 <h2>
@@ -207,7 +230,7 @@
 
             </div>
 
-            <!-- Other Donor Cards -->
+            <!-- Other District Donor Cards -->
             <div class="find-donor-cards" id="otherDistrictDonors">
 
                 <!-- Other district donors will be displayed here -->
@@ -219,7 +242,10 @@
     </section>
 
 
-    <!-- Donor Details Modal -->
+    <!-- =====================================
+         DONOR DETAILS MODAL
+    ====================================== -->
+
     <div id="donorDetailsModal" class="donor-details-modal">
 
         <!-- Donor registered card details will be displayed here -->
@@ -231,12 +257,20 @@
     <div id="footer"></div>
 
 
-    <!-- JavaScript Files -->
+    <!-- =====================================
+         JAVASCRIPT FILES
+    ====================================== -->
+
+    <!-- Shared Component JavaScript Files -->
     <script src="../js/navbar.js"></script>
     <script src="../js/footer.js"></script>
     <script src="../js/music-player.js"></script>
     <script src="../js/emergency-request.js"></script>
+
+    <!-- Find Donor JavaScript -->
     <script src="../js/find-donor.js"></script>
+
+    <!-- Chat Box JavaScript -->
     <script src="../js/chat-box.js"></script>
 
 </body>

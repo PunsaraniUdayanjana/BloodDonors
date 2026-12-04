@@ -60,7 +60,7 @@
 }
 
 
-/* Card Top */
+/* Donor Card Header */
 
 .donor-card-header {
     display: flex;
@@ -134,7 +134,7 @@
 }
 
 
-/* Card Divider */
+/* Donor Card Divider */
 
 .donor-card-divider {
     border: none;
@@ -143,7 +143,7 @@
 }
 
 
-/* Registration Date */
+/* Donor Registration Date */
 
 .registered-date {
     font-size: 13px;
@@ -208,7 +208,7 @@
 }
 
 
-/* Responsive Design */
+/* Responsive Design - Donor Cards */
 
 @media (max-width: 768px) {
 
@@ -233,6 +233,9 @@
     }
 }
 
+
+/* Donor Profile Image */
+
 .donor-icon {
     overflow: hidden;
 }
@@ -244,6 +247,7 @@
     border-radius: 50%;
     display: block;
 }
+
 
 /* Donor Card Action Buttons */
 
@@ -276,7 +280,7 @@
 }
 
 
-/* Edit Button */
+/* Edit Donor Button */
 
 .edit-donor-btn {
     background-color: #eef2ff;
@@ -292,7 +296,7 @@
 }
 
 
-/* Delete Button */
+/* Delete Donor Button */
 
 .delete-donor-btn {
     background-color: #fff1f2;
@@ -308,9 +312,7 @@
 }
 
 
-/* ========================================
-   EDIT DONOR MODAL
-======================================== */
+/* Edit Donor Modal */
 
 .edit-donor-modal {
     display: none;
@@ -394,7 +396,7 @@
 }
 
 
-/* Close Button */
+/* Close Modal Button */
 
 .close-edit-modal {
     width: 38px;
@@ -423,7 +425,7 @@
 }
 
 
-/* Form Layout */
+/* Edit Donor Form Layout */
 
 #editDonorForm {
     display: flex;
@@ -438,7 +440,7 @@
 }
 
 
-/* Form Groups */
+/* Edit Form Groups */
 
 .edit-form-group {
     display: flex;
@@ -453,7 +455,7 @@
 }
 
 
-/* Input Fields */
+/* Edit Form Input Fields */
 
 .edit-form-group input,
 .edit-form-group select,
@@ -477,7 +479,7 @@
 }
 
 
-/* Input Focus */
+/* Input Focus Effect */
 
 .edit-form-group input:focus,
 .edit-form-group select:focus,
@@ -487,7 +489,7 @@
 }
 
 
-/* Textarea */
+/* Textarea Styling */
 
 .edit-form-group textarea {
     resize: vertical;
@@ -529,7 +531,7 @@
 }
 
 
-/* Cancel Button */
+/* Cancel Edit Button */
 
 .cancel-edit-btn {
     background: #f1f1f1;
@@ -541,7 +543,7 @@
 }
 
 
-/* Update Button */
+/* Save Edit Button */
 
 .save-edit-btn {
     background: #a6191b;
@@ -555,7 +557,7 @@
 }
 
 
-/* Responsive Modal */
+/* Responsive Design - Edit Modal */
 
 @media (max-width: 600px) {
 
@@ -587,7 +589,7 @@
 }
 
 
-/* BLOOD GROUP DONOR COUNTS */
+/* Blood Group Donor Counts */
 
 .blood-group-counts {
     display: grid;
@@ -597,6 +599,9 @@
     margin: 35px auto 45px;
     padding: 0 20px;
 }
+
+
+/* Blood Group Count Card */
 
 .blood-count-card {
     background: #6c0a0a;
@@ -610,6 +615,9 @@
     overflow: hidden;
 }
 
+
+/* Blood Count Card Top Border */
+
 .blood-count-card::before {
     content: "";
     position: absolute;
@@ -620,11 +628,17 @@
     background: #a6191b;
 }
 
+
+/* Blood Count Card Hover Effect */
+
 .blood-count-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 22px rgba(166, 25, 27, 0.15);
     border-color: #e7b5b5;
 }
+
+
+/* Blood Group Name */
 
 .blood-count-card h3 {
     font-size: 24px;
@@ -633,12 +647,18 @@
     margin: 5px 0 12px;
 }
 
+
+/* Donor Count Number */
+
 .blood-count-card .blood-count {
     font-size: 32px;
     color: #c0c0c0;
     font-weight: 800;
     margin: 0 0 5px;
 }
+
+
+/* Donor Count Description */
 
 .blood-count-card span {
     font-size: 13px;
@@ -647,7 +667,8 @@
     letter-spacing: 0.5px;
 }
 
-/* Responsive Design */
+
+/* Responsive Design - Blood Group Counts */
 
 @media (max-width: 768px) {
     .blood-group-counts {
@@ -675,6 +696,9 @@
         font-size: 27px;
     }
 }
+
+
+/* First-Time Donor Label */
 
 .first-time-donor {
     display: inline-block;

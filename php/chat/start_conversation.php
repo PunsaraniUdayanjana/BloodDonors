@@ -1,13 +1,32 @@
 
 <?php
 
+// ========================================
+// START SESSION
+// ========================================
+
 session_start();
+
+
+// ========================================
+// SET JSON RESPONSE HEADER
+// ========================================
 
 header("Content-Type: application/json; charset=UTF-8");
 
+
+// ========================================
+// CONNECT TO DATABASE
+// ========================================
+
 require_once __DIR__ . "/../config/db.php";
 
-// Require login
+
+// ========================================
+// 1. CHECK USER LOGIN
+// ========================================
+
+// Require Login
 if (!isset($_SESSION["user_id"])) {
     http_response_code(401);
 
@@ -21,13 +40,20 @@ if (!isset($_SESSION["user_id"])) {
 
 $current_user_id = (int) $_SESSION["user_id"];
 
-// Read JSON request
+
+// ========================================
+// 2. GET AND VALIDATE JSON REQUEST DATA
+// ========================================
+
+// Read JSON Request
 $data = json_decode(file_get_contents("php://input"), true);
 
 $donor_id = isset($data["donor_id"])
     ? (int) $data["donor_id"]
     : 0;
 
+
+// Validate Donor ID
 if ($donor_id <= 0) {
     http_response_code(400);
 
@@ -39,7 +65,12 @@ if ($donor_id <= 0) {
     exit;
 }
 
-// Find donor, linked user account and profile images
+
+// ========================================
+// 3. GET DONOR AND LINKED USER DETAILS
+// ========================================
+
+// Find Donor, Linked User Account and Profile Images
 $stmt = $conn->prepare("
     SELECT
         d.donor_id,
@@ -64,6 +95,8 @@ $donor = $donorResult->fetch_assoc();
 
 $stmt->close();
 
+
+// Handle Donor Without a Linked User Account
 if (!$donor || empty($donor["user_id"])) {
     http_response_code(404);
 
@@ -77,7 +110,11 @@ if (!$donor || empty($donor["user_id"])) {
 
 $target_user_id = (int) $donor["user_id"];
 
-// Prevent chatting with yourself
+
+// ========================================
+// 4. PREVENT USERS FROM CHATTING WITH THEMSELVES
+// ========================================
+
 if ($current_user_id === $target_user_id) {
     http_response_code(400);
 
@@ -89,7 +126,12 @@ if ($current_user_id === $target_user_id) {
     exit;
 }
 
-// Check if either user has blocked the other
+
+// ========================================
+// 5. CHECK BLOCK STATUS BETWEEN USERS
+// ========================================
+
+// Check if Either User Has Blocked the Other
 $blockCheck = $conn->prepare("
     SELECT block_id
     FROM blocked_users
@@ -113,6 +155,8 @@ $isBlocked = $blockResult->num_rows > 0;
 
 $blockCheck->close();
 
+
+// Handle Blocked Users
 if ($isBlocked) {
     http_response_code(403);
 
@@ -124,11 +168,20 @@ if ($isBlocked) {
     exit;
 }
 
-// Normalize user IDs to avoid duplicate conversations
+
+// ========================================
+// 6. NORMALIZE USER IDs
+// ========================================
+
+// Normalize User IDs to Avoid Duplicate Conversations
 $user_one_id = min($current_user_id, $target_user_id);
 $user_two_id = max($current_user_id, $target_user_id);
 
-// Find existing conversation
+
+// ========================================
+// 7. CHECK EXISTING CONVERSATION
+// ========================================
+
 $stmt = $conn->prepare("
     SELECT conversation_id
     FROM conversations
@@ -145,13 +198,22 @@ $conversation = $result->fetch_assoc();
 
 $stmt->close();
 
+
+// ========================================
+// 8. OPEN OR CREATE CONVERSATION
+// ========================================
+
 if ($conversation) {
 
+    // Open Existing Conversation
     $conversation_id = (int) $conversation["conversation_id"];
 
 } else {
 
-    // Create a new conversation
+    // ========================================
+    // CREATE NEW CONVERSATION
+    // ========================================
+
     $stmt = $conn->prepare("
         INSERT IGNORE INTO conversations
         (user_one_id, user_two_id, donor_id, created_by)
@@ -169,7 +231,11 @@ if ($conversation) {
     $stmt->execute();
     $stmt->close();
 
-    // Retrieve conversation
+
+    // ========================================
+    // RETRIEVE CREATED CONVERSATION
+    // ========================================
+
     $stmt = $conn->prepare("
         SELECT conversation_id
         FROM conversations
@@ -186,6 +252,8 @@ if ($conversation) {
 
     $stmt->close();
 
+
+    // Handle Conversation Creation Failure
     if (!$conversation) {
         http_response_code(500);
 
@@ -200,7 +268,12 @@ if ($conversation) {
     $conversation_id = (int) $conversation["conversation_id"];
 }
 
-// Success
+
+// ========================================
+// 9. RETURN CONVERSATION DETAILS
+// ========================================
+
+// Send Successful Conversation Response
 echo json_encode([
     "success" => true,
     "conversation_id" => $conversation_id,
@@ -209,6 +282,11 @@ echo json_encode([
     "profile_image" => $donor["profile_image"],
     "message" => "Conversation opened successfully."
 ]);
+
+
+// ========================================
+// 10. CLOSE DATABASE CONNECTION
+// ========================================
 
 $conn->close();
 

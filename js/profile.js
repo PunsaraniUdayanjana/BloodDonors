@@ -1,6 +1,10 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    // =========================================
+    // INITIALIZE PROFILE PAGE FEATURES
+    // =========================================
+
     loadUserProfile();
 
     setupEditProfileModal();
@@ -13,13 +17,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 // =========================================
-// LOAD USER PROFILE
+// 1. LOAD USER PROFILE
 // =========================================
 
 async function loadUserProfile() {
 
     try {
 
+        // Fetch user profile data from the backend
         const response = await fetch("../php/profile/get_profile.php");
 
         const data = await response.json();
@@ -35,7 +40,7 @@ async function loadUserProfile() {
 
         const user = data.user;
 
-        // User Name
+        // Display User Name
         document.getElementById("profileName").textContent =
             user.username || "User";
 
@@ -43,7 +48,7 @@ async function loadUserProfile() {
             user.username || "Not available";
 
 
-        // Email
+        // Display Email Address
         document.getElementById("profileEmail").textContent =
             user.email || "";
 
@@ -51,7 +56,7 @@ async function loadUserProfile() {
             user.email || "Not available";
 
 
-        // Account Created Date
+        // Display Account Created Date
         if (user.created_at) {
 
             const date = new Date(
@@ -73,7 +78,7 @@ async function loadUserProfile() {
         }
 
 
-        // Profile Image
+        // Display Profile Image
         const profileImage = document.getElementById("profileImage");
 
         const defaultImage = "../images/home_image.png";
@@ -89,7 +94,7 @@ async function loadUserProfile() {
         profileImage.src = user.profile_image || defaultImage;
 
 
-        // Donor Status
+        // Display Donor Registration Status
         const donorStatus = document.getElementById("donorStatus");
 
         donorStatus.style.display = user.is_donor
@@ -116,11 +121,12 @@ async function loadUserProfile() {
 
 
 // =========================================
-// EDIT PROFILE MODAL
+// 2. EDIT PROFILE MODAL
 // =========================================
 
 function setupEditProfileModal() {
 
+    // Get Edit Profile Modal Elements
     const modal = document.getElementById("editProfileModal");
 
     const editButton = document.getElementById("editProfileBtn");
@@ -140,6 +146,7 @@ function setupEditProfileModal() {
     const previewImage = document.getElementById("editProfilePreview");
 
 
+    // Check Required HTML Elements
     if (!modal || !editButton || !editForm) {
 
         console.error("Edit Profile Modal elements not found!");
@@ -149,13 +156,14 @@ function setupEditProfileModal() {
     }
 
 
-    // OPEN MODAL
+    // OPEN EDIT PROFILE MODAL
     editButton.addEventListener("click", () => {
 
         const user = window.currentProfileUser;
 
         if (!user) return;
 
+        // Load Current User Details into the Form
         nameInput.value = user.username || "";
 
         emailInput.value = user.email || "";
@@ -170,7 +178,7 @@ function setupEditProfileModal() {
     });
 
 
-    // CLOSE MODAL
+    // CLOSE EDIT PROFILE MODAL
     function closeModal() {
 
         modal.classList.remove("active");
@@ -182,12 +190,14 @@ function setupEditProfileModal() {
     }
 
 
+    // Close Button
     if (closeButton) {
 
         closeButton.addEventListener("click", closeModal);
 
     }
 
+    // Cancel Button
     if (cancelButton) {
 
         cancelButton.addEventListener("click", closeModal);
@@ -195,7 +205,7 @@ function setupEditProfileModal() {
     }
 
 
-    // CLOSE WHEN CLICKING OUTSIDE
+    // CLOSE MODAL WHEN CLICKING OUTSIDE
     modal.addEventListener("click", (event) => {
 
         if (event.target === modal) {
@@ -207,7 +217,10 @@ function setupEditProfileModal() {
     });
 
 
-    // IMAGE PREVIEW
+    // =========================================
+    // PROFILE IMAGE PREVIEW AND VALIDATION
+    // =========================================
+
     if (photoInput) {
 
         photoInput.addEventListener("change", () => {
@@ -217,6 +230,7 @@ function setupEditProfileModal() {
             if (!file) return;
 
 
+            // Validate Image File Type
             const allowedTypes = [
                 "image/jpeg",
                 "image/png",
@@ -235,6 +249,7 @@ function setupEditProfileModal() {
             }
 
 
+            // Validate Image File Size
             if (file.size > 5 * 1024 * 1024) {
 
                 alert("Image size must be less than 5MB.");
@@ -246,6 +261,7 @@ function setupEditProfileModal() {
             }
 
 
+            // Display Selected Image Preview
             const reader = new FileReader();
 
             reader.onload = (event) => {
@@ -261,7 +277,10 @@ function setupEditProfileModal() {
     }
 
 
-    // UPDATE PROFILE
+    // =========================================
+    // UPDATE USER PROFILE
+    // =========================================
+
     editForm.addEventListener("submit", async (event) => {
 
         event.preventDefault();
@@ -269,6 +288,7 @@ function setupEditProfileModal() {
         const username = nameInput.value.trim();
 
 
+        // Validate Full Name
         if (username === "") {
 
             alert("Please enter your full name.");
@@ -280,6 +300,7 @@ function setupEditProfileModal() {
         }
 
 
+        // Get Submit Button and Original Text
         const submitButton = editForm.querySelector(
             'button[type="submit"]'
         );
@@ -291,6 +312,7 @@ function setupEditProfileModal() {
 
         try {
 
+            // Disable Button While Updating
             if (submitButton) {
 
                 submitButton.disabled = true;
@@ -300,11 +322,13 @@ function setupEditProfileModal() {
             }
 
 
+            // Prepare Profile Form Data
             const formData = new FormData(editForm);
 
             formData.set("username", username);
 
 
+            // Send Profile Update Request to Backend
             const response = await fetch(
                 "../php/profile/update_profile.php",
                 {
@@ -317,6 +341,7 @@ function setupEditProfileModal() {
             const data = await response.json();
 
 
+            // Check Profile Update Response
             if (!data.success) {
 
                 alert(data.message || "Profile update failed.");
@@ -326,6 +351,7 @@ function setupEditProfileModal() {
             }
 
 
+            // Close Modal and Refresh Profile Details
             closeModal();
 
             await loadUserProfile();
@@ -344,6 +370,7 @@ function setupEditProfileModal() {
 
         finally {
 
+            // Restore Submit Button
             if (submitButton) {
 
                 submitButton.disabled = false;
@@ -360,11 +387,12 @@ function setupEditProfileModal() {
 
 
 // =========================================
-// CHANGE PASSWORD MODAL
+// 3. CHANGE PASSWORD MODAL
 // =========================================
 
 function setupChangePasswordModal() {
 
+    // Get Change Password Modal Elements
     const modal = document.getElementById("changePasswordModal");
 
     const openButton = document.getElementById("changePasswordBtn");
@@ -382,6 +410,7 @@ function setupChangePasswordModal() {
     const confirmPassword = document.getElementById("confirmPassword");
 
 
+    // Check Required HTML Elements
     if (
         !modal ||
         !openButton ||
@@ -400,7 +429,7 @@ function setupChangePasswordModal() {
     }
 
 
-    // OPEN MODAL
+    // OPEN CHANGE PASSWORD MODAL
     openButton.addEventListener("click", () => {
 
         passwordForm.reset();
@@ -412,7 +441,7 @@ function setupChangePasswordModal() {
     });
 
 
-    // CLOSE MODAL
+    // CLOSE CHANGE PASSWORD MODAL
     function closePasswordModal() {
 
         modal.classList.remove("active");
@@ -422,12 +451,13 @@ function setupChangePasswordModal() {
     }
 
 
+    // Close and Cancel Buttons
     closeButton.addEventListener("click", closePasswordModal);
 
     cancelButton.addEventListener("click", closePasswordModal);
 
 
-    // CLOSE WHEN CLICKING OUTSIDE
+    // CLOSE MODAL WHEN CLICKING OUTSIDE
     modal.addEventListener("click", (event) => {
 
         if (event.target === modal) {
@@ -439,7 +469,10 @@ function setupChangePasswordModal() {
     });
 
 
-    // CHANGE PASSWORD BACKEND
+    // =========================================
+    // CHANGE PASSWORD FORM SUBMISSION
+    // =========================================
+
     passwordForm.addEventListener("submit", async (event) => {
 
         event.preventDefault();
@@ -451,6 +484,7 @@ function setupChangePasswordModal() {
         const confirmPass = confirmPassword.value;
 
 
+        // Validate Required Password Fields
         if (!current || !newPass || !confirmPass) {
 
             alert("Please fill in all password fields.");
@@ -460,6 +494,7 @@ function setupChangePasswordModal() {
         }
 
 
+        // Validate New Password Length
         if (newPass.length < 8) {
 
             alert("New password must contain at least 8 characters.");
@@ -471,6 +506,7 @@ function setupChangePasswordModal() {
         }
 
 
+        // Validate New Password Confirmation
         if (newPass !== confirmPass) {
 
             alert("New password and confirm password do not match.");
@@ -482,6 +518,7 @@ function setupChangePasswordModal() {
         }
 
 
+        // Ensure New Password is Different
         if (current === newPass) {
 
             alert("New password must be different from your current password.");
@@ -493,6 +530,7 @@ function setupChangePasswordModal() {
         }
 
 
+        // Get Submit Button and Original Text
         const submitButton = passwordForm.querySelector(
             'button[type="submit"]'
         );
@@ -504,6 +542,7 @@ function setupChangePasswordModal() {
 
         try {
 
+            // Disable Button While Updating
             if (submitButton) {
 
                 submitButton.disabled = true;
@@ -513,9 +552,11 @@ function setupChangePasswordModal() {
             }
 
 
+            // Prepare Password Form Data
             const formData = new FormData(passwordForm);
 
 
+            // Send Password Change Request to Backend
             const response = await fetch(
                 "../php/profile/change_password.php",
                 {
@@ -528,6 +569,7 @@ function setupChangePasswordModal() {
             const data = await response.json();
 
 
+            // Check Password Change Response
             if (!data.success) {
 
                 alert(data.message || "Password change failed.");
@@ -537,6 +579,7 @@ function setupChangePasswordModal() {
             }
 
 
+            // Display Success Message and Close Modal
             alert(data.message || "Password changed successfully!");
 
             closePasswordModal();
@@ -553,6 +596,7 @@ function setupChangePasswordModal() {
 
         finally {
 
+            // Restore Submit Button
             if (submitButton) {
 
                 submitButton.disabled = false;
@@ -569,11 +613,12 @@ function setupChangePasswordModal() {
 
 
 // =========================================
-// DELETE ACCOUNT MODAL
+// 4. DELETE ACCOUNT MODAL
 // =========================================
 
 function setupDeleteAccountModal() {
 
+    // Get Delete Account Modal Elements
     const modal = document.getElementById("deleteAccountModal");
 
     const openButton = document.getElementById("deleteAccountBtn");
@@ -587,7 +632,7 @@ function setupDeleteAccountModal() {
     const passwordInput = document.getElementById("deleteAccountPassword");
 
 
-    // CHECK HTML ELEMENTS
+    // CHECK REQUIRED HTML ELEMENTS
     if (
         !modal ||
         !openButton ||
@@ -607,7 +652,7 @@ function setupDeleteAccountModal() {
     console.log("Delete Account Modal initialized successfully!");
 
 
-    // OPEN MODAL
+    // OPEN DELETE ACCOUNT MODAL
     openButton.addEventListener("click", () => {
 
         deleteForm.reset();
@@ -619,7 +664,7 @@ function setupDeleteAccountModal() {
     });
 
 
-    // CLOSE MODAL
+    // CLOSE DELETE ACCOUNT MODAL
     function closeDeleteModal() {
 
         modal.classList.remove("active");
@@ -629,12 +674,13 @@ function setupDeleteAccountModal() {
     }
 
 
+    // Close and Cancel Buttons
     closeButton.addEventListener("click", closeDeleteModal);
 
     cancelButton.addEventListener("click", closeDeleteModal);
 
 
-    // CLOSE WHEN CLICKING OUTSIDE
+    // CLOSE MODAL WHEN CLICKING OUTSIDE
     modal.addEventListener("click", (event) => {
 
         if (event.target === modal) {
@@ -646,7 +692,10 @@ function setupDeleteAccountModal() {
     });
 
 
-    // DELETE ACCOUNT FORM
+    // =========================================
+    // DELETE ACCOUNT FORM SUBMISSION
+    // =========================================
+
     deleteForm.addEventListener("submit", (event) => {
 
         event.preventDefault();
@@ -654,6 +703,7 @@ function setupDeleteAccountModal() {
         const password = passwordInput.value;
 
 
+        // Validate Current Password
         if (!password) {
 
             alert("Please enter your current password.");
@@ -665,7 +715,7 @@ function setupDeleteAccountModal() {
         }
 
 
-        // Backend connection will be added next.
+        // Backend Connection Will Be Added Next
         alert(
             "Password validation completed. Account deletion backend will be connected next."
         );

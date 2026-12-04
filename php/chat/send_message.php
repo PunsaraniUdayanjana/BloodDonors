@@ -1,14 +1,29 @@
 
 <?php
 
+// ========================================
+// START SESSION
+// ========================================
+
 session_start();
+
+
+// ========================================
+// SET JSON RESPONSE HEADER
+// ========================================
 
 header("Content-Type: application/json; charset=UTF-8");
 
+
+// ========================================
+// CONNECT TO DATABASE
+// ========================================
+
 require_once __DIR__ . "/../config/db.php";
 
+
 // =========================================
-// 1. CHECK LOGIN
+// 1. CHECK USER LOGIN
 // =========================================
 
 if (!isset($_SESSION["user_id"])) {
@@ -44,7 +59,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 
 
 // =========================================
-// 3. GET JSON DATA
+// 3. GET AND VALIDATE JSON DATA
 // =========================================
 
 $input = json_decode(file_get_contents("php://input"), true);
@@ -53,6 +68,8 @@ $conversationId = (int) ($input["conversation_id"] ?? 0);
 
 $messageText = trim($input["message_text"] ?? "");
 
+
+// Validate Conversation ID and Message
 if ($conversationId <= 0 || $messageText === "") {
 
     http_response_code(400);
@@ -65,6 +82,8 @@ if ($conversationId <= 0 || $messageText === "") {
     exit;
 }
 
+
+// Validate Message Length
 if (mb_strlen($messageText) > 2000) {
 
     http_response_code(400);
@@ -79,7 +98,7 @@ if (mb_strlen($messageText) > 2000) {
 
 
 // =========================================
-// 4. VERIFY CONVERSATION
+// 4. VERIFY CONVERSATION ACCESS
 // =========================================
 
 $checkSql = "
@@ -127,6 +146,8 @@ $checkStmt->execute();
 
 $checkResult = $checkStmt->get_result();
 
+
+// Handle Unauthorized Conversation Access
 if ($checkResult->num_rows === 0) {
 
     $checkStmt->close();
@@ -141,6 +162,8 @@ if ($checkResult->num_rows === 0) {
     exit;
 }
 
+
+// Get Other User ID
 $conversation = $checkResult->fetch_assoc();
 
 $otherUserId = (int) $conversation["other_user_id"];
@@ -149,7 +172,7 @@ $checkStmt->close();
 
 
 // =========================================
-// 5. CHECK BLOCK STATUS
+// 5. CHECK USER BLOCK STATUS
 // =========================================
 
 $blockSql = "
@@ -199,6 +222,8 @@ $blockStmt->execute();
 
 $blockResult = $blockStmt->get_result();
 
+
+// Handle Blocked Users
 if ($blockResult->num_rows > 0) {
 
     $blockStmt->close();
@@ -218,7 +243,7 @@ $blockStmt->close();
 
 
 // =========================================
-// 6. INSERT MESSAGE
+// 6. INSERT MESSAGE INTO DATABASE
 // =========================================
 
 $insertSql = "
@@ -253,6 +278,8 @@ $insertStmt->bind_param(
     $messageText
 );
 
+
+// Execute Message Insert Query
 if (!$insertStmt->execute()) {
 
     $insertStmt->close();
@@ -297,7 +324,7 @@ if ($updateStmt) {
 
 
 // =========================================
-// 8. RETURN SUCCESS
+// 8. RETURN MESSAGE SENDING SUCCESS
 // =========================================
 
 echo json_encode([
@@ -314,6 +341,11 @@ echo json_encode([
         "sent_at" => date("Y-m-d H:i:s")
     ]
 ]);
+
+
+// =========================================
+// 9. CLOSE DATABASE CONNECTION
+// =========================================
 
 $conn->close();
 

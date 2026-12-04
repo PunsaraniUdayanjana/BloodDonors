@@ -1,18 +1,28 @@
 
-// DOM Elements
+// =========================================
+// DOM ELEMENTS
+// =========================================
+
 const donorCardsContainer = document.getElementById("donorCards");
 const loadingMessage = document.getElementById("loadingMessage");
 const errorMessage = document.getElementById("errorMessage");
 const successMessage = document.getElementById("successMessage");
 
-// Edit Modal Elements
+
+// =========================================
+// EDIT DONOR MODAL ELEMENTS
+// =========================================
+
 const editDonorModal = document.getElementById("editDonorModal");
 const editDonorForm = document.getElementById("editDonorForm");
 const closeEditModal = document.getElementById("closeEditModal");
 const cancelEditBtn = document.getElementById("cancelEditBtn");
 
 
-// Escape HTML to protect displayed content
+// =========================================
+// ESCAPE HTML TO PROTECT DISPLAYED CONTENT
+// =========================================
+
 function escapeHTML(value) {
 
     return String(value ?? "").replace(/[&<>"']/g, function(character) {
@@ -32,7 +42,10 @@ function escapeHTML(value) {
 }
 
 
-// Format dates
+// =========================================
+// FORMAT DONATION AND REGISTRATION DATES
+// =========================================
+
 function formatDate(dateString) {
 
     if (!dateString) return "Not provided";
@@ -52,14 +65,18 @@ function formatDate(dateString) {
 }
 
 
-// Create donor card
+// =========================================
+// CREATE DONOR CARD
+// =========================================
+
 function createDonorCard(donor) {
 
+    // Display Donor Illnesses or Default Message
     const illnesses = donor.illnesses
         ? escapeHTML(donor.illnesses)
         : "None provided";
 
-    // First-Time Donor / Previous Donor display
+    // Display First-Time Donor or Previous Donation Information
     const donationInfo = donor.last_donated_date
         ? `
             <strong>Last Donated:</strong>
@@ -72,10 +89,12 @@ function createDonorCard(donor) {
             </span>
         `;
 
+    // Generate Donor Card HTML
     return `
 
         <div class="donor-card">
 
+            <!-- Donor Profile Image, Name and Blood Group -->
             <div class="donor-card-header">
 
                 <div class="donor-icon">
@@ -105,6 +124,7 @@ function createDonorCard(donor) {
             </div>
 
 
+            <!-- Donor Personal and Donation Details -->
             <div class="donor-details">
 
                 <div class="donor-detail">
@@ -153,15 +173,18 @@ function createDonorCard(donor) {
             </div>
 
 
+            <!-- Donor Card Divider -->
             <hr class="donor-card-divider">
 
 
+            <!-- Registered Donor Label -->
             <p class="registered-date">
                 <i class="fa-solid fa-clock"></i>
                 Registered Donor
             </p>
 
 
+            <!-- Edit and Delete Buttons for Donor Owner -->
             ${
                 donor.is_owner
                     ? `
@@ -198,11 +221,16 @@ function createDonorCard(donor) {
 }
 
 
-// Display donor cards
+// =========================================
+// DISPLAY DONOR CARDS
+// =========================================
+
 function displayDonors(donors) {
 
+    // Clear Existing Donor Cards
     donorCardsContainer.innerHTML = "";
 
+    // Display Empty State When No Donors Are Available
     if (donors.length === 0) {
 
         donorCardsContainer.innerHTML = `
@@ -223,6 +251,7 @@ function displayDonors(donors) {
 
     }
 
+    // Display All Donor Cards
     donors.forEach(function(donor) {
 
         donorCardsContainer.innerHTML += createDonorCard(donor);
@@ -232,11 +261,15 @@ function displayDonors(donors) {
 }
 
 
-// Load donors from database
+// =========================================
+// LOAD DONORS FROM DATABASE
+// =========================================
+
 async function loadDonors() {
 
     try {
 
+        // Fetch Registered Donor Records
         const response = await fetch("../php/donors/get_donors.php");
 
         if (!response.ok) {
@@ -245,14 +278,17 @@ async function loadDonors() {
 
         const data = await response.json();
 
+        // Check API Response
         if (!data.success) {
             throw new Error(data.message || "Unable to load donors.");
         }
 
+        // Display Retrieved Donors
         displayDonors(data.donors);
 
     } catch (error) {
 
+        // Display Error Message
         errorMessage.textContent =
             "Unable to load registered donors. Please try again later.";
 
@@ -260,6 +296,7 @@ async function loadDonors() {
 
     } finally {
 
+        // Hide Loading Message
         loadingMessage.style.display = "none";
 
     }
@@ -267,11 +304,15 @@ async function loadDonors() {
 }
 
 
-// Load blood group donor counts
+// =========================================
+// LOAD BLOOD GROUP DONOR COUNTS
+// =========================================
+
 async function loadBloodGroupCounts() {
 
     try {
 
+        // Fetch Blood Group Counts from Database
         const response = await fetch("../php/donors/get_blood_counts.php");
 
         if (!response.ok) {
@@ -280,11 +321,12 @@ async function loadBloodGroupCounts() {
 
         const data = await response.json();
 
+        // Check API Response
         if (!data.success) {
             throw new Error(data.message || "Unable to load blood group counts.");
         }
 
-        // Update each blood group count
+        // Update Each Blood Group Count
         Object.entries(data.counts).forEach(function([bloodGroup, count]) {
 
             const countElement = document.getElementById(`count-${bloodGroup}`);
@@ -306,17 +348,22 @@ async function loadBloodGroupCounts() {
 }
 
 
-// Open Edit Modal and load donor details
+// =========================================
+// EDIT DONOR DETAILS
+// =========================================
+
 async function editDonor(donorId) {
 
     try {
 
+        // Fetch Selected Donor Details
         const response = await fetch(
             `../php/donors/get_donor_for_edit.php?donor_id=${encodeURIComponent(donorId)}`
         );
 
         const data = await response.json();
 
+        // Check API Response
         if (!response.ok || !data.success) {
 
             throw new Error(data.message || "Unable to load donor details.");
@@ -326,7 +373,7 @@ async function editDonor(donorId) {
         const donor = data.donor;
 
 
-        // Fill the edit form
+        // Fill the Edit Form with Existing Donor Details
         document.getElementById("editDonorId").value = donor.donor_id;
 
         document.getElementById("editFullName").value = donor.full_name;
@@ -349,7 +396,7 @@ async function editDonor(donorId) {
         document.getElementById("editIllnesses").value = donor.illnesses || "";
 
 
-        // Open modal
+        // Open Edit Donor Modal
         editDonorModal.style.display = "flex";
 
 
@@ -364,7 +411,10 @@ async function editDonor(donorId) {
 }
 
 
-// Close Edit Modal
+// =========================================
+// CLOSE EDIT DONOR MODAL
+// =========================================
+
 function closeEditDonorModal() {
 
     editDonorModal.style.display = "none";
@@ -372,13 +422,21 @@ function closeEditDonorModal() {
 }
 
 
-// Close modal buttons
+// =========================================
+// EDIT MODAL CLOSE BUTTONS
+// =========================================
+
+// Close Modal Button
 closeEditModal.addEventListener("click", closeEditDonorModal);
 
+// Cancel Edit Button
 cancelEditBtn.addEventListener("click", closeEditDonorModal);
 
 
-// Close modal when clicking outside
+// =========================================
+// CLOSE MODAL WHEN CLICKING OUTSIDE
+// =========================================
+
 editDonorModal.addEventListener("click", function(event) {
 
     if (event.target === editDonorModal) {
@@ -390,7 +448,10 @@ editDonorModal.addEventListener("click", function(event) {
 });
 
 
-// Close modal with Escape key
+// =========================================
+// CLOSE MODAL WITH ESCAPE KEY
+// =========================================
+
 document.addEventListener("keydown", function(event) {
 
     if (event.key === "Escape" && editDonorModal.style.display === "flex") {
@@ -402,13 +463,17 @@ document.addEventListener("keydown", function(event) {
 });
 
 
-// Update donor details
+// =========================================
+// UPDATE DONOR DETAILS
+// =========================================
+
 editDonorForm.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
     const donorId = document.getElementById("editDonorId").value;
 
+    // Prepare Updated Donor Form Data
     const formData = new FormData();
 
 
@@ -433,6 +498,7 @@ editDonorForm.addEventListener("submit", async function(event) {
     formData.append("illnesses", document.getElementById("editIllnesses").value.trim());
 
 
+    // Get Update Button and Show Loading State
     const updateButton = editDonorForm.querySelector(".save-edit-btn");
 
     updateButton.disabled = true;
@@ -443,6 +509,7 @@ editDonorForm.addEventListener("submit", async function(event) {
 
     try {
 
+        // Send Donor Update Request to Backend
         const response = await fetch("../php/donors/update_donor.php", {
 
             method: "POST",
@@ -455,6 +522,7 @@ editDonorForm.addEventListener("submit", async function(event) {
         const data = await response.json();
 
 
+        // Check Donor Update Response
         if (!response.ok || !data.success) {
 
             throw new Error(data.message || "Unable to update donor details.");
@@ -462,13 +530,15 @@ editDonorForm.addEventListener("submit", async function(event) {
         }
 
 
+        // Display Success Message
         alert("Donor details updated successfully!");
 
 
+        // Close Edit Modal
         closeEditDonorModal();
 
 
-        // Reload donor cards and blood counts
+        // Reload Donor Cards and Blood Group Counts
         await loadDonors();
 
         await loadBloodGroupCounts();
@@ -483,6 +553,7 @@ editDonorForm.addEventListener("submit", async function(event) {
 
     } finally {
 
+        // Restore Update Button
         updateButton.disabled = false;
 
         updateButton.innerHTML =
@@ -493,9 +564,13 @@ editDonorForm.addEventListener("submit", async function(event) {
 });
 
 
-// Delete donor
+// =========================================
+// DELETE DONOR RECORD
+// =========================================
+
 async function deleteDonor(donorId) {
 
+    // Confirm Before Deleting Donor Record
     const confirmDelete = confirm(
         "Are you sure you want to delete this donor record?\n\nThis action cannot be undone."
     );
@@ -509,11 +584,13 @@ async function deleteDonor(donorId) {
 
     try {
 
+        // Prepare Donor ID for Deletion
         const formData = new FormData();
 
         formData.append("donor_id", donorId);
 
 
+        // Send Donor Delete Request to Backend
         const response = await fetch("../php/donors/delete_donor.php", {
 
             method: "POST",
@@ -526,6 +603,7 @@ async function deleteDonor(donorId) {
         const data = await response.json();
 
 
+        // Check Donor Delete Response
         if (!response.ok || !data.success) {
 
             throw new Error(data.message || "Unable to delete donor.");
@@ -533,10 +611,11 @@ async function deleteDonor(donorId) {
         }
 
 
+        // Display Success Message
         alert("Donor record deleted successfully!");
 
 
-        // Reload donor cards and blood counts
+        // Reload Donor Cards and Blood Group Counts
         await loadDonors();
 
         await loadBloodGroupCounts();
@@ -553,7 +632,10 @@ async function deleteDonor(donorId) {
 }
 
 
-// Display success message after registration
+// =========================================
+// DISPLAY SUCCESS MESSAGE AFTER REGISTRATION
+// =========================================
+
 const urlParams = new URLSearchParams(window.location.search);
 
 if (urlParams.get("registered") === "success") {
@@ -563,7 +645,10 @@ if (urlParams.get("registered") === "success") {
 }
 
 
-// Load donor records and blood counts
+// =========================================
+// INITIAL LOAD - DONOR RECORDS AND BLOOD COUNTS
+// =========================================
+
 loadDonors();
 
 loadBloodGroupCounts();

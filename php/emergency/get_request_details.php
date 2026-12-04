@@ -1,14 +1,29 @@
 
 <?php
 
+// ========================================
+// START SESSION
+// ========================================
+
 session_start();
+
+
+// ========================================
+// SET JSON RESPONSE HEADER
+// ========================================
 
 header("Content-Type: application/json");
 
+
+// ========================================
+// CONNECT TO DATABASE
+// ========================================
+
 require_once __DIR__ . "/../config/db.php";
 
+
 // =========================================
-// 1. CHECK LOGIN
+// 1. CHECK USER LOGIN
 // =========================================
 
 if (!isset($_SESSION["user_id"])) {
@@ -25,7 +40,7 @@ $user_id = (int) $_SESSION["user_id"];
 
 
 // =========================================
-// 2. GET REQUEST ID
+// 2. GET AND VALIDATE REQUEST ID
 // =========================================
 
 $request_id = (int) ($_GET["request_id"] ?? 0);
@@ -42,8 +57,8 @@ if ($request_id <= 0) {
 
 
 // =========================================
-// 3. GET ACTIVE REQUEST DETAILS
-// Only notification recipient can view
+// 3. RETRIEVE ACTIVE EMERGENCY REQUEST DETAILS
+// Only the notification recipient can view
 // =========================================
 
 $sql = "
@@ -71,6 +86,8 @@ $sql = "
         AND er.status = 'active'
 ";
 
+
+// Prepare database query
 $stmt = $conn->prepare($sql);
 
 if (!$stmt) {
@@ -83,21 +100,27 @@ if (!$stmt) {
     exit;
 }
 
+
+// Bind request ID and logged-in user ID
 $stmt->bind_param("ii", $request_id, $user_id);
 
+
+// Execute query and retrieve request details
 $stmt->execute();
 
 $result = $stmt->get_result();
 
 $request = $result->fetch_assoc();
 
+
+// Close database resources
 $stmt->close();
 
 $conn->close();
 
 
 // =========================================
-// 4. CHECK REQUEST
+// 4. CHECK REQUEST AVAILABILITY AND ACCESS
 // =========================================
 
 if (!$request) {
@@ -112,7 +135,7 @@ if (!$request) {
 
 
 // =========================================
-// 5. RETURN DETAILS
+// 5. RETURN EMERGENCY REQUEST DETAILS
 // =========================================
 
 echo json_encode([

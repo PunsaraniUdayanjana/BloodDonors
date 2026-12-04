@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 3. ESCAPE HTML
+    // 3. HTML ESCAPE FUNCTION
     // =========================================
 
     function escapeHTML(value) {
@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 4. DONOR IMAGE PATH
+    // 4. GET DONOR IMAGE PATH
     // =========================================
 
     function getDonorImagePath(imagePath) {
@@ -155,7 +155,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 7. SHOW DONOR DETAILS
+    // 7. SHOW DONOR DETAILS POPUP
     // =========================================
 
     function showDonorDetails(donor) {
@@ -254,6 +254,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
+    // Close donor details popup using Escape key
     document.addEventListener("keydown", event => {
 
         if (event.key === "Escape") {
@@ -264,7 +265,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 9. DONOR DETAILS BUTTON
+    // 9. HANDLE DONOR DETAILS BUTTON
     // =========================================
 
     document.addEventListener("click", event => {
@@ -292,7 +293,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // =========================================
-    // 10. CONTACT BUTTON - OPEN CHAT
+    // 10. CONTACT DONOR - OPEN CHAT
     // =========================================
 
     document.addEventListener("click", event => {
@@ -324,12 +325,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     searchButton.addEventListener("click", async () => {
 
+        // Get search input values
         const bloodGroup = bloodGroupInput.value.trim();
         const district = districtInput.value.trim();
         const town = townInput.value.trim();
 
 
-        // Clear previous results
+        // Clear previous search results and messages
         matchingDonorsContainer.innerHTML = "";
         otherDonorsContainer.innerHTML = "";
 
@@ -340,7 +342,10 @@ document.addEventListener("DOMContentLoaded", () => {
         window.otherDistrictDonors = [];
 
 
-        // Validate inputs
+        // =====================================
+        // 11.1 VALIDATE SEARCH INPUTS
+        // =====================================
+
         if (!bloodGroup || !district || !town) {
 
             errorMessage.textContent =
@@ -351,10 +356,15 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
+        // Display loading message and disable search button
         loadingMessage.textContent = "Searching for donors...";
 
         searchButton.disabled = true;
 
+
+        // =====================================
+        // 11.2 SEND SEARCH REQUEST TO PHP
+        // =====================================
 
         try {
 
@@ -376,7 +386,10 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
 
-            // Read server response
+            // =====================================
+            // 11.3 READ SERVER RESPONSE
+            // =====================================
+
             const responseText = await response.text();
 
             let data;
@@ -389,7 +402,10 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
 
-            // Check response
+            // =====================================
+            // 11.4 CHECK SEARCH RESPONSE
+            // =====================================
+
             if (!response.ok || !data.success) {
 
                 throw new Error(
@@ -399,7 +415,10 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
 
-            // Store results
+            // =====================================
+            // 11.5 STORE DONOR SEARCH RESULTS
+            // =====================================
+
             window.matchingDonors = Array.isArray(data.matching_donors)
                 ? data.matching_donors
                 : [];
@@ -409,21 +428,30 @@ document.addEventListener("DOMContentLoaded", () => {
                 : [];
 
 
-            // Display matching donors
+            // =====================================
+            // 11.6 DISPLAY MATCHING DONORS
+            // =====================================
+
             displayDonors(
                 window.matchingDonors,
                 matchingDonorsContainer
             );
 
 
-            // Display other donors
+            // =====================================
+            // 11.7 DISPLAY OTHER DONORS
+            // =====================================
+
             displayDonors(
                 window.otherDistrictDonors,
                 otherDonorsContainer
             );
 
 
-            // Matching donor message
+            // =====================================
+            // 11.8 DISPLAY MATCHING DONOR MESSAGE
+            // =====================================
+
             if (window.matchingDonors.length === 0) {
 
                 loadingMessage.textContent =
@@ -438,7 +466,10 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
 
-            // Other donor message
+            // =====================================
+            // 11.9 DISPLAY OTHER DONOR MESSAGE
+            // =====================================
+
             if (window.otherDistrictDonors.length === 0) {
 
                 otherDonorsContainer.innerHTML = `
@@ -452,6 +483,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (error) {
 
+            // Handle donor search errors
             console.error("Donor search error:", error);
 
             errorMessage.textContent =
@@ -462,6 +494,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } finally {
 
+            // Re-enable search button after completing the request
             searchButton.disabled = false;
 
         }
